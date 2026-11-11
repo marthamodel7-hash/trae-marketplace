@@ -92,4 +92,9 @@ npm run dev
 
 ## Status
 
-This repository is under active construction by a multi-agent build. The application is functionally complete pending the final integration pass (full typecheck, production build, browser QA of golden paths). See `AGENT_CONTRACT.md` for the architecture contract the portals were built against.
+Feature-complete. Verified end-to-end on 2026-11-11:
+
+- `npx tsc --noEmit` and `npm run build` green (~74 routes, production server boots).
+- 52/52 Vitest domain tests pass against the isolated `trae_test` database.
+- Browser QA of golden paths: guest browse → cart → login-gated checkout → merge → 3-vendor COD order placed (`TRD-2026-000007` → 3 sub-orders, **0 ledger rows at placement** — COD is not revenue). Vendor cross-access returns the not-found boundary with zero foreign data in the payload. A published-product price edit produced a `PENDING` `ProductVersion` while the storefront kept serving the old price; withdrawal superseded it cleanly. Admin portal smoke (dashboard/orders/payouts/review/vendors) all 200. Mobile (390×844) home and PDP render correctly.
+- Known deltas and production gaps are itemised in `PRODUCTION_READINESS.md`.
