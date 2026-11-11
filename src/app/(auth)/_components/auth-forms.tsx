@@ -46,7 +46,9 @@ export function LoginForm({ next }: { next?: string }) {
     }
     // Adopt the merged server cart (guest cart was folded in at login).
     await syncCartFromServer();
-    router.push(nextPath(next));
+    const role = (data.user as { role?: string } | undefined)?.role;
+    const portalHome = role === 'ADMIN' ? '/admin/dashboard' : role === 'VENDOR' ? '/vendor/dashboard' : '/';
+    router.push(next ? nextPath(next) : portalHome);
     router.refresh();
   };
 

@@ -86,6 +86,11 @@ export async function StorefrontFooter() {
                 Wishlist
               </Link>
             </li>
+            <li>
+              <Link href="/vendor" className="hover:text-paper">
+                Sell on TRAЕ — vendor application
+              </Link>
+            </li>
           </ul>
         </div>
 

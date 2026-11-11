@@ -18,6 +18,10 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <Link href="/" className="hover:text-muted">
           ← Back to the store
         </Link>
+        <span className="mx-2">·</span>
+        <Link href="/vendor" className="hover:text-muted">
+          Sell on TRAЕ
+        </Link>
       </footer>
     </div>
   );

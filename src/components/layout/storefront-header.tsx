@@ -66,6 +66,9 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
     router.push(`/shop?q=${encodeURIComponent(term)}`);
   };
 
+  const portalHref = user?.role === 'ADMIN' ? '/admin/dashboard' : user?.role === 'VENDOR' ? '/vendor/dashboard' : '/vendor';
+  const portalLabel = user?.role === 'ADMIN' ? 'Admin' : 'Sell on TRAЕ';
+
   return (
     <header className="glass sticky top-0 z-40">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
@@ -78,6 +81,9 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           <Link href="/shop" className="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-paper">
             Shop
+          </Link>
+          <Link href={portalHref} className="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-paper">
+            {portalLabel}
           </Link>
           <div className="relative" ref={catRef}>
             <button
@@ -250,6 +256,9 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
             </Link>
             <Link href="/account/track" onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
               Track order
+            </Link>
+            <Link href={portalHref} onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
+              {portalLabel}
             </Link>
           </div>
         </div>
