@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TRAЕ — Multi-Vendor Clothing & Streetwear Marketplace
 
-## Getting Started
+A production-minded, full-stack multi-vendor marketplace for the Pakistani market (PKR), with three distinct portals:
 
-First, run the development server:
+| Portal | Path | Who |
+|---|---|---|
+| Storefront | `/` | Customers (guest browsing, cart, checkout, orders, returns, tracking) |
+| Vendor | `/vendor` | Vendors (application, products, orders, inventory, finance, payouts) |
+| Admin | `/admin` | Platform operators (moderation, orders, finance, COD, shipping, settings) |
+
+Built against a single source-of-truth database with server-side authorization on every route — the portals are genuinely separate applications, not one dashboard with swapped headings.
+
+## Stack
+
+- **Next.js 16** (App Router, `src/` dir, TypeScript strict) + React 19
+- **Tailwind CSS v4** — minimal glass design system (`@theme` tokens, `glass`/`hairline` utilities in `src/app/globals.css`)
+- **Prisma 6 + PostgreSQL 17** (~40 models in `prisma/schema.prisma`)
+- **Zod** validation (`src/lib/validation.ts`), session auth (opaque tokens, bcrypt, httpOnly cookies)
+- **Vitest** — 52 domain tests against an isolated `trae_test` database
+
+## Core engineering rules
+
+- **Money is integer paisa** everywhere (1 PKR = 100 paisa). Commission rates are basis points (bps). Formatting happens only at the UI edge.
+- **Immutable financial ledger** (`LedgerEntry`). Vendor balances are *derived* by summing ledger entries — there is no mutable balance field.
+- **COD is not revenue** until the courier collection is `RECONCILED`. `recordDeliveredSubOrder` is idempotent and gates COD postings.
+- **Bank-transfer proof never auto-marks paid** — an admin verification queue decides.
+- **Payout completion requires a recorded bank reference**; the backend refuses without one.
+- **Pending-vs-published products**: vendor edits are `ProductVersion` snapshots held for moderation; customers keep seeing the published version. Emergency *stock-decrease* bypasses moderation to prevent overselling (increases do not).
+- **One master Order → N vendor sub-orders** with independent fulfillment statuses; vendors only ever see their own sub-orders (enforced server-side, not by UI hiding).
+- **CNIC/IBAN encrypted at rest** (AES-256-GCM) and masked in every response; private documents served only through an auth-gated route from `storage/private/`.
+- **Couriers and card gateways are adapter registries with SANDBOX implementations only.** Nothing simulates real money or real shipments and labels it as production-ready.
+
+## Setup
+
+Requirements: Node 20+, PostgreSQL 17 running locally.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install                # (add --legacy-peer-deps if npm complains)
+cp .env.example .env       # then set real secrets: openssl rand -hex 32
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+If you need a fresh cluster (dev machine uses port **5455** to avoid reserved Windows ports):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+initdb -D <data-dir> -A trust --no-sync
+pg_ctl -D <data-dir> -o "-p 5455" start
+createdb -h 127.0.0.1 -p 5455 -U postgres trae
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then:
 
-## Learn More
+```bash
+npm run db:push        # create tables
+npm run db:seed        # base fixtures (wipes all tables)
+npm run db:seed:orders # order/payment/ledger/payout/return fixtures
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Dev accounts (seeded; password for all: `Password123!`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Admin — `admin@trae.pk`
+- Vendors — `vendor1@concretestitch.pk`, `vendor2@…, vendor3@…` (+ one PENDING applicant)
+- Customers — `sara@example.com`, `hamza@example.com`, `ayesha@example.com`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Scripts
 
-## Deploy on Vercel
+| Script | Purpose |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js dev / production |
+| `npm run db:push` / `db:seed` / `db:seed:orders` / `db:studio` | Database |
+| `npm test` | Vitest domain suites (finance, COD, returns, payouts, shipping, transitions) |
+| `npm run lint` | ESLint |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment reference
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Var | Required | Notes |
+|---|---|---|
+| `DATABASE_URL` | yes | `postgresql://…` |
+| `SESSION_SECRET` | yes | opaque session token signing |
+| `DATA_ENCRYPTION_KEY` | yes | 32-byte hex; rotates require re-encryption of CNIC/IBAN fields |
+| `APP_URL` | yes | absolute links in notifications |
+| `NODE_ENV` | — | standard |
+
+## Marketplace workflows at a glance
+
+1. **Vendor onboarding** — one application bundles vendor info (CNIC, IBAN, documents) + initial products. Admin approves vendor and products *independently*; rejected products are correctable and resubmittable without restarting the application. A store goes live when the vendor is approved and ≥1 product is published.
+2. **Checkout** — one cart, one payment, split into per-vendor sub-orders at order creation. Guest cart persists and merges into the account at login.
+3. **Fulfillment** — vendor: PENDING → PACKED → READY_FOR_DISPATCH → book shipment (courier adapter) → label + ship → DELIVERED. Master order status rolls up as the minimum of sub-orders; a delayed vendor never blocks another's delivery.
+4. **Settlement** — sub-order delivery posts SALE + COMMISSION ledger entries; COD only after reconciliation; entries become payout-eligible after the configurable return window.
+5. **Payouts** — vendor requests against derived eligible balance → admin authorizes → admin completes with bank reference (posts PAYOUT debit).
+6. **Returns/refunds** — customer requests within the policy window → admin decides → prorated refund + commission reversal; prepaid refunds need a bank reference to complete.
+
+## Status
+
+This repository is under active construction by a multi-agent build. The application is functionally complete pending the final integration pass (full typecheck, production build, browser QA of golden paths). See `AGENT_CONTRACT.md` for the architecture contract the portals were built against.

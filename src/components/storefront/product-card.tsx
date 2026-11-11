@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import clsx from 'clsx';
-import { Heart } from 'lucide-react';
 import type { Product } from '@prisma/client';
 import { formatPKR, discountPercent } from '@/lib/money';
+import { WishlistButton } from './wishlist-button';
 
 export type ProductCardData = Pick<Product, 'id' | 'slug' | 'title' | 'basePricePaisa' | 'compareAtPaisa'> & {
   image?: string | null;
@@ -40,14 +40,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               Sold out
             </span>
           )}
-          <button
-            type="button"
-            aria-label={`Add ${product.title} to wishlist`}
-            className="glass absolute bottom-3 right-3 rounded-full p-2 text-muted opacity-0 transition-opacity duration-200 hover:text-paper group-hover:opacity-100"
-            onClick={(e) => e.preventDefault()}
-          >
-            <Heart className="size-4" />
-          </button>
+          <WishlistButton productId={product.id} title={product.title} />
         </div>
         <div className="mt-3 space-y-0.5 px-0.5">
           <p className="truncate text-[13px] text-paper">{product.title}</p>
