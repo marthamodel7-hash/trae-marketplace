@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  /* deep charcoal — never pure black surfaces */
+  --color-ink-950: #0a0a0c;
+  --color-ink-900: #0e0e11;
+  --color-ink-800: #141418;
+  --color-ink-700: #1c1c22;
+  --color-ink-600: #26262e;
+  --color-ink-500: #3a3a45;
+
+  --color-paper: #f4f4f2; /* primary text */
+  --color-muted: #9b9ba3; /* secondary text */
+  --color-faint: #62626c; /* tertiary */
+
+  --color-signal: #d9b45b; /* restrained brass accent */
+  --color-success: #5fbf7a;
+  --color-warning: #d9a441;
+  --color-danger: #e06a5f;
+  --color-info: #6aa8d9;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.75rem;
+
+  /* glass — used selectively, not everywhere */
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-strong: rgba(255, 255, 255, 0.08);
+  --color-hairline: rgba(255, 255, 255, 0.09);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(217, 180, 91, 0.25);
+}
+
+/* thin elegant scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--color-ink-600); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@utility glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--color-hairline);
+}
+
+@utility glass-strong {
+  background: var(--color-glass-strong);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@utility hairline {
+  border: 1px solid var(--color-hairline);
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+}
+
+/* subtle entrance, used sparingly */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
