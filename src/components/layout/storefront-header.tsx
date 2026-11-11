@@ -84,7 +84,10 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
             Shop
           </Link>
           {!isStaff && (
-            <Link href={portalHref} className="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-paper">
+            <Link
+              href={portalHref}
+              className="rounded-full bg-signal px-4 py-1.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-signal/85"
+            >
               {portalLabel}
             </Link>
           )}
@@ -261,7 +264,11 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               Track order
             </Link>
             {!isStaff && (
-              <Link href={portalHref} onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
+              <Link
+                href={portalHref}
+                onClick={() => setMobileOpen(false)}
+                className="mt-3 rounded-full bg-signal px-4 py-2.5 text-center text-sm font-semibold text-ink-950"
+              >
                 {portalLabel}
               </Link>
             )}
