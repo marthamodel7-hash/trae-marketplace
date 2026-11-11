@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
+import { getCurrentUser } from '@/lib/auth';
 import { getSetting } from '@/lib/settings';
-import { SETTINGS_KEYS } from '@/lib/enums';
+import { ROLE, SETTINGS_KEYS } from '@/lib/enums';
 import { NewsletterForm } from '@/app/(store)/_components/newsletter-form';
 
 async function footerCategories() {
@@ -18,7 +19,8 @@ async function platformName() {
 }
 
 export async function StorefrontFooter() {
-  const [cats, name] = await Promise.all([footerCategories(), platformName()]);
+  const [cats, name, user] = await Promise.all([footerCategories(), platformName(), getCurrentUser()]);
+  const isStaff = user?.role === ROLE.ADMIN || user?.role === ROLE.SUPER_ADMIN;
   return (
     <footer className="mt-24 border-t border-hairline bg-ink-900/40">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
@@ -86,11 +88,13 @@ export async function StorefrontFooter() {
                 Wishlist
               </Link>
             </li>
-            <li>
-              <Link href="/vendor" className="hover:text-paper">
-                Sell on TRAЕ — vendor application
-              </Link>
-            </li>
+            {!isStaff && (
+              <li>
+                <Link href="/vendor/application" className="hover:text-paper">
+                  Sell on TRAЕ — vendor application
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
 

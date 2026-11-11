@@ -32,7 +32,8 @@ export async function requireAdminPage(): Promise<User> {
 
 export async function requireVendorPage(): Promise<User> {
   const user = await getCurrentUser();
-  if (!user || user.role !== ROLE.VENDOR) redirect('/auth/login?next=/vendor');
+  if (!user) redirect('/auth/login?next=/vendor');
+  if (user.role === ROLE.ADMIN || user.role === ROLE.SUPER_ADMIN) redirect('/admin/dashboard');
   return user;
 }
 
