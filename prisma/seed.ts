@@ -27,42 +27,13 @@ function svgFor(title: string, tag: string, hue: number): string {
 
 async function main() {
   console.log('Seeding TRAЕ (dev fixtures only)…');
-  await prisma.session.deleteMany({});
-  await prisma.ledgerEntry.deleteMany({});
-  await prisma.payoutRequest.deleteMany({});
-  await prisma.codCollection.deleteMany({});
-  await prisma.codReconciliation.deleteMany({});
-  await prisma.trackingEvent.deleteMany({});
-  await prisma.shipment.deleteMany({});
-  await prisma.vendorOrderItem.deleteMany({});
-  await prisma.vendorOrder.deleteMany({});
-  await prisma.orderStatusEvent.deleteMany({});
-  await prisma.orderItem.deleteMany({});
-  await prisma.payment.deleteMany({});
-  await prisma.refund.deleteMany({});
-  await prisma.returnRequest.deleteMany({});
-  await prisma.cartItem.deleteMany({});
-  await prisma.cart.deleteMany({});
-  await prisma.wishlistItem.deleteMany({});
-  await prisma.wishlist.deleteMany({});
-  await prisma.productVersion.deleteMany({});
-  await prisma.productImage.deleteMany({});
-  await prisma.productVariant.deleteMany({});
-  await prisma.product.deleteMany({});
-  await prisma.vendorDocument.deleteMany({});
-  await prisma.vendorBankAccount.deleteMany({});
-  await prisma.vendorApplicationReview.deleteMany({});
-  await prisma.vendorApplication.deleteMany({});
-  await prisma.vendorProfile.deleteMany({});
-  await prisma.auditLog.deleteMany({});
-  await prisma.notification.deleteMany({});
-  await prisma.address.deleteMany({});
-  await prisma.user.deleteMany({});
-  await prisma.category.deleteMany({});
-  await prisma.courierProvider.deleteMany({});
-  await prisma.commissionRule.deleteMany({});
-  await prisma.shippingRate.deleteMany({});
-  await prisma.courierService.deleteMany({});
+  // Dev-only wipe: truncate every public table at once — FK-order-independent.
+  const tables = await prisma.$queryRaw<{ tablename: string }[]>`
+    select tablename from pg_tables where schemaname = 'public'`;
+  if (tables.length > 0) {
+    const list = tables.map((t) => `"public"."${t.tablename}"`).join(', ');
+    await prisma.$executeRawUnsafe(`truncate table ${list} restart identity cascade`);
+  }
 
   const hash = await bcrypt.hash(PW, 12);
 

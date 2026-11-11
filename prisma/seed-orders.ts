@@ -11,6 +11,10 @@ import { formatOrderNo, formatVendorOrderNo, formatReturnNo } from '../src/lib/i
 const prisma = new PrismaClient();
 
 async function main() {
+  const existing = await prisma.order.count();
+  if (existing > 0) {
+    throw new Error('Order fixtures already exist. Run `npm run db:seed` first — it wipes all tables.');
+  }
   const sara = await prisma.user.findUniqueOrThrow({ where: { email: 'sara@example.com' } });
   const hamza = await prisma.user.findUniqueOrThrow({ where: { email: 'hamza@example.com' } });
   const vendors = await prisma.vendorProfile.findMany({ where: { status: 'APPROVED' }, include: { user: true } });
