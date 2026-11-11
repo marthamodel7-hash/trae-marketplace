@@ -1,6 +1,6 @@
 # AGENT CONTRACT — TRAЕ Marketplace
 
-Stack: Next.js 16 (App Router, src dir, TS strict), Tailwind v4 (`@theme` tokens in globals.css), Prisma 6 + SQLite (`prisma/schema.prisma`, DB `prisma/dev.db`), zod v3-style schemas in `src/lib/validation.ts`.
+Stack: Next.js 16 (App Router, src dir, TS strict), Tailwind v4 (`@theme` tokens in globals.css), Prisma 6 + PostgreSQL (`prisma/schema.prisma`, `DATABASE_URL` in `.env`), zod v3-style schemas in `src/lib/validation.ts`.
 
 Money = integer PAISA (Rs × 100). Never floats. Use `src/lib/money.ts` (`formatPKR`, `applyBps`, `rupeesToPaisa`).
 Status strings centralized in `src/lib/enums.ts`. Display with `<StatusPill status=…>`.

@@ -1,5 +1,5 @@
 // TRAЕ Multi-Vendor Marketplace — Prisma schema
-// SQLite for zero-config local dev. Monetary values: Int paisa (1 PKR = 100 paisa).
+// PostgreSQL. Monetary values: Int paisa (1 PKR = 100 paisa).
 // Role/status "enums" are String fields; canonical values live in src/lib/enums.ts.
 
 generator client {
@@ -7,7 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
