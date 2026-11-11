@@ -15,7 +15,7 @@ export const POST = api(async (req: Request) => {
     throw new ApiError(401, 'Incorrect email or password.', 'BAD_CREDENTIALS');
   }
   if (user.status === USER_STATUS.SUSPENDED) throw new ApiError(403, 'Your account is suspended.', 'SUSPENDED');
-  if (user.status === USER_STATUS.PENDING) throw new ApiError(403, 'Your account is awaiting review.', 'PENDING');
+  // PENDING users are vendor applicants — they must sign in to track status and resubmit corrections.
   await createSession(user, reqIp(req), req.headers.get('user-agent') ?? undefined);
   // Server-side guest-cart merge (trae_guest rows → user's cart, dedupe by variant).
   await completeAuthCartMerge(user);
