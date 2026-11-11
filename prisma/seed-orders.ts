@@ -30,7 +30,6 @@ async function main() {
     const pool = published.filter((p) => true).flatMap((p) => p.variants.map((v) => ({ ...v, product: p })));
     const out: typeof pool = [];
     for (const item of pool) {
-      // @ts-expect-error product relation
       if (item.product.vendorId === vendorSlug && out.length < n) out.push(item);
     }
     return out;

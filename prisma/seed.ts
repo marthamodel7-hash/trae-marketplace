@@ -254,7 +254,7 @@ async function main() {
       });
       // link pending products to the application
       for (const p of v.products) {
-        const prod = await createProduct(profile.id, categoryMap.get(p.cat)!, p, 'PENDING', app.id, vi);
+        const prod = await createProduct(profile.id, categoryMap.get(p.cat)!, p, 'PENDING', app.id);
         productIdsByVendor.set(profile.id, [...(productIdsByVendor.get(profile.id) ?? []), prod.id]);
       }
     }
