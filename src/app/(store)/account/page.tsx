@@ -4,7 +4,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { Skeleton } from '@/components/ui/primitives';
 import { PasswordForm, ProfileForm } from '../_components/account-profile-form';
 
-export const metadata = { title: 'Profile — TRAЕ account' };
+export const metadata = { title: 'Profile — Diesel Dolls account' };
 
 async function Inner() {
   const user = await getCurrentUser();

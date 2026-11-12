@@ -25,9 +25,9 @@ export async function StorefrontFooter() {
     <footer className="mt-24 border-t border-hairline bg-ink-900/40">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
         <div className="md:col-span-1">
-          <p className="font-display text-lg font-semibold tracking-tight">{name || 'TRAЕ'}</p>
+          <p className="font-display text-lg font-semibold tracking-tight">{name || 'Diesel Dolls'}</p>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-muted">
-            A multi-vendor marketplace for Pakistani streetwear — oversized tees, hoodies, cargo and independent labels. Prices in PKR,
+            A multi-vendor marketplace for American streetwear — oversized tees, hoodies, cargo and independent labels. Prices in USD,
             shipped nationwide.
           </p>
         </div>
@@ -91,7 +91,7 @@ export async function StorefrontFooter() {
             {!isStaff && (
               <li>
                 <Link href="/vendor/application" className="hover:text-paper">
-                  Sell on TRAЕ — vendor application
+                  Sell on Diesel Dolls — vendor application
                 </Link>
               </li>
             )}
@@ -106,7 +106,7 @@ export async function StorefrontFooter() {
       </div>
       <div className="border-t border-hairline">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-[11px] text-faint sm:px-6">
-          <p>© {new Date().getFullYear()} {name || 'TRAЕ'} Marketplace · Pakistan</p>
+          <p>© {new Date().getFullYear()} {name || 'Diesel Dolls'} Marketplace</p>
           <p>Payments: Cash on Delivery · Bank transfer · Cards (sandbox)</p>
         </div>
       </div>

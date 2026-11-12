@@ -20,10 +20,21 @@ const CONFIRMED_STATUSES = [
   ORDER_STATUS.DELIVERED,
 ];
 
+const NOW = Date.now();
+const THIRTY_DAYS_AGO = new Date(NOW - 29 * 24 * 60 * 60 * 1000);
+THIRTY_DAYS_AGO.setHours(0, 0, 0, 0);
+
+const DAY_KEYS: string[] = (() => {
+  const keys: string[] = [];
+  for (let i = 29; i >= 0; i--) {
+    keys.push(new Date(NOW - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10));
+  }
+  return keys;
+})();
+
 export default async function AdminDashboardPage() {
   const admin = await requireAdminPage();
-  const thirtyDaysAgo = new Date(Date.now() - 29 * 24 * 60 * 60 * 1000);
-  thirtyDaysAgo.setHours(0, 0, 0, 0);
+  const thirtyDaysAgo = THIRTY_DAYS_AGO;
 
   const [
     totalOrders,
@@ -78,9 +89,7 @@ export default async function AdminDashboardPage() {
     const k = o.placedAt.toISOString().slice(0, 10);
     counts.set(k, (counts.get(k) ?? 0) + 1);
   }
-  for (let i = 29; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
-    const key = d.toISOString().slice(0, 10);
+  for (const key of DAY_KEYS) {
     trend.push({ day: key.slice(5), orders: counts.get(key) ?? 0 });
   }
 

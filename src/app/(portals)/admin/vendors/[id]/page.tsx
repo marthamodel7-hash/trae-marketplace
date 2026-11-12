@@ -99,11 +99,25 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           {vendor.bankAccounts.length > 0 && (
             <div className="mt-4">
               <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-faint">Saved bank accounts</p>
-              <div className="space-y-1 text-sm text-muted">
+              <p className="mb-3 text-xs text-faint">Verify requested changes only after checking the vendor’s bank evidence. Previously verified accounts cannot be reactivated by retrying an approval.</p>
+              <div className="space-y-3 text-sm text-muted">
                 {vendor.bankAccounts.map((b) => (
-                  <div key={b.id} className="flex justify-between">
-                    <span>{b.title} · {b.bankName}</span>
-                    <span className="font-mono">{maskedDec(b.iban)}</span>
+                  <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg hairline p-3">
+                    <div className="min-w-0 break-words">
+                      <p>{b.title} · {b.bankName}</p>
+                      <p className="mt-1 font-mono text-xs">{maskedDec(b.iban)}</p>
+                    </div>
+                    {b.isCurrent ? (
+                      <Badge tone="success">Current payout account</Badge>
+                    ) : (
+                      <AdminActionForm
+                        action={`/api/admin/vendors/${vendor.id}/bank-accounts/${b.id}/verify`}
+                        label="Verify bank account"
+                        payload={{ confirm: true }}
+                        modalTitle="Verify payout bank account?"
+                        confirmBody={`Confirm you have checked ${b.title} at ${b.bankName} (${maskedDec(b.iban)}). If this is an unverified request, it will replace the current payout destination and notify the vendor. Previously verified, superseded accounts are left unchanged.`}
+                      />
+                    )}
                   </div>
                 ))}
               </div>

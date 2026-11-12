@@ -7,6 +7,8 @@ export default defineConfig({
   resolve: {
     alias: {
       'server-only': fileURLToPath(new URL('./src/lib/__tests__/server-only-stub.ts', import.meta.url)),
+      '@/lib': fileURLToPath(new URL('./src/lib', import.meta.url)),
+      '@/lib/*': fileURLToPath(new URL('./src/lib/*', import.meta.url)),
     },
   },
   test: {

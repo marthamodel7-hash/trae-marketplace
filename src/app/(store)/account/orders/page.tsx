@@ -3,10 +3,10 @@ import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { Skeleton, StatusPill, EmptyState } from '@/components/ui/primitives';
 
-export const metadata = { title: 'Orders — TRAЕ account' };
+export const metadata = { title: 'Orders — Diesel Dolls account' };
 
 const PAGE_SIZE = 20;
 
@@ -55,13 +55,13 @@ async function Inner({ searchParams }: { searchParams: Promise<{ page?: string }
             <div className="min-w-0">
               <p className="font-display text-sm tabular-nums text-paper">{o.orderNo}</p>
               <p className="mt-0.5 text-xs text-muted">
-                {new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium' }).format(o.placedAt)} · {itemCount} item
+                {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(o.placedAt)} · {itemCount} item
                 {itemCount === 1 ? '' : 's'} · {stores.join(', ')}
               </p>
             </div>
             <div className="flex items-center gap-3">
               <StatusPill status={o.status} />
-              <span className="text-sm tabular-nums text-paper">{formatPKR(o.totalPaisa)}</span>
+              <span className="text-sm tabular-nums text-paper">{formatUSD(o.totalPaisa)}</span>
             </div>
           </Link>
         );

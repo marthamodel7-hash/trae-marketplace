@@ -9,6 +9,7 @@ type ServerLine = {
   slug: string;
   title: string;
   vendorName: string;
+  vendorSlug: string;
   image: string | null;
   size: string;
   color: string;
@@ -26,6 +27,7 @@ export function toCartLine(l: ServerLine): CartLine {
     slug: l.slug,
     title: l.title,
     vendorName: l.vendorName,
+    vendorSlug: l.vendorSlug,
     image: l.image ?? undefined,
     size: l.size,
     color: l.color,

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/db';
@@ -84,9 +85,9 @@ export default async function VendorLayout({ children }: { children: React.React
       accent="signal"
       user={{ name: user.name, email: user.email }}
       actions={
-        <a href="/" className="rounded-full hairline px-4 py-1.5 text-xs text-muted transition-colors hover:text-paper">
+        <Link href="/" className="rounded-full hairline px-4 py-1.5 text-xs text-muted transition-colors hover:text-paper">
           Storefront ↗
-        </a>
+        </Link>
       }
     >
       {!suspended && <StatusBanner status={profile?.status ?? null} reviewNote={profile?.reviewNote ?? null} hasProfile={!!profile} />}

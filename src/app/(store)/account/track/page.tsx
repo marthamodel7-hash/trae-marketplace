@@ -1,7 +1,7 @@
 import { PackageSearch } from 'lucide-react';
 import { TrackOrderForm } from '../../_components/track-order-form';
 
-export const metadata = { title: 'Track your order — TRAЕ' };
+export const metadata = { title: 'Track your order — Diesel Dolls' };
 
 export default function TrackPage() {
   return (

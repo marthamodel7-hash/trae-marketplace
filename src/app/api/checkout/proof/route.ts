@@ -6,10 +6,11 @@ import { requireUser } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
 import { notify } from '@/lib/notify';
 import { PAYMENT_METHOD } from '@/lib/enums';
+import { isBlobConfigured, putPrivateBlob } from '@/lib/blob';
 
 export const runtime = 'nodejs';
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const MIME_EXT: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
@@ -19,9 +20,9 @@ const MIME_EXT: Record<string, string> = {
 /**
  * POST /api/checkout/proof — attach (or replace) the bank-transfer payment
  * receipt for an order. Multipart fields: orderNo + file.
- * Bytes go to storage/private/payment-proof/<userId>/ — never served
- * publicly; admins view it through the gated document streamer
- * (services/admin.ts DOC_ENTITY_TABLES.payment reads Payment.proofKey).
+ * Bytes go to the private Blob store in production (storage/private/payment-proof
+ * in local development) — never served publicly; admins view it through the
+ * gated document streamer (services/admin.ts DOC_ENTITY_TABLES.payment).
  */
 export const POST = api(async (req: Request) => {
   const user = await requireUser();
@@ -53,13 +54,19 @@ export const POST = api(async (req: Request) => {
 
   const ext = MIME_EXT[file.type];
   if (!ext) throw new ApiError(415, 'Only JPG, PNG or WebP images are allowed.', 'BAD_TYPE');
-  if (file.size === 0 || file.size > MAX_BYTES) throw new ApiError(413, 'The image must be between 1 byte and 5 MB.', 'BAD_SIZE');
+  if (file.size === 0 || file.size > MAX_BYTES) throw new ApiError(413, 'The image must be between 1 byte and 4 MB.', 'BAD_SIZE');
 
-  const dir = path.join(process.cwd(), 'storage', 'private', 'payment-proof', user.id);
-  await mkdir(dir, { recursive: true });
+  const buf = Buffer.from(await file.arrayBuffer());
   const name = `${crypto.randomBytes(8).toString('hex')}.${ext}`;
-  await writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
   const storageKey = `payment-proof/${user.id}/${name}`;
+
+  if (isBlobConfigured('private')) {
+    await putPrivateBlob(storageKey, buf, file.type);
+  } else {
+    const dir = path.join(process.cwd(), 'storage', 'private', 'payment-proof', user.id);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, name), buf, { flag: 'wx' });
+  }
 
   await prisma.payment.update({ where: { id: payment.id }, data: { proofKey: storageKey } });
   await notify(prisma, user.id, {

@@ -7,7 +7,7 @@ import { useCart, cartSubtotalPaisa } from '@/stores/cart';
 import { syncCartFromServer, toCartLine } from '@/app/(store)/_components/cart-client';
 import { Button, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/overlay';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 
 type SyncPayload = { lines: Parameters<typeof toCartLine>[0][] };
 
@@ -38,9 +38,7 @@ export default function CartPage() {
   const grouped = useMemo(() => {
     const map = new Map<string, typeof lines>();
     for (const l of lines) {
-      const arr = map.get(l.vendorName) ?? [];
-      arr.push(l);
-      map.set(l.vendorName, arr);
+      map.set(l.vendorSlug, [...(map.get(l.vendorSlug) ?? []), l]);
     }
     return [...map.entries()];
   }, [lines]);
@@ -108,11 +106,11 @@ export default function CartPage() {
       ) : (
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
           <div className="space-y-10">
-            {grouped.map(([vendor, vlines]) => (
-              <section key={vendor}>
+            {grouped.map(([vendorSlug, vlines]) => (
+              <section key={vendorSlug}>
                 <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.16em] text-faint">
-                  <Link href="/shop" className="hover:text-paper">
-                    {vendor}
+                  <Link href={`/store/${vendorSlug}`} className="hover:text-paper">
+                    {vlines[0].vendorName}
                   </Link>
                 </p>
                 <div className="divide-y divide-[rgba(255,255,255,0.07)]">
@@ -131,7 +129,7 @@ export default function CartPage() {
                           {l.title}
                         </Link>
                         <p className="mt-0.5 text-xs text-muted">
-                          {l.color} / {l.size} · {formatPKR(l.unitPricePaisa)} each
+                          {l.color} / {l.size} · {formatUSD(l.unitPricePaisa)} each
                         </p>
                         {l.stock <= 5 && l.stock > 0 && <p className="mt-1 text-[11px] text-warning">Only {l.stock} left</p>}
                         {l.stock === 0 && <p className="mt-1 text-[11px] text-danger">Out of stock — remove to check out</p>}
@@ -151,7 +149,7 @@ export default function CartPage() {
                           </button>
                         </div>
                       </div>
-                      <p className="shrink-0 self-start pt-0.5 text-sm tabular-nums text-paper">{formatPKR(l.unitPricePaisa * l.quantity)}</p>
+                      <p className="shrink-0 self-start pt-0.5 text-sm tabular-nums text-paper">{formatUSD(l.unitPricePaisa * l.quantity)}</p>
                     </div>
                   ))}
                 </div>
@@ -163,7 +161,7 @@ export default function CartPage() {
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">Summary</p>
             <div className="mt-4 flex items-baseline justify-between">
               <span className="text-sm text-muted">Subtotal</span>
-              <span className="font-display text-xl tabular-nums">{formatPKR(subtotal)}</span>
+              <span className="font-display text-xl tabular-nums">{formatUSD(subtotal)}</span>
             </div>
             <p className="mt-2 text-[11px] leading-relaxed text-faint">
               Shipping is quoted per store at checkout by destination city — {grouped.length} {grouped.length === 1 ? 'shipment' : 'shipments'} in this cart.

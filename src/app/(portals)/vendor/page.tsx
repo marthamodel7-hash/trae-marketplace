@@ -36,9 +36,9 @@ export default async function VendorHome() {
               <Button>{profile ? 'View application status' : 'Start vendor application'}</Button>
             </Link>
             {!profile && (
-              <a href="/" className="inline-flex items-center">
+              <Link href="/" className="inline-flex items-center">
                 <Button variant="secondary">Browse the marketplace</Button>
-              </a>
+              </Link>
             )}
           </div>
         </div>

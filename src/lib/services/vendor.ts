@@ -10,6 +10,7 @@ import { recordAudit } from '@/lib/audit';
 import { notify } from '@/lib/notify';
 import { getSetting } from '@/lib/settings';
 import { encryptSecret, decryptSecret, maskSecret } from '@/lib/crypto';
+import { isBlobConfigured, putPrivateBlob, putPublicBlob, privateBlobExists } from '@/lib/blob';
 import { hashPassword, verifyPassword } from '@/lib/auth';
 import { requireUser, requireRole, requireVendorPage } from '@/lib/rbac';
 import {
@@ -83,10 +84,17 @@ export function fulfillmentAddressVisible(status: string): boolean {
 
 const IMAGE_MIME_EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const DOC_MIME_EXT: Record<string, string> = { ...IMAGE_MIME_EXT, 'application/pdf': 'pdf' };
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const MAX_DOC_BYTES = 10 * 1024 * 1024;
-const UPLOAD_URL_RE = /^\/uploads\/[a-f0-9]{16,40}\.(jpg|jpeg|png|webp)$/;
-const STORAGE_KEY_RE = /^[a-f0-9]{16,40}\.(jpg|jpeg|png|webp|pdf)$/;
+// Vercel Functions cap request bodies at 4.5 MB, so stay safely below it.
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_DOC_BYTES = 4 * 1024 * 1024;
+const BLOB_PUBLIC_HOST = 'https://[a-z0-9-]+\\.public\\.blob\\.vercel-storage\\.com';
+const UPLOAD_PATH = `/uploads/[a-f0-9]{16,40}\\.(?:jpg|jpeg|png|webp)`;
+// Portal uploads (local in dev, Blob URL in production).
+const UPLOAD_URL_RE = new RegExp(`^(?:${UPLOAD_PATH}|${BLOB_PUBLIC_HOST}${UPLOAD_PATH})$`);
+// Seeded catalog art lives under public/products and is a legitimate app-served image source.
+const CATALOG_ASSET_RE = /^\/products\/[a-z0-9-]+\.(svg|jpg|jpeg|png|webp)$/;
+// Private object key: optional safe folders (documents/, return-evidence/<id>/, payment-proof/<id>/).
+const STORAGE_KEY_RE = /^(?:[a-z0-9-]+\/)*[a-f0-9]{8,40}\.(jpg|jpeg|png|webp|pdf)$/;
 
 // ------------------------------------------------------------------
 // Schemas (application extras — validation.ts is shared/read-only)
@@ -99,7 +107,7 @@ export const documentInputSchema = z.object({
   storageKey: z.string().regex(STORAGE_KEY_RE, 'Document must be uploaded first.'),
   fileName: z.string().trim().min(1).max(200),
   mime: z.string().min(3).max(100),
-  sizeBytes: z.number().int().min(1).max(20_000_000),
+  sizeBytes: z.number().int().min(1).max(MAX_DOC_BYTES),
 });
 
 export const applicationPayloadSchema = vendorApplicationSchema.extend({
@@ -288,20 +296,30 @@ async function readFormFile(req: Request, allowed: Record<string, string>, maxBy
   return { buf, ext, fileName: file.name.slice(0, 200), mime: file.type, sizeBytes: file.size };
 }
 
-/** Store a confidential document OUTSIDE public/ and return its metadata (no VendorDocument row yet). */
+/** Store a confidential document outside public/ and return its metadata (no VendorDocument row yet). */
 export async function savePrivateDocument(req: Request) {
   const { buf, ext, fileName, mime, sizeBytes } = await readFormFile(req, DOC_MIME_EXT, MAX_DOC_BYTES, 'document');
-  const storageKey = `${shortId(16)}.${ext}`;
-  const dir = path.resolve(process.cwd(), 'storage', 'private');
-  await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(path.join(dir, storageKey), buf);
+  const storageKey = `documents/${shortId(16)}.${ext}`;
+  if (isBlobConfigured('private')) {
+    await putPrivateBlob(storageKey, buf, mime);
+    return { storageKey, fileName, mime, sizeBytes };
+  }
+  const base = path.resolve(process.cwd(), 'storage', 'private');
+  const full = path.resolve(base, storageKey);
+  if (!full.startsWith(base)) throw new ApiError(400, 'Invalid document path.', 'BAD_PATH');
+  await fs.mkdir(path.dirname(full), { recursive: true });
+  await fs.writeFile(full, buf);
   return { storageKey, fileName, mime, sizeBytes };
 }
 
-/** Store a catalog/brand image under public/uploads and return its public URL. */
+/** Store a catalog/brand image publicly and return its URL. */
 export async function savePublicImage(req: Request) {
   const { buf, ext, fileName, mime, sizeBytes } = await readFormFile(req, IMAGE_MIME_EXT, MAX_IMAGE_BYTES, 'image');
   const name = `${shortId(16)}.${ext}`;
+  if (isBlobConfigured('public')) {
+    const blob = await putPublicBlob(`uploads/${name}`, buf, mime);
+    return { url: blob.url, fileName, mime, sizeBytes };
+  }
   const dir = path.resolve(process.cwd(), 'public', 'uploads');
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, name), buf);
@@ -309,13 +327,22 @@ export async function savePublicImage(req: Request) {
 }
 
 function assertUploadUrl(url: string): void {
-  if (!UPLOAD_URL_RE.test(url)) throw new ApiError(422, 'Invalid image reference — upload images through the vendor portal.', 'BAD_IMAGE');
+  // Accept portal uploads and seeded catalog art; reject external URLs and path traversal.
+  if (!UPLOAD_URL_RE.test(url) && !CATALOG_ASSET_RE.test(url)) {
+    throw new ApiError(422, 'Invalid image reference — upload images through the vendor portal.', 'BAD_IMAGE');
+  }
 }
 
 async function assertStorageKeysExist(keys: string[]): Promise<void> {
   const base = path.resolve(process.cwd(), 'storage', 'private');
   for (const key of keys) {
     if (!STORAGE_KEY_RE.test(key)) throw new ApiError(422, 'Invalid document reference.', 'BAD_DOC_KEY');
+    if (isBlobConfigured('private')) {
+      if (!(await privateBlobExists(key))) {
+        throw new ApiError(422, 'A referenced document upload is missing — re-upload it.', 'DOC_MISSING');
+      }
+      continue;
+    }
     const full = path.resolve(base, key);
     if (!full.startsWith(base)) throw new ApiError(400, 'Invalid document path.', 'BAD_PATH');
     try {
@@ -631,7 +658,7 @@ export async function submitProductChanges(user: User, profile: VendorProfile, p
         compareAtPaisa: input.compareAtPaisa ?? null,
         sizesCsv: [...new Set(variants.map((v) => v.size))].join(','),
         colorsCsv: [...new Set(variants.map((v) => v.color))].join(','),
-        status: product.status === PRODUCT_STATUS.REJECTED ? PRODUCT_STATUS.PENDING : product.status,
+        status: product.status === PRODUCT_STATUS.REJECTED || (product.status === PRODUCT_STATUS.DRAFT && product.rejectionReason) ? PRODUCT_STATUS.PENDING : product.status,
         rejectionReason: null,
       },
     });

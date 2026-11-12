@@ -5,7 +5,7 @@ import { prisma } from '@/lib/db';
 import { Skeleton } from '@/components/ui/primitives';
 import { AddressBook, type AddressRow } from '../../_components/address-book';
 
-export const metadata = { title: 'Addresses — TRAЕ account' };
+export const metadata = { title: 'Addresses — Diesel Dolls account' };
 
 async function Inner() {
   const user = await getCurrentUser();
@@ -19,7 +19,7 @@ async function Inner() {
     line1: a.line1,
     line2: a.line2,
     city: a.city,
-    province: a.province,
+    state: a.province,
     postalCode: a.postalCode,
     isDefault: a.isDefault,
   }));

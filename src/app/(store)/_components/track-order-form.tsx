@@ -73,7 +73,7 @@ export function TrackOrderForm() {
               <div>
                 <p className="font-display text-lg tabular-nums">{result.orderNo}</p>
                 <p className="text-xs text-muted">
-                  Placed {new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium' }).format(new Date(result.placedAt))}
+                  Placed {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(result.placedAt))}
                 </p>
               </div>
               <div className="flex gap-1.5">
@@ -112,7 +112,7 @@ export function TrackOrderForm() {
                       {vo.shipments[0].events.map((ev, i) => (
                         <li key={i} className="flex items-baseline gap-3 text-xs">
                           <span className="shrink-0 tabular-nums text-faint">
-                            {new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ev.occurredAt))}
+                            {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ev.occurredAt))}
                           </span>
                           <span className="text-muted">
                             {ev.status.replaceAll('_', ' ')}

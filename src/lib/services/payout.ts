@@ -1,5 +1,5 @@
 import 'server-only';
-import type { PayoutRequest } from '@prisma/client';
+import type { PayoutRequest, Prisma } from '@prisma/client';
 import { prisma } from '../db';
 import { ApiError } from '../api';
 import { LEDGER_TYPE, PAYOUT_STATUS } from '../enums';
@@ -23,25 +23,34 @@ async function requireVendorProfile(vendorUserId: string) {
   return profile;
 }
 
+/** Serialize reservation and completion against the same vendor; Prisma binds the id. */
+async function lockVendorPayouts(tx: Prisma.TransactionClient, vendorId: string): Promise<void> {
+  await tx.$queryRaw`SELECT "id" FROM "VendorProfile" WHERE "id" = ${vendorId} FOR UPDATE`;
+}
+
 export async function requestPayout(vendorUserId: string, amountPaisa: number): Promise<PayoutRequest> {
   const profile = await requireVendorProfile(vendorUserId);
   if (!Number.isInteger(amountPaisa) || amountPaisa <= 0) {
     throw new ApiError(422, 'Payout amount must be a positive integer in paisa.', 'VALIDATION');
   }
 
-  const summary = await vendorBalanceSummary(prisma, profile.id);
-  if (amountPaisa > summary.eligiblePaisa) {
-    throw new ApiError(
-      422,
-      `Payout exceeds eligible balance (${formatPKR(Math.max(summary.eligiblePaisa, 0))}). Settlement windows and outstanding refunds reduce what can be withdrawn.`,
-      'EXCEEDS_ELIGIBLE',
-      { eligiblePaisa: summary.eligiblePaisa, requestedPaisa: amountPaisa },
-    );
-  }
+  const { payout, eligibleAtRequest } = await prisma.$transaction(async (tx) => {
+    await lockVendorPayouts(tx, profile.id);
+    const summary = await vendorBalanceSummary(tx, profile.id);
+    if (amountPaisa > summary.eligiblePaisa) {
+      throw new ApiError(
+        422,
+        `Payout exceeds eligible balance (${formatPKR(Math.max(summary.eligiblePaisa, 0))}). Settlement windows and outstanding refunds reduce what can be withdrawn.`,
+        'EXCEEDS_ELIGIBLE',
+        { eligiblePaisa: summary.eligiblePaisa, requestedPaisa: amountPaisa },
+      );
+    }
 
-  const payout = await prisma.payoutRequest.create({
-    data: { vendorId: profile.id, amountPaisa, status: PAYOUT_STATUS.REQUESTED },
-  });
+    const payout = await tx.payoutRequest.create({
+      data: { vendorId: profile.id, amountPaisa, status: PAYOUT_STATUS.REQUESTED },
+    });
+    return { payout, eligibleAtRequest: summary.eligiblePaisa };
+  }, { isolationLevel: 'ReadCommitted' });
 
   await notifyAdmins(prisma, {
     type: 'PAYOUT_REQUESTED',
@@ -61,13 +70,13 @@ export async function requestPayout(vendorUserId: string, amountPaisa: number): 
     action: 'PAYOUT_REQUESTED',
     entityType: 'PayoutRequest',
     entityId: payout.id,
-    meta: { amountPaisa, eligibleAtRequest: summary.eligiblePaisa },
+    meta: { amountPaisa, eligibleAtRequest },
   });
   return payout;
 }
 
-async function loadPayout(payoutId: string) {
-  const payout = await prisma.payoutRequest.findUnique({
+async function loadPayout(payoutId: string, db: Prisma.TransactionClient = prisma) {
+  const payout = await db.payoutRequest.findUnique({
     where: { id: payoutId },
     include: { vendor: { include: { user: { select: { id: true, name: true } } } } },
   });
@@ -108,12 +117,15 @@ export async function completePayout(adminUserId: string, payoutId: string, bank
   if (!ref) {
     throw new ApiError(400, 'payout cannot be completed without a recorded bank transfer reference', 'BANK_REFERENCE_REQUIRED');
   }
-  const payout = await loadPayout(payoutId);
-  if (payout.status !== PAYOUT_STATUS.APPROVED) {
-    throw new ApiError(422, `Payout is ${payout.status.toLowerCase()} — only APPROVED payouts can be completed.`, 'ILLEGAL_STATE');
-  }
+  const { vendorId } = await loadPayout(payoutId);
+  const payout = await prisma.$transaction(async (tx) => {
+    // Keep the reservation-to-debit transition out of requestPayout's balance reads.
+    await lockVendorPayouts(tx, vendorId);
+    const payout = await loadPayout(payoutId, tx);
+    if (payout.status !== PAYOUT_STATUS.APPROVED) {
+      throw new ApiError(422, `Payout is ${payout.status.toLowerCase()} — only APPROVED payouts can be completed.`, 'ILLEGAL_STATE');
+    }
 
-  await prisma.$transaction(async (tx) => {
     // PAYOUT debit against the vendor ledger — settled immediately (money left the platform).
     await postLedger(tx, {
       vendorId: payout.vendorId,
@@ -134,7 +146,8 @@ export async function completePayout(adminUserId: string, payoutId: string, bank
       body: `${formatPKR(payout.amountPaisa)} was transferred to your bank account (reference ${maskSecret(ref)}).`,
       link: '/vendor/payouts',
     });
-  });
+    return payout;
+  }, { isolationLevel: 'ReadCommitted' });
 
   await recordAudit({
     actorId: adminUserId,

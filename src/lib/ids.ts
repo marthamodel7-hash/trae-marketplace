@@ -13,7 +13,7 @@ export function slugify(input: string): string {
 
 /** Uniquify against existing slugs; caller passes taken slugs or checks DB. */
 export async function uniqueSlug(base: string, taken: (candidate: string) => Promise<boolean>): Promise<string> {
-  let slug = slugify(base) || 'item';
+  const slug = slugify(base) || 'item';
   if (!(await taken(slug))) return slug;
   for (let i = 2; i < 1000; i++) {
     const candidate = `${slug}-${i}`;

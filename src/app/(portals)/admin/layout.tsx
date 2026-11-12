@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { requireAdminPage } from '@/lib/rbac';
 import { PortalShell, type NavSection } from '@/components/layout/portal-shell';
 import { pendingCounts } from './_lib/queries';
-import { Banknote, ClipboardCheck, CreditCard, Landmark, LayoutDashboard, Package, Percent, RotateCcw, ScrollText, Settings, ShoppingCart, Store, Tags, Truck, Users, Wallet } from 'lucide-react';
+import { Banknote, ClipboardCheck, CreditCard, Landmark, LayoutDashboard, MessageSquare, Package, Percent, RotateCcw, ScrollText, Settings, ShoppingCart, Store, Tags, Truck, Users, Wallet } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,6 +29,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       items: [
         { href: '/admin/orders', label: 'Orders', icon: <ShoppingCart /> },
         { href: '/admin/customers', label: 'Customers', icon: <Users /> },
+        { href: '/admin/support', label: 'Support', icon: <MessageSquare /> },
         { href: '/admin/payments', label: 'Payments', icon: <CreditCard />, badge: c.paymentsAwaiting },
         { href: '/admin/returns', label: 'Returns', icon: <RotateCcw />, badge: c.returns },
         { href: '/admin/refunds', label: 'Refunds', icon: <Landmark /> },

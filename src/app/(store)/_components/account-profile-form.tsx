@@ -37,7 +37,7 @@ export function ProfileForm({ name, phone, email }: { name: string; phone: strin
         <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" />
       </Field>
       <Field label="Phone" error={errors.phone} hint="Helps couriers reach you">
-        <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" placeholder="0300-1234567" />
+        <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" placeholder="415-555-0199" />
       </Field>
       <Field label="Email" hint="Contact support to change the sign-in email">
         <Input value={email} readOnly disabled />

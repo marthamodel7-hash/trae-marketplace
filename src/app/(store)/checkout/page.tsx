@@ -10,7 +10,7 @@ import { loadCartForRequest } from '@/lib/services/cart';
 import { CheckoutForm, type CheckoutAddress, type CheckoutLine } from '../_components/checkout-form';
 import { Skeleton } from '@/components/ui/primitives';
 
-export const metadata = { title: 'Checkout — TRAЕ' };
+export const metadata = { title: 'Checkout — Diesel Dolls' };
 
 async function CheckoutInner() {
   const user = await getCurrentUser();
@@ -34,7 +34,7 @@ async function CheckoutInner() {
         line1: a.line1,
         line2: a.line2,
         city: a.city,
-        province: a.province,
+        state: a.province,
         postalCode: a.postalCode,
         isDefault: a.isDefault,
       }))}

@@ -64,7 +64,7 @@ async function PdpInner({ params }: { params: Promise<{ slug: string }> }) {
     brand: { '@type': 'Brand', name: product.brandLabel ?? product.vendor.storeName },
     offers: {
       '@type': 'AggregateOffer',
-      priceCurrency: 'PKR',
+      priceCurrency: 'USD',
       lowPrice: Math.min(...(variants.length ? variants.map((v) => v.pricePaisa) : [product.basePricePaisa])) / 100,
       highPrice: Math.max(...(variants.length ? variants.map((v) => v.pricePaisa) : [product.basePricePaisa])) / 100,
       availability: variants.some((v) => v.stock > 0) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',

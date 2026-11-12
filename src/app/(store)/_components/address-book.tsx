@@ -13,17 +13,17 @@ export type AddressRow = {
   line1: string;
   line2: string | null;
   city: string;
-  province: string;
+  state: string;
   postalCode: string | null;
   isDefault: boolean;
 };
 
-const PROVINCES = ['Punjab', 'Sindh', 'KPK', 'Balochistan', 'Islam Capital', 'Gilgit-Baltistan', 'Azad Kashmir'];
+const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'];
 
-const EMPTY = { label: '', recipient: '', phone: '', line1: '', line2: '', city: '', province: 'Punjab', postalCode: '' };
+const EMPTY = { label: '', recipient: '', phone: '', line1: '', line2: '', city: '', state: 'California', postalCode: '' };
 
 function toForm(a: AddressRow) {
-  return { label: a.label ?? '', recipient: a.recipient, phone: a.phone, line1: a.line1, line2: a.line2 ?? '', city: a.city, province: a.province, postalCode: a.postalCode ?? '' };
+  return { label: a.label ?? '', recipient: a.recipient, phone: a.phone, line1: a.line1, line2: a.line2 ?? '', city: a.city, state: a.state, postalCode: a.postalCode ?? '' };
 }
 
 type EditTarget = { mode: 'create' } | { mode: 'edit'; id: string } | null;
@@ -141,7 +141,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
                 {a.line1}
                 {a.line2 ? `, ${a.line2}` : ''}
                 <br />
-                {a.city}, {a.province}
+                {a.city}, {a.state}
                 {a.postalCode ? ` ${a.postalCode}` : ''}
                 <br />
                 {a.phone}
@@ -169,7 +169,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
           <Field label="Recipient" required error={errors.recipient}>
             <Input value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} autoComplete="name" />
           </Field>
-          <Field label="Phone" required error={errors.phone} hint="e.g. 0300-1234567">
+          <Field label="Phone" required error={errors.phone} hint="e.g. 415-555-0199">
             <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" />
           </Field>
           <div className="sm:col-span-2">
@@ -185,11 +185,11 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
           <Field label="City" required error={errors.city} hint="Shipping is quoted per city">
             <Input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
           </Field>
-          <Field label="Province" required>
-            <Select value={form.province} onChange={(e) => setForm({ ...form, province: e.target.value })}>
-              {PROVINCES.map((p) => (
-                <option key={p} value={p}>
-                  {p}
+          <Field label="State" required>
+            <Select value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })}>
+              {STATES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
                 </option>
               ))}
             </Select>

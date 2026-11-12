@@ -8,7 +8,7 @@ import { Skeleton, EmptyState } from '@/components/ui/primitives';
 import type { ProductCardData } from '@/components/storefront/product-card';
 import { WishlistGrid } from '../../_components/wishlist-grid';
 
-export const metadata = { title: 'Wishlist — TRAЕ account' };
+export const metadata = { title: 'Wishlist — Diesel Dolls account' };
 
 async function Inner() {
   const user = await getCurrentUser();

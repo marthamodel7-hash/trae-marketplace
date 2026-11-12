@@ -11,6 +11,41 @@ async function fundedVendor(salePaisa = 100_000, commissionPaisa = 10_000) {
   return { user, profile };
 }
 
+/** Force both operations into the race using real PostgreSQL locks, not timing sleeps. */
+async function racePayoutWrites<T>(operations: (() => Promise<T>)[]): Promise<PromiseSettledResult<T>[]> {
+  let results: Promise<PromiseSettledResult<T>[]> | undefined;
+  try {
+    await prisma.$transaction(async (tx) => {
+      // Reads remain possible, but INSERT/UPDATE must wait until this transaction ends.
+      await tx.$executeRaw`LOCK TABLE "PayoutRequest" IN SHARE MODE`;
+      const [{ pid }] = await tx.$queryRaw<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`;
+      results = Promise.allSettled(operations.map((operation) => operation()));
+
+      await expect.poll(async () => {
+        // Before the fix both writes wait on us. With vendor locking, the second
+        // operation waits on the first, which waits on us. Include that chain.
+        const [{ count }] = await tx.$queryRaw<{ count: number }[]>`
+          WITH RECURSIVE blocked(pid) AS (
+            SELECT DISTINCT pid FROM pg_locks
+            WHERE NOT granted AND ${pid} = ANY(pg_blocking_pids(pid))
+            UNION
+            SELECT locks.pid FROM pg_locks AS locks
+            JOIN blocked ON blocked.pid = ANY(pg_blocking_pids(locks.pid))
+            WHERE NOT locks.granted
+          )
+          SELECT COUNT(*)::int AS count FROM blocked
+        `;
+        return count;
+      }, { timeout: 2_000, interval: 10 }).toBe(operations.length);
+    });
+    if (!results) throw new Error('Concurrent payout operations did not start.');
+    return await results;
+  } finally {
+    // Even a failed barrier must release its locks and drain operations before wipe().
+    await results;
+  }
+}
+
 describe('payout lifecycle', () => {
   beforeEach(wipe);
 
@@ -43,6 +78,67 @@ describe('payout lifecycle', () => {
       prisma.notification.findFirst({ where: { userId: admin.id, type: 'PAYOUT_REQUESTED' } }),
     ).resolves.toBeTruthy();
     void profile;
+  });
+
+  it('reserves eligible funds only once when concurrent requests together exceed the balance', async () => {
+    const { user, profile } = await fundedVendor(100_000, 10_000);
+    const admin = await makeAdmin();
+
+    const results = await racePayoutWrites([
+      () => requestPayout(user.id, 60_000),
+      () => requestPayout(user.id, 60_000),
+    ]);
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    expect(results.filter((result) => result.status === 'rejected')).toMatchObject([
+      { reason: { status: 422, code: 'EXCEEDS_ELIGIBLE' } },
+    ]);
+
+    const payouts = await prisma.payoutRequest.findMany({ where: { vendorId: profile.id } });
+    expect(payouts).toHaveLength(1);
+    expect(payouts[0]).toMatchObject({ amountPaisa: 60_000, status: PAYOUT_STATUS.REQUESTED });
+    expect(await vendorBalanceSummary(prisma, profile.id)).toMatchObject({
+      netPaisa: 90_000, pendingPayoutRequestedPaisa: 60_000, eligiblePaisa: 30_000, paidOutPaisa: 0,
+    });
+    const audits = await prisma.auditLog.findMany({ where: { actorId: user.id, action: 'PAYOUT_REQUESTED' } });
+    expect(audits).toHaveLength(1);
+    expect(audits[0].entityId).toBe(payouts[0].id);
+    expect(JSON.parse(audits[0].meta!)).toEqual({ amountPaisa: 60_000, eligibleAtRequest: 90_000 });
+    for (const userId of [user.id, admin.id]) {
+      expect(await prisma.notification.count({ where: { userId, type: 'PAYOUT_REQUESTED' } })).toBe(1);
+    }
+  });
+
+  it('debits and notifies only once for concurrent and repeated completion', async () => {
+    const { user, profile } = await fundedVendor(90_000, 0);
+    const admin = await makeAdmin();
+    const payout = await requestPayout(user.id, 90_000);
+    await authorizePayout(admin.id, payout.id);
+
+    const results = await racePayoutWrites([
+      () => completePayout(admin.id, payout.id, 'HBL-FIRST-1111'),
+      () => completePayout(admin.id, payout.id, 'HBL-SECOND-2222'),
+    ]);
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    expect(results.filter((result) => result.status === 'rejected')).toMatchObject([
+      { reason: { status: 422, code: 'ILLEGAL_STATE' } },
+    ]);
+    const completed = await prisma.payoutRequest.findUniqueOrThrow({ where: { id: payout.id } });
+    expect(completed.status).toBe(PAYOUT_STATUS.COMPLETED);
+    expect(completed.bankReference).toBe(results[0].status === 'fulfilled' ? 'HBL-FIRST-1111' : 'HBL-SECOND-2222');
+
+    await expect(completePayout(admin.id, payout.id, 'HBL-RETRY-3333')).rejects.toMatchObject({
+      status: 422, code: 'ILLEGAL_STATE',
+    });
+    expect(await prisma.payoutRequest.findUniqueOrThrow({ where: { id: payout.id } })).toEqual(completed);
+    const debits = await prisma.ledgerEntry.findMany({ where: { payoutRequestId: payout.id } });
+    expect(debits).toHaveLength(1);
+    expect(debits[0]).toMatchObject({ entryType: LEDGER_TYPE.PAYOUT, amountPaisa: -90_000, reference: completed.bankReference });
+    expect(await vendorBalanceSummary(prisma, profile.id)).toMatchObject({
+      netPaisa: 0, eligiblePaisa: 0, pendingPayoutRequestedPaisa: 0, paidOutPaisa: 90_000,
+    });
+    await expect(requestPayout(user.id, 1)).rejects.toMatchObject({ status: 422, code: 'EXCEEDS_ELIGIBLE' });
+    expect(await prisma.notification.count({ where: { userId: user.id, type: 'PAYOUT_COMPLETED' } })).toBe(1);
+    expect(await prisma.auditLog.count({ where: { entityId: payout.id, action: 'PAYOUT_COMPLETED' } })).toBe(1);
   });
 
   it('REQUESTED → APPROVED → COMPLETED posts the PAYOUT debit and requires a bank reference', async () => {

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button, Field, Input, Textarea } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/overlay';
 
-type Row = { id: string; label: string; subLabel: string; duePaisa: number; collectedPaisa: number | null };
+type Row = { id: string; label: string; subLabel: string; duePaisa: number; collectedPaisa: number | null; deductionPaisa: number };
 
 /** Batch COD reconciliation with honest variance display; RECONCILED triggers deferred revenue posting server-side. */
 export function CodBatchReconcile({ rows }: { rows: Row[] }) {
@@ -17,9 +17,9 @@ export function CodBatchReconcile({ rows }: { rows: Row[] }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ variance: number; posted: number } | null>(null);
 
-  const expectedPaisa = useMemo(() => rows.filter((r) => selected.has(r.id)).reduce((a, r) => a + (r.collectedPaisa ?? r.duePaisa), 0), [rows, selected]);
+  const expectedPaisa = useMemo(() => rows.filter((r) => selected.has(r.id)).reduce((a, r) => a + (r.collectedPaisa ?? 0) - r.deductionPaisa, 0), [rows, selected]);
   const receivedPaisa = Math.round((Number(received) || 0) * 100);
-  const variancePaisa = receivedPaisa - expectedPaisa;
+  const variancePaisa = expectedPaisa - receivedPaisa;
 
   function toggle(id: string) {
     setSelected((s) => {

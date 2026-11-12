@@ -9,7 +9,7 @@ import { toCartLine } from '@/app/(store)/_components/cart-client';
 import { Button } from '@/components/ui/primitives';
 import { Price } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/overlay';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 
 export type BuyVariant = { id: string; size: string; color: string; stock: number; pricePaisa: number };
 export type BuyProduct = {
@@ -65,6 +65,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
       slug: product.slug,
       title: product.title,
       vendorName: product.vendorName,
+      vendorSlug: product.vendorSlug,
       image: product.image ?? undefined,
       size: selected.size,
       color: selected.color,
@@ -224,7 +225,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
           {soldOut ? 'Sold out' : !selected || selected.stock < 1 ? 'Unavailable in this pick' : (
             <>
               <ShoppingBag className="size-4" />
-              Add to cart — {formatPKR(price * Math.min(qty, Math.max(maxQty, 1)))}
+              Add to cart — {formatUSD(price * Math.min(qty, Math.max(maxQty, 1)))}
             </>
           )}
         </Button>

@@ -36,10 +36,10 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
   const inStock = sp.inStock === '1';
   const sort = (SORTS.some((s) => s.value === first(sp.sort)) ? first(sp.sort) : 'new') as ShopSort;
   const page = Math.max(1, Number(first(sp.page)) || 1);
-  const minRupees = Number(first(sp.minPrice));
-  const maxRupees = Number(first(sp.maxPrice));
-  const minPrice = Number.isFinite(minRupees) && minRupees > 0 ? Math.round(minRupees * 100) : undefined;
-  const maxPrice = Number.isFinite(maxRupees) && maxRupees > 0 ? Math.round(maxRupees * 100) : undefined;
+  const minDollars = Number(first(sp.minPrice));
+  const maxDollars = Number(first(sp.maxPrice));
+  const minPrice = Number.isFinite(minDollars) && minDollars > 0 ? Math.round(minDollars * 100) : undefined;
+  const maxPrice = Number.isFinite(maxDollars) && maxDollars > 0 ? Math.round(maxDollars * 100) : undefined;
   const categoryIds = categorySlug ? (await categoryIdsForSlug(categorySlug))?.ids : undefined;
   if (categorySlug && !categoryIds) {
     return (
@@ -142,7 +142,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
             </div>
 
             <div>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Price (Rs.)</p>
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Price ($)</p>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -150,7 +150,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   min={0}
                   defaultValue={minPrice ? Math.round(minPrice / 100) : ''}
                   placeholder="Min"
-                  aria-label="Minimum price in rupees"
+                  aria-label="Minimum price in dollars"
                   className="w-full rounded-lg border border-hairline bg-ink-800/70 px-2.5 py-2 text-sm text-paper placeholder:text-faint focus:outline-none"
                 />
                 <span className="text-faint">–</span>
@@ -160,7 +160,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   min={0}
                   defaultValue={maxPrice ? Math.round(maxPrice / 100) : ''}
                   placeholder="Max"
-                  aria-label="Maximum price in rupees"
+                  aria-label="Maximum price in dollars"
                   className="w-full rounded-lg border border-hairline bg-ink-800/70 px-2.5 py-2 text-sm text-paper placeholder:text-faint focus:outline-none"
                 />
               </div>

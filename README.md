@@ -75,10 +75,14 @@ npm run dev
 
 | Var | Required | Notes |
 |---|---|---|
-| `DATABASE_URL` | yes | `postgresql://…` |
+| `DATABASE_URL` | yes | `postgresql://…` (Neon on Vercel) |
 | `SESSION_SECRET` | yes | opaque session token signing |
 | `DATA_ENCRYPTION_KEY` | yes | 32-byte hex; rotates require re-encryption of CNIC/IBAN fields |
 | `APP_URL` | yes | absolute links in notifications |
+| `BLOB_PUBLIC_STORE_ID` | prod | Vercel Blob store for public images |
+| `BLOB_PRIVATE_STORE_ID` | prod | Vercel Blob store for CNIC/payment/return documents |
+| `BLOB_PUBLIC_READ_WRITE_TOKEN` | — | local/CI only; OIDC is used on Vercel |
+| `BLOB_PRIVATE_READ_WRITE_TOKEN` | — | local/CI only; OIDC is used on Vercel |
 | `NODE_ENV` | — | standard |
 
 ## Marketplace workflows at a glance

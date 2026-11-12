@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { VENDOR_STATUS } from '@/lib/enums';
 import { queryShopPage, categoryIdsForSlug } from '@/lib/services/catalog';
+import { getFeaturedProductIds } from '@/lib/services/vendor';
 import { ProductGrid, ProductGridSkeleton } from '@/app/(store)/_components/product-grid';
 import { EmptyState, Select } from '@/components/ui/primitives';
 import { buildQuery, firstParam } from '@/app/(store)/_components/query-utils';
@@ -36,7 +37,9 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
   const categoryIds = categorySlug ? (await categoryIdsForSlug(categorySlug))?.ids : undefined;
 
   const [result, cats, sizeOpts] = await Promise.all([
-    queryShopPage({ vendorId: vendor.id, categoryIds, size: size || undefined }, 'new', page),
+    getFeaturedProductIds(vendor.id).then((featuredIds) =>
+      queryShopPage({ vendorId: vendor.id, categoryIds, size: size || undefined, featuredIds }, 'new', page),
+    ),
     prisma.category.findMany({
       where: { active: true, products: { some: { vendorId: vendor.id, status: 'PUBLISHED', deletedAt: null } } },
       orderBy: { name: 'asc' },

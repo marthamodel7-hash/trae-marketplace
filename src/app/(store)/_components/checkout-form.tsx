@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { CreditCard, Landmark, Package, Truck } from 'lucide-react';
 import { Button, Field, Input, Select, Textarea } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/overlay';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { useCart } from '@/stores/cart';
 import { syncCartFromServer } from '@/app/(store)/_components/cart-client';
 
@@ -18,7 +18,7 @@ export type CheckoutAddress = {
   line1: string;
   line2: string | null;
   city: string;
-  province: string;
+  state: string;
   postalCode: string | null;
   isDefault: boolean;
 };
@@ -38,9 +38,9 @@ export type CheckoutLine = {
   available: boolean;
 };
 
-const PROVINCES = ['Punjab', 'Sindh', 'KPK', 'Balochistan', 'Islam Capital', 'Gilgit-Baltistan', 'Azad Kashmir'];
+const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'];
 
-const NEW_FORM = { recipient: '', phone: '', line1: '', line2: '', city: '', province: 'Punjab', postalCode: '', label: '' };
+const NEW_FORM = { recipient: '', phone: '', line1: '', line2: '', city: '', state: 'California', postalCode: '', label: '' };
 
 function idempotencyKey(): string {
   let k = sessionStorage.getItem('trae_checkout_key');
@@ -80,7 +80,7 @@ export function CheckoutForm({
     const e: Record<string, string> = {};
     if (addressMode === 'new') {
       if (form.recipient.trim().length < 2) e.recipient = 'Recipient name is required.';
-      if (!/^(\+92|0)(3\d{2}|[2-9]\d{2,3})-?\d{6,8}$/.test(form.phone.trim())) e.phone = 'Valid Pakistani phone required (e.g. 0300-1234567).';
+      if (!/^(\+1)?\d{10}$/.test(form.phone.trim().replaceAll('-', '').replaceAll(' ', ''))) e.phone = 'Valid US phone number required (e.g. 415-555-0199).';
       if (form.line1.trim().length < 5) e.line1 = 'Street address is required.';
       if (form.city.trim().length < 2) e.city = 'City is required — shipping is quoted per city.';
     }
@@ -103,7 +103,7 @@ export function CheckoutForm({
           line1: form.line1.trim(),
           line2: form.line2.trim() || undefined,
           city: form.city.trim(),
-          province: form.province,
+          state: form.state,
           postalCode: form.postalCode.trim() || undefined,
           label: form.label.trim() || undefined,
         };
@@ -185,7 +185,7 @@ export function CheckoutForm({
                     </span>
                     <span className="block text-muted">
                       {a.line1}
-                      {a.line2 ? `, ${a.line2}` : ''}, {a.city} {a.province}
+                      {a.line2 ? `, ${a.line2}` : ''}, {a.city} {a.state}
                       {a.postalCode ? ` ${a.postalCode}` : ''}
                     </span>
                     <span className="block text-faint">{a.phone}</span>
@@ -199,7 +199,7 @@ export function CheckoutForm({
               <Field label="Recipient" required error={errors.recipient}>
                 <Input value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} autoComplete="name" />
               </Field>
-              <Field label="Phone" required error={errors.phone} hint="e.g. 0300-1234567">
+              <Field label="Phone" required error={errors.phone} hint="e.g. 415-555-0199">
                 <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" inputMode="tel" />
               </Field>
               <div className="sm:col-span-2">
@@ -215,11 +215,11 @@ export function CheckoutForm({
               <Field label="City" required error={errors.city} hint="Courier rates are quoted per city">
                 <Input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} autoComplete="address-level2" />
               </Field>
-              <Field label="Province" required>
-                <Select value={form.province} onChange={(e) => setForm({ ...form, province: e.target.value })}>
-                  {PROVINCES.map((p) => (
-                    <option key={p} value={p}>
-                      {p}
+              <Field label="State" required>
+                <Select value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })}>
+                  {STATES.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
                     </option>
                   ))}
                 </Select>
@@ -304,7 +304,7 @@ export function CheckoutForm({
                   {l.color} / {l.size} × {l.quantity}
                 </p>
               </div>
-              <p className="text-xs tabular-nums text-muted">{formatPKR(l.unitPricePaisa * l.quantity)}</p>
+              <p className="text-xs tabular-nums text-muted">{formatUSD(l.unitPricePaisa * l.quantity)}</p>
             </div>
           ))}
         </div>
@@ -319,7 +319,7 @@ export function CheckoutForm({
         <div className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-sm">
           <div className="flex justify-between text-muted">
             <span>Items subtotal</span>
-            <span className="tabular-nums text-paper">{formatPKR(subtotal)}</span>
+            <span className="tabular-nums text-paper">{formatUSD(subtotal)}</span>
           </div>
           <div className="flex justify-between text-xs text-faint">
             <span>

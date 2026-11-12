@@ -3,16 +3,16 @@ import { Suspense } from 'react';
 import { notFound, redirect } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { SETTINGS_KEYS } from '@/lib/enums';
 import { getSetting } from '@/lib/settings';
 import { Skeleton, StatusPill, Badge } from '@/components/ui/primitives';
 import { SandboxConfirmButton } from '../../../_components/sandbox-confirm-button';
 import { BankProofUpload } from '../../../_components/bank-proof-upload';
 
-export const metadata = { title: 'Order — TRAЕ account' };
+export const metadata = { title: 'Order — Diesel Dolls account' };
 
-type AddressSnapshot = { recipient?: string; phone?: string; line1?: string; line2?: string; city?: string; province?: string; postalCode?: string };
+type AddressSnapshot = { recipient?: string; phone?: string; line1?: string; line2?: string; city?: string; state?: string; postalCode?: string };
 
 async function Inner({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -57,7 +57,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
   const bankAwaiting = order.paymentMethod === 'BANK_TRANSFER' && payment !== null && payment.status === 'AWAITING_VERIFICATION';
   const bankInstructions = bankAwaiting ? ((await getSetting<string>(SETTINGS_KEYS.BANK_TRANSFER_INSTRUCTIONS)) ?? null) : null;
 
-  const fmt = (d: Date) => new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium', timeStyle: 'short' }).format(d);
+  const fmt = (d: Date) => new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(d);
 
   return (
     <div className="space-y-8">
@@ -83,7 +83,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
               {addr.line2 ? `, ${addr.line2}` : ''}
               <br />
               {addr.city}
-              {addr.province ? `, ${addr.province}` : ''}
+              {addr.state ? `, ${addr.state}` : ''}
               {addr.postalCode ? ` ${addr.postalCode}` : ''}
               <br />
               {addr.phone}
@@ -119,21 +119,21 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
         <div className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-sm">
           <div className="flex justify-between text-muted">
             <span>Items</span>
-            <span className="tabular-nums">{formatPKR(order.subtotalPaisa)}</span>
+            <span className="tabular-nums">{formatUSD(order.subtotalPaisa)}</span>
           </div>
           <div className="flex justify-between text-muted">
             <span>Shipping</span>
-            <span className="tabular-nums">{formatPKR(order.shippingPaisa)}</span>
+            <span className="tabular-nums">{formatUSD(order.shippingPaisa)}</span>
           </div>
           {order.discountPaisa > 0 && (
             <div className="flex justify-between text-success">
               <span>Discount</span>
-              <span className="tabular-nums">− {formatPKR(order.discountPaisa)}</span>
+              <span className="tabular-nums">− {formatUSD(order.discountPaisa)}</span>
             </div>
           )}
           <div className="flex justify-between border-t border-hairline pt-2 font-display text-base text-paper">
             <span>Total</span>
-            <span className="tabular-nums">{formatPKR(order.totalPaisa)}</span>
+            <span className="tabular-nums">{formatUSD(order.totalPaisa)}</span>
           </div>
         </div>
       </section>
@@ -165,7 +165,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                           <span className="text-faint">{vi.quantity}×</span> {oi.titleSnapshot}
                           <span className="ml-2 text-[11px] text-faint">{oi.variantLabel}</span>
                         </span>
-                        <span className="shrink-0 tabular-nums text-muted">{formatPKR(oi.lineTotalPaisa)}</span>
+                        <span className="shrink-0 tabular-nums text-muted">{formatUSD(oi.lineTotalPaisa)}</span>
                       </li>
                     );
                   })}
@@ -182,7 +182,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                       'Awaiting dispatch — the store packs and hands over to a courier.'
                     )}
                   </span>
-                  <span className="tabular-nums text-muted">Shipping {formatPKR(vo.shippingPaisa)}</span>
+                  <span className="tabular-nums text-muted">Shipping {formatUSD(vo.shippingPaisa)}</span>
                 </div>
               </div>
             );

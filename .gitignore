@@ -45,3 +45,8 @@ dev.db
 *.db
 storage/
 build.log
+
+.vercel
+.env
+.env.*
+!.env.example

@@ -12,7 +12,10 @@ import { rupeesToPaisa } from '../src/lib/money';
 
 const prisma = new PrismaClient();
 
-const PW = 'Password123!'; // dev-only password for all seeded accounts
+const PW = process.env.SEED_PASSWORD ?? 'Password123!'; // override with SEED_PASSWORD outside local dev
+if (process.env.NODE_ENV === 'production' && !process.env.SEED_PASSWORD) {
+  console.warn('WARNING: seeding with the default demo password. Set SEED_PASSWORD before seeding a public deployment.');
+}
 
 function svgFor(title: string, tag: string, hue: number): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000">
@@ -301,7 +304,7 @@ async function main() {
   }
 
   console.log(`  ✓ ${created.vendors.length} vendors, ${created.products} products, ${cats.length} categories`);
-  console.log('  ✓ users: admin@trae.pk / vendor1@concretestitch.pk … / sara@example.com — password: Password123!');
+  console.log(`  ✓ users: admin@trae.pk / vendor1@concretestitch.pk … / sara@example.com — password: ${process.env.SEED_PASSWORD ? '(set via SEED_PASSWORD)' : 'Password123!'}`);
 
   // NOTE: order/payment/ledger fixtures are added in a second phase (seed-orders.ts)
   // so they can reuse the real checkout service once built.

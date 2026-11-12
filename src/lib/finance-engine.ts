@@ -167,7 +167,7 @@ export async function vendorBalanceSummary(db: Db, vendorId: string): Promise<Ve
       e.entryType as never,
     ),
   );
-  const paidOutPaisa = -sum((e) => e.entryType === LEDGER_TYPE.PAYOUT || e.entryType === LEDGER_TYPE.PAYOUT_REVERSAL);
+  const paidOutPaisa = -sum((e) => e.entryType === LEDGER_TYPE.PAYOUT || e.entryType === LEDGER_TYPE.PAYOUT_REVERSAL) || 0;
   const netPaisa = grossSalesPaisa - commissionPaisa - refundsPaisa + adjustmentsPaisa - paidOutPaisa;
 
   const eligibleAtOrBefore = (e: (typeof entries)[number]) => !e.settleEligibleAt || e.settleEligibleAt <= now;

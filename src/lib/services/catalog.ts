@@ -38,6 +38,7 @@ export function toCard(p: RawCardProduct) {
 }
 
 export const PRODUCT_PAGE_SIZE = 24;
+const MAX_FEATURED_PRODUCTS = 4;
 
 export type ShopFilterInput = {
   q?: string;
@@ -49,6 +50,8 @@ export type ShopFilterInput = {
   color?: string;
   inStock?: boolean;
   vendorId?: string;
+  /** Optional configured order, applied only to 'new' results after filtering. */
+  featuredIds?: string[];
 };
 
 export function buildShopWhere(f: ShopFilterInput): Prisma.ProductWhereInput {
@@ -101,6 +104,17 @@ async function priceSortedIds(where: Prisma.ProductWhereInput, agg: 'min' | 'max
   return scored.map((s) => s.id);
 }
 
+async function matchingFeaturedProducts(where: Prisma.ProductWhereInput, featuredIds: string[] = []) {
+  const ids = [...new Set(featuredIds.filter((id) => typeof id === 'string' && id.length > 0))].slice(0, MAX_FEATURED_PRODUCTS);
+  if (!ids.length) return [];
+  const rows = await prisma.product.findMany({
+    where: { AND: [where, { id: { in: ids } }] },
+    select: PRODUCT_CARD_SELECT,
+  });
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  return ids.map((id) => byId.get(id)).filter((row): row is RawCardProduct => row !== undefined);
+}
+
 export async function queryShopPage(f: ShopFilterInput, sort: ShopSort, page: number) {
   const where = buildShopWhere(f);
   const take = PRODUCT_PAGE_SIZE;
@@ -121,12 +135,24 @@ export async function queryShopPage(f: ShopFilterInput, sort: ShopSort, page: nu
     return { products, total: ids.length, page: safePage, pageSize: take, totalPages: Math.max(1, Math.ceil(ids.length / take)) };
   }
 
+  const featured = sort === 'new' ? await matchingFeaturedProducts(where, f.featuredIds) : [];
+  const pageFeatured = featured.slice(skip, skip + take);
+  const ordinaryWhere: Prisma.ProductWhereInput = featured.length
+    ? { AND: [where, { id: { notIn: featured.map((row) => row.id) } }] }
+    : where;
   const [rows, total] = await Promise.all([
-    prisma.product.findMany({ where, select: PRODUCT_CARD_SELECT, orderBy: shopOrderBy(sort), skip, take }),
+    prisma.product.findMany({
+      where: ordinaryWhere,
+      select: PRODUCT_CARD_SELECT,
+      orderBy: featured.length ? [...shopOrderBy(sort), { id: 'asc' }] : shopOrderBy(sort),
+      // Pins occupy positions in the same paginated list, not extra slots on page one.
+      skip: Math.max(0, skip - featured.length),
+      take: take - pageFeatured.length,
+    }),
     prisma.product.count({ where }),
   ]);
   return {
-    products: rows.map(toCard),
+    products: [...pageFeatured, ...rows].map(toCard),
     total,
     page: safePage,
     pageSize: take,

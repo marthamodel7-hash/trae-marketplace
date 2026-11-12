@@ -1,17 +1,20 @@
 import 'server-only';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { ApiError } from '@/lib/api';
 import { recordAudit } from '@/lib/audit';
 import { notify } from '@/lib/notify';
 import { getSetting, setSetting } from '@/lib/settings';
+import { isBlobConfigured, getPrivateBlob } from '@/lib/blob';
 import { SETTINGS_KEYS, FULFILLMENT_STATUS, LEDGER_TYPE, ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS, PRODUCT_STATUS, ROLE, SHIPMENT_STATUS, USER_STATUS, VENDOR_STATUS, VERSION_STATUS } from '@/lib/enums';
 import { slugify, uniqueSlug } from '@/lib/ids';
 import { postLedger, recordDeliveredSubOrder } from '@/lib/finance-engine';
 import { adminDecideReturn as returnsAdminDecideReturn, completeRefund as returnsCompleteRefund } from '@/lib/services/returns';
 import { authorizePayout as payoutAuthorize, completePayout as payoutComplete, rejectPayout as payoutReject } from '@/lib/services/payout';
 import { recordCollection as codRecordCollection, reconcile as codReconcile } from '@/lib/services/cod';
+import { advanceShipment, type ShipmentStatusValue } from '@/lib/services/fulfillment';
 
 /**
  * Admin domain service.
@@ -82,6 +85,20 @@ const DOC_ENTITY_TABLES = {
   },
 } as const;
 
+const MIME_BY_EXT: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  pdf: 'application/pdf',
+};
+const PRIVATE_STORAGE_KEY_RE = /^(?:[a-z0-9-]+\/)*[a-f0-9]{8,40}\.(jpg|jpeg|png|webp|pdf)$/;
+
+function mimeForKey(key: string, fallback: string | null | undefined): string {
+  const ext = key.split('.').pop()?.toLowerCase() ?? '';
+  return MIME_BY_EXT[ext] ?? fallback ?? 'application/octet-stream';
+}
+
 export type AdminDocKind = keyof typeof DOC_ENTITY_TABLES;
 
 export async function getAdminDocument(kind: AdminDocKind, id: string) {
@@ -89,10 +106,25 @@ export async function getAdminDocument(kind: AdminDocKind, id: string) {
   const rec = (await table.find(id)) as { id: string; storageKey: string | null; fileName: string | null; mime: string; userId?: string } | null;
   if (!rec) throw new ApiError(404, 'Document not found.', 'NOT_FOUND');
   if (!rec.storageKey) throw new ApiError(404, 'Document has no stored file.', 'NO_FILE');
+  if (!PRIVATE_STORAGE_KEY_RE.test(rec.storageKey)) throw new ApiError(400, 'Invalid document path.', 'BAD_PATH');
+
+  if (isBlobConfigured('private')) {
+    const blob = await getPrivateBlob(rec.storageKey);
+    if (!blob || blob.statusCode !== 200 || !blob.stream) {
+      throw new ApiError(404, 'Document file missing from storage.', 'FILE_MISSING');
+    }
+    const buffer = Buffer.from(await new Response(blob.stream).arrayBuffer());
+    return {
+      buffer,
+      mime: blob.blob.contentType || mimeForKey(rec.storageKey, rec.mime),
+      fileName: rec.fileName ?? 'document',
+      meta: rec,
+    };
+  }
+
   // containment guard against traversal
-  const safeKey = path.normalize(rec.storageKey).replace(/^([/.\\])+/, '');
   const base = path.resolve(process.cwd(), 'storage', 'private');
-  const full = path.resolve(base, safeKey);
+  const full = path.resolve(base, rec.storageKey);
   if (!full.startsWith(base)) throw new ApiError(400, 'Invalid document path.', 'BAD_PATH');
   let buf: Buffer;
   try {
@@ -100,7 +132,7 @@ export async function getAdminDocument(kind: AdminDocKind, id: string) {
   } catch {
     throw new ApiError(404, 'Document file missing from storage.', 'FILE_MISSING');
   }
-  return { buffer: buf, mime: rec.mime || 'application/octet-stream', fileName: rec.fileName ?? 'document', meta: rec };
+  return { buffer: buf, mime: mimeForKey(rec.storageKey, rec.mime), fileName: rec.fileName ?? 'document', meta: rec };
 }
 
 // ------------------------------------------------------------------
@@ -152,13 +184,11 @@ export async function decideVendorApplication(
         : `TRAЕ review: ${reasonOrNote ?? 'No additional note provided.'}`;
     await notify(tx, app.vendor.userId, { type: 'VENDOR_APPLICATION', title, body, link: '/vendor/application' });
 
-    // per-product moderation cascade for all this application's products
-    const products = await tx.product.findMany({ where: { applicationId: app.id, status: PRODUCT_STATUS.PENDING } });
-    for (const p of products) {
-      const toStatus = decision === 'APPROVE' ? PRODUCT_STATUS.PUBLISHED : decision === 'REJECT' ? PRODUCT_STATUS.REJECTED : PRODUCT_STATUS.DRAFT;
-      await tx.product.update({
-        where: { id: p.id },
-        data: { status: toStatus, rejectionReason: decision === 'APPROVE' ? null : (reasonOrNote ?? 'Application decision cascade'), publishedAt: decision === 'APPROVE' ? new Date() : p.publishedAt },
+    // Vendor approval does not replace independent product moderation.
+    if (decision !== 'APPROVE') {
+      await tx.product.updateMany({
+        where: { applicationId: app.id, status: PRODUCT_STATUS.PENDING },
+        data: { status: decision === 'REJECT' ? PRODUCT_STATUS.REJECTED : PRODUCT_STATUS.DRAFT, rejectionReason: reasonOrNote ?? 'Application decision cascade' },
       });
     }
   });
@@ -275,7 +305,17 @@ type ProductSnapshot = {
   colors?: unknown;
   imageUrls?: unknown;
   variants?: unknown;
+  stockDeltas?: unknown;
 };
+
+const MAX_VARIANT_STOCK = 100_000;
+const snapshotVariantsSchema = z.array(z.object({
+  size: z.string().min(1),
+  color: z.string().min(1),
+  stock: z.number().int().min(0).max(MAX_VARIANT_STOCK),
+  priceDeltaPaisa: z.number().int().min(-10_000_000).max(10_000_000).default(0),
+})).min(1).refine((variants) => new Set(variants.map((v) => JSON.stringify([v.size, v.color]))).size === variants.length);
+const stockDeltasSchema = z.record(z.string(), z.number().int().min(-MAX_VARIANT_STOCK).max(MAX_VARIANT_STOCK));
 
 function strOrNull(v: unknown): string | null {
   return typeof v === 'string' && v.length > 0 ? v : v === null || v === undefined ? null : String(v);
@@ -283,24 +323,35 @@ function strOrNull(v: unknown): string | null {
 
 /** Approves a PENDING ProductVersion: applies JSON snapshot atomically to product/variants. */
 export async function approveProductVersion(admin: { id: string; role: string }, versionId: string, ip?: string | null) {
-  const version = await prisma.productVersion.findUnique({ where: { id: versionId }, include: { product: { include: { variants: true } } } });
+  const version = await prisma.productVersion.findUnique({ where: { id: versionId } });
   if (!version) throw new ApiError(404, 'Version not found.', 'NOT_FOUND');
   if (version.status !== VERSION_STATUS.PENDING) throw new ApiError(409, 'Version already reviewed.', 'ALREADY_REVIEWED');
 
   const snap = metaObj(version.data) as ProductSnapshot;
 
-  // validate snapshot sanity before applying
+  // Validate persisted snapshots too; never coerce inventory quantities.
   const price = typeof snap.pricePaisa === 'number' && Number.isInteger(snap.pricePaisa) && snap.pricePaisa >= 1000 ? snap.pricePaisa : undefined;
-  const variantsIn = Array.isArray(snap.variants) ? (snap.variants as unknown[]).filter((v): v is Record<string, unknown> => typeof v === 'object' && v !== null) : null;
-  if (variantsIn) {
-    for (const v of variantsIn) {
-      if (typeof v.stock === 'number' && (!Number.isInteger(v.stock) || v.stock < 0 || v.stock > 100_000)) throw new ApiError(422, `Insane stock value in snapshot: ${String(v.stock)}`, 'BAD_STOCK');
-    }
-  }
-
-  const newStatus = version.changeType === 'NEW' || version.product.status === PRODUCT_STATUS.PENDING ? PRODUCT_STATUS.PUBLISHED : version.product.status === PRODUCT_STATUS.REJECTED ? PRODUCT_STATUS.PUBLISHED : version.product.status;
+  const parsedVariants = snapshotVariantsSchema.optional().safeParse(snap.variants);
+  if (!parsedVariants.success) throw new ApiError(422, 'Invalid or duplicate variants in snapshot.', 'BAD_VARIANTS');
+  const variantsIn = parsedVariants.data;
+  const parsedDeltas = stockDeltasSchema.safeParse(snap.stockDeltas === undefined ? {} : snap.stockDeltas);
+  if (!parsedDeltas.success) throw new ApiError(422, 'Invalid stock deltas in snapshot.', 'BAD_STOCK_DELTA');
+  const stockDeltas = parsedDeltas.data;
 
   await prisma.$transaction(async (tx) => {
+    // Serialize sibling approvals, then claim this version before any live writes.
+    // The conditional claim also protects against a concurrent review/withdrawal.
+    await tx.$queryRaw`SELECT "id" FROM "Product" WHERE "id" = ${version.productId} FOR UPDATE`;
+    const claimed = await tx.productVersion.updateMany({
+      where: { id: version.id, status: VERSION_STATUS.PENDING },
+      data: { status: VERSION_STATUS.APPROVED, reviewedBy: admin.id, reviewedAt: new Date(), reason: null },
+    });
+    if (claimed.count !== 1) throw new ApiError(409, 'Version already reviewed.', 'ALREADY_REVIEWED');
+    const product = await tx.product.findUniqueOrThrow({ where: { id: version.productId }, include: { variants: true } });
+    const newStatus = version.changeType === 'NEW' || product.status === PRODUCT_STATUS.PENDING || product.status === PRODUCT_STATUS.REJECTED ? PRODUCT_STATUS.PUBLISHED : product.status;
+    if (Object.keys(stockDeltas).some((id) => !product.variants.some((v) => v.id === id && variantsIn?.some((p) => p.size === v.size && p.color === v.color)))) {
+      throw new ApiError(409, 'Stock delta no longer matches a proposed variant. Ask the vendor to resubmit.', 'STALE_STOCK_SNAPSHOT');
+    }
     await tx.product.update({
       where: { id: version.productId },
       data: {
@@ -314,7 +365,7 @@ export async function approveProductVersion(admin: { id: string; role: string },
         ...(Array.isArray(snap.sizes) ? { sizesCsv: (snap.sizes as string[]).join(',') } : {}),
         ...(Array.isArray(snap.colors) ? { colorsCsv: (snap.colors as string[]).join(',') } : {}),
         status: newStatus,
-        publishedAt: version.product.publishedAt ?? new Date(),
+        publishedAt: product.publishedAt ?? new Date(),
       },
     });
 
@@ -326,27 +377,31 @@ export async function approveProductVersion(admin: { id: string; role: string },
       }
     }
 
-    if (variantsIn && variantsIn.length > 0) {
-      // update existing / create missing; never delete (sold SKUs keep history)
-      const existing = version.product.variants;
-      for (const v of variantsIn) {
-        const size = typeof v.size === 'string' ? v.size : '';
-        const color = typeof v.color === 'string' ? v.color : '';
-        if (!size || !color) continue;
-        const stock = typeof v.stock === 'number' ? Math.max(0, Math.trunc(v.stock)) : undefined;
-        const delta = typeof v.priceDeltaPaisa === 'number' ? Math.trunc(v.priceDeltaPaisa) : 0;
-        const found = existing.find((x) => x.size === size && x.color === color);
+    if (variantsIn) {
+      // Existing SKUs use deltas, never submission-time absolute stock.
+      for (const { size, color, stock, priceDeltaPaisa } of variantsIn) {
+        const found = product.variants.find((v) => v.size === size && v.color === color);
         if (found) {
-          await tx.productVariant.update({ where: { id: found.id }, data: { ...(stock !== undefined ? { stock } : {}), priceDeltaPaisa: delta } });
+          if (!Object.prototype.hasOwnProperty.call(stockDeltas, found.id)) {
+            throw new ApiError(409, 'Missing stock delta for an existing variant. Ask the vendor to resubmit.', 'STALE_STOCK_SNAPSHOT');
+          }
+          const delta = stockDeltas[found.id];
+          const updated = await tx.productVariant.updateMany({
+            where: { id: found.id, stock: { gte: Math.max(0, -delta), lte: MAX_VARIANT_STOCK - Math.max(0, delta) } },
+            data: { ...(delta !== 0 ? { stock: { increment: delta } } : {}), priceDeltaPaisa, active: true },
+          });
+          if (updated.count !== 1) throw new ApiError(409, 'Stock changed since submission; the delta would exceed inventory limits. Ask the vendor to resubmit.', 'STOCK_CONFLICT');
         } else {
-          const skuBase = slugify(`${version.product.slug}-${size}-${color}`).slice(0, 48);
+          const skuBase = slugify(`${product.slug}-${size}-${color}`).slice(0, 48);
           const sku = await uniqueSlug(skuBase, async (cand) => (await tx.productVariant.count({ where: { sku: cand } })) > 0);
-          await tx.productVariant.create({ data: { productId: version.productId, size, color, sku, stock: stock ?? 0, priceDeltaPaisa: delta } });
+          await tx.productVariant.create({ data: { productId: version.productId, size, color, sku, stock, priceDeltaPaisa } });
         }
       }
+      const omitted = product.variants.filter((old) => !variantsIn.some((v) => v.size === old.size && v.color === old.color));
+      // Keep sold SKU rows and their stock for order history; only retire availability.
+      await tx.productVariant.updateMany({ where: { id: { in: omitted.map((v) => v.id) } }, data: { active: false } });
     }
 
-    await tx.productVersion.update({ where: { id: version.id }, data: { status: VERSION_STATUS.APPROVED, reviewedBy: admin.id, reviewedAt: new Date(), reason: null } });
     // older pending versions superseded
     await tx.productVersion.updateMany({ where: { productId: version.productId, status: VERSION_STATUS.PENDING, id: { not: version.id } }, data: { status: VERSION_STATUS.SUPERSEDED, reviewedBy: admin.id, reviewedAt: new Date() } });
 
@@ -566,7 +621,7 @@ export async function reconcileCollections(admin: { id: string; role: string }, 
       select: { id: true, vendorOrderNo: true, vendor: { select: { userId: true } } },
     });
     for (const vo of postedOrders) {
-      await notify(prisma, vo.vendor.userId, { type: 'COD_RECONCILED', title: `COD revenue posted for ${vo.vendorOrderNo}`, body: 'The courier reconciliation completed and your sale has now been credited to your ledger.', link: '/vendor/ledger' });
+      await notify(prisma, vo.vendor.userId, { type: 'COD_RECONCILED', title: `COD revenue posted for ${vo.vendorOrderNo}`, body: 'The courier reconciliation completed and your sale has now been credited to your ledger.', link: '/vendor/finance' });
     }
   }
   return { id: result.id, variance: result.variancePaisa, revenuePosted: result.posted };
@@ -581,10 +636,7 @@ export async function addManualTrackingEvent(admin: { id: string; role: string }
   if (!shipment) throw new ApiError(404, 'Shipment not found.', 'NOT_FOUND');
   const values = Object.values(SHIPMENT_STATUS) as string[];
   if (!values.includes(status)) throw new ApiError(422, 'Invalid shipment status.', 'BAD_STATUS');
-  await prisma.$transaction(async (tx) => {
-    await tx.trackingEvent.create({ data: { shipmentId: shipment.id, status, location: location ?? null, note: note ?? null, source: 'MANUAL', occurredAt: new Date() } });
-    await tx.shipment.update({ where: { id: shipment.id }, data: { status, ...(status === SHIPMENT_STATUS.DELIVERED ? { deliveredAt: new Date() } : {}) } });
-  });
+  await advanceShipment(shipmentId, status as ShipmentStatusValue, location, note, 'MANUAL');
   await adminAudit(admin, { action: 'TRACKING_EVENT_ADDED', entityType: 'Shipment', entityId: shipment.id, meta: { status, source: 'MANUAL' }, ip });
 }
 

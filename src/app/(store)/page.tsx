@@ -184,7 +184,7 @@ function Hero() {
         <line x1="0" y1="100%" x2="100%" y2="0" stroke="rgba(217,180,91,0.08)" strokeWidth="1" />
       </svg>
       <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-4 py-24 sm:px-6 sm:py-32 lg:py-40">
-        <p className="animate-fade-up text-[11px] font-medium uppercase tracking-[0.3em] text-signal">Multi-vendor · Pakistan</p>
+        <p className="animate-fade-up text-[11px] font-medium uppercase tracking-[0.3em] text-signal">American Streetwear Marketplace</p>
         <h1 className="animate-fade-up font-display text-5xl font-semibold leading-[0.95] tracking-tighter text-balance-tight text-paper sm:text-7xl lg:text-8xl">
           Streetwear from
           <br />
@@ -193,7 +193,7 @@ function Hero() {
           <span className="text-muted">should know.</span>
         </h1>
         <p className="max-w-md animate-fade-up text-sm leading-relaxed text-muted sm:text-[15px]">
-          Oversized tees, heavyweight hoodies, cargos and stitch — curated from independent Pakistani brands, shipped to your door. Pay by
+          Oversized tees, heavyweight hoodies, cargos and stitch — curated from independent American labels, shipped to your door. Pay by
           COD, bank transfer or card.
         </p>
         <div className="animate-fade-up flex flex-wrap items-center gap-3">

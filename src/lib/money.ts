@@ -15,7 +15,7 @@ export function paisaToRupees(paisa: number): number {
   return paisa / PAISA_PER_RUPEE;
 }
 
-/** "Rs. 2,450" or "Rs. 2,450.50" */
+/** "Rs. 2,450" or "Rs. 2,450.50" — backoffice (PKR) */
 export function formatPKR(paisa: number): string {
   const rupees = paisa / PAISA_PER_RUPEE;
   const hasFraction = paisa % PAISA_PER_RUPEE !== 0;
@@ -23,6 +23,21 @@ export function formatPKR(paisa: number): string {
     minimumFractionDigits: hasFraction ? 2 : 0,
     maximumFractionDigits: hasFraction ? 2 : 0,
   })}`;
+}
+
+/** "$24.50" or "$24.50" — storefront (USD) */
+export function formatUSD(cents: number): string {
+  const dollars = cents / PAISA_PER_RUPEE;
+  const hasFraction = cents % PAISA_PER_RUPEE !== 0;
+  return `$${dollars.toLocaleString('en-US', {
+    minimumFractionDigits: hasFraction ? 2 : 0,
+    maximumFractionDigits: hasFraction ? 2 : 0,
+  })}`;
+}
+
+/** "$24" short form used in compact UI */
+export function formatUSDShort(cents: number): string {
+  return `$${(cents / PAISA_PER_RUPEE).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
 }
 
 /** basis points: 1050 = 10.50% — commission on a paisa amount, rounded down */

@@ -3,7 +3,8 @@ import { savePrivateDocument } from '@/lib/services/vendor';
 
 /**
  * POST /api/vendor/documents — multipart upload of a confidential document.
- * Bytes are written to storage/private/<random> OUTSIDE public/ and NEVER served statically.
+ * Bytes go to the private Blob store (storage/private/<documents/…> in local
+ * development) OUTSIDE public/ and are NEVER served statically.
  * The VendorDocument row is created when the application/resubmission is committed
  * (the returned metadata is sent back with it), so applicants may upload before registering.
  */

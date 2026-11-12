@@ -87,8 +87,6 @@ export function toast(kind: Toast['kind'], message: string) {
 
 export function ToastViewport() {
   const [items, setItems] = useState<Toast[]>([]);
-  const ref = useRef(items);
-  ref.current = items;
   useEffect(() => {
     listeners.add(setItems);
     return () => {

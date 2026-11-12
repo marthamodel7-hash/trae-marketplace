@@ -8,7 +8,7 @@ import { getSetting } from '@/lib/settings';
 import { Skeleton, StatusPill, EmptyState } from '@/components/ui/primitives';
 import { ReturnRequestForm, type EligibleReturnItem } from '../../_components/return-request-form';
 
-export const metadata = { title: 'Returns — TRAЕ account' };
+export const metadata = { title: 'Returns — Diesel Dolls account' };
 
 const OPEN_STATUSES = [
   RETURN_STATUS.REQUESTED,
@@ -23,6 +23,8 @@ async function Inner() {
   if (!user) redirect('/auth/login?next=/account/returns');
 
   const policyDays = ((await getSetting<number>(SETTINGS_KEYS.RETURN_POLICY_DAYS)) ?? 7);
+  // eslint-disable-next-line react-hooks/purity -- Server-only eligibility needs current request time, not a module snapshot.
+  const now = Date.now();
 
   const [deliveredSubs, priorClaims, requests] = await Promise.all([
     prisma.vendorOrder.findMany({
@@ -70,8 +72,6 @@ async function Inner() {
 
   const claimed = new Map<string, number>();
   for (const c of priorClaims) claimed.set(c.orderItemId, (claimed.get(c.orderItemId) ?? 0) + c.quantity);
-
-  const now = Date.now();
   const eligible: EligibleReturnItem[] = [];
   for (const vo of deliveredSubs) {
     const deliveredAt = vo.shipments[0]?.deliveredAt ?? null;
@@ -137,7 +137,7 @@ async function Inner() {
                     <span className="text-faint">From our team:</span> {r.adminNote}
                   </p>
                 )}
-                <p className="mt-2 text-[11px] text-faint">Opened {new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium' }).format(r.createdAt)}</p>
+                <p className="mt-2 text-[11px] text-faint">Opened {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(r.createdAt)}</p>
               </div>
             ))}
           </div>

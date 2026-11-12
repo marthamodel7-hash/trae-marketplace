@@ -53,13 +53,14 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
       <div className="mb-8">
         <CodBatchReconcile
           rows={outstanding
-            .filter((c) => c.status !== COD_STATUS.AWAITING)
+            .filter((c) => c.status === COD_STATUS.COLLECTED || c.status === COD_STATUS.REMITTED)
             .map((c) => ({
               id: c.id,
               label: c.shipment.vendorOrder.vendorOrderNo,
               subLabel: `${c.shipment.vendorOrder.order.orderNo} · ${c.shipment.vendorOrder.vendor.storeName} · ${c.shipment.provider?.code ?? 'no provider'} · ${c.status}`,
               duePaisa: c.amountDuePaisa,
               collectedPaisa: c.amountCollectedPaisa,
+              deductionPaisa: c.courierDeductionPaisa,
             }))}
         />
       </div>

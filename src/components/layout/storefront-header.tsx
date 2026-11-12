@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import clsx from 'clsx';
 import { useCart } from '@/stores/cart';
+import { formatUSDShort } from '@/lib/money';
 
 export type HeaderCategory = { name: string; slug: string; children: { name: string; slug: string }[] };
 export type HeaderUser = { name: string; role: string } | null;
@@ -17,10 +18,6 @@ const PLACEHOLDER_IMG =
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="100"><rect width="100%" height="100%" fill="#141418"/></svg>',
   );
-
-function formatPKRShort(paisa: number) {
-  return `Rs. ${(paisa / 100).toLocaleString('en-PK', { maximumFractionDigits: 0 })}`;
-}
 
 export function StorefrontHeader({ categories, user }: { categories: HeaderCategory[]; user: HeaderUser }) {
   const router = useRouter();
@@ -34,7 +31,10 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
   const catRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
@@ -47,7 +47,6 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
   useEffect(() => {
     if (q.trim().length < 2) {
-      setHits([]);
       return;
     }
     const t = setTimeout(() => {
@@ -75,7 +74,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
         {/* Wordmark */}
         <Link href="/" className="font-display text-xl font-semibold tracking-tight text-paper">
-          TRAЕ
+          Diesel Dolls
         </Link>
 
         {/* Desktop nav */}
@@ -157,7 +156,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               />
             </div>
           </form>
-          {searchFocus && hits.length > 0 && (
+          {searchFocus && q.trim().length >= 2 && hits.length > 0 && (
             <div className="glass-strong absolute right-0 top-full z-50 mt-2 w-96 animate-fade-up overflow-hidden rounded-card bg-ink-900/95 shadow-2xl">
               {hits.map((h) => (
                 <Link
@@ -169,7 +168,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={h.image || PLACEHOLDER_IMG} alt="" className="size-10 shrink-0 rounded object-cover" />
                   <span className="min-w-0 flex-1 truncate text-[13px] text-paper">{h.title}</span>
-                  <span className="text-xs tabular-nums text-muted">{formatPKRShort(h.basePricePaisa)}</span>
+                  <span className="text-xs tabular-nums text-muted">{formatUSDShort(h.basePricePaisa)}</span>
                 </Link>
               ))}
               <button

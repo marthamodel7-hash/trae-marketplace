@@ -118,7 +118,7 @@ export default async function VendorOrderDetailPage({ params }: { params: Promis
               </p>
               {vo.order.paymentMethod === 'COD' && (
                 <p className="mt-3 rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
-                  Collect on delivery: {formatPKR(vo.order.totalPaisa)} — COD revenue is only counted once the courier reconciles the remittance.
+                  Collect on delivery: {formatPKR(cod?.amountDuePaisa ?? vo.itemsTotalPaisa + vo.shippingPaisa)} — COD revenue is only counted once the courier reconciles the remittance.
                 </p>
               )}
             </div>
@@ -126,7 +126,7 @@ export default async function VendorOrderDetailPage({ params }: { params: Promis
             <div className="mt-3 rounded-lg bg-ink-800/70 px-4 py-5 text-sm text-muted">
               <p className="text-faint">🔒 Hidden until packed</p>
               <p className="mt-2 text-xs">
-                The customer's address and phone number unlock once this sub-order is marked <span className="text-paper">PACKED</span> — privacy by fulfillment stage.
+                The customer&apos;s address and phone number unlock once this sub-order is marked <span className="text-paper">PACKED</span> — privacy by fulfillment stage.
               </p>
             </div>
           )}

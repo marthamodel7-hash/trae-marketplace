@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import clsx from 'clsx';
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
-import { formatPKR, discountPercent } from '@/lib/money';
+import { formatUSD, discountPercent } from '@/lib/money';
 
 /* ---------- Button ---------- */
 
@@ -155,10 +155,10 @@ export function Price({ paisa, compareAtPaisa, size = 'md' }: { paisa: number; c
           size === 'lg' && 'text-xl tracking-tight',
         )}
       >
-        {formatPKR(paisa)}
+        {formatUSD(paisa)}
       </span>
       {off !== null && compareAtPaisa && (
-        <span className="text-xs text-faint line-through tabular-nums">{formatPKR(compareAtPaisa)}</span>
+        <span className="text-xs text-faint line-through tabular-nums">{formatUSD(compareAtPaisa)}</span>
       )}
       {off !== null && <span className="text-[11px] font-medium text-signal">−{off}%</span>}
     </span>

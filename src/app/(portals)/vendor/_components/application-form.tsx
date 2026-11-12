@@ -132,6 +132,7 @@ export default function ApplicationForm({
   function buildPayload() {
     return {
       ...s1,
+      email: mode === 'authenticated' ? accountEmail : s1.email,
       documents: docs,
       products: products.map((p) => ({
         title: p.title,
@@ -348,7 +349,7 @@ export default function ApplicationForm({
               <Field label="Stock per variant" required hint="Same starting stock for every size × color">
                 <Input inputMode="numeric" value={p.stockPerVariant} onChange={(e) => setProduct(p.key, { stockPerVariant: e.target.value })} />
               </Field>
-              <Field label="Images" hint="jpg/png/webp, up to 5 MB each">
+              <Field label="Images" hint="jpg/png/webp, up to 4 MB each">
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"

@@ -5,12 +5,12 @@ import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
 import { SETTINGS_KEYS } from '@/lib/enums';
 import { getSetting } from '@/lib/settings';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { StatusPill } from '@/components/ui/primitives';
 import { SandboxConfirmButton } from '../../_components/sandbox-confirm-button';
 import { BankProofUpload } from '../../_components/bank-proof-upload';
 
-export const metadata = { title: 'Order confirmed — TRAЕ' };
+export const metadata = { title: 'Order confirmed — Diesel Dolls' };
 
 type AddressSnapshot = {
   recipient?: string;
@@ -18,7 +18,7 @@ type AddressSnapshot = {
   line1?: string;
   line2?: string;
   city?: string;
-  province?: string;
+  state?: string;
   postalCode?: string;
 };
 
@@ -95,7 +95,7 @@ export default async function CheckoutSuccessPage({
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">Order reference</p>
             <h1 className="mt-1 font-display text-2xl tabular-nums">{order.orderNo}</h1>
             <p className="mt-1 text-xs text-muted">
-              Placed {new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium', timeStyle: 'short' }).format(order.placedAt)}
+              Placed {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(order.placedAt)}
             </p>
           </div>
           <div className="flex flex-col items-end gap-1.5">
@@ -115,7 +115,7 @@ export default async function CheckoutSuccessPage({
                 {addr.city && (
                   <span className="block">
                     {addr.city}
-                    {addr.province ? `, ${addr.province}` : ''}
+                    {addr.state ? `, ${addr.state}` : ''}
                     {addr.postalCode ? ` ${addr.postalCode}` : ''}
                   </span>
                 )}
@@ -136,7 +136,7 @@ export default async function CheckoutSuccessPage({
                     sandbox
                   </span>
                 )}
-                <span className="block">Total {formatPKR(order.totalPaisa)}</span>
+                <span className="block">Total {formatUSD(order.totalPaisa)}</span>
               </dd>
             </div>
           </div>
@@ -146,21 +146,21 @@ export default async function CheckoutSuccessPage({
         <div className="mt-6 space-y-1.5 border-t border-hairline pt-4 text-sm">
           <div className="flex justify-between text-muted">
             <span>Items</span>
-            <span className="tabular-nums">{formatPKR(order.subtotalPaisa)}</span>
+            <span className="tabular-nums">{formatUSD(order.subtotalPaisa)}</span>
           </div>
           <div className="flex justify-between text-muted">
             <span>Shipping ({order.subOrders.length} {order.subOrders.length === 1 ? 'shipment' : 'shipments'})</span>
-            <span className="tabular-nums">{formatPKR(order.shippingPaisa)}</span>
+            <span className="tabular-nums">{formatUSD(order.shippingPaisa)}</span>
           </div>
           {order.discountPaisa > 0 && (
             <div className="flex justify-between text-success">
               <span>Discount</span>
-              <span className="tabular-nums">− {formatPKR(order.discountPaisa)}</span>
+              <span className="tabular-nums">− {formatUSD(order.discountPaisa)}</span>
             </div>
           )}
           <div className="flex justify-between border-t border-hairline pt-2 font-display text-base text-paper">
             <span>Total</span>
-            <span className="tabular-nums">{formatPKR(order.totalPaisa)}</span>
+            <span className="tabular-nums">{formatUSD(order.totalPaisa)}</span>
           </div>
         </div>
       </section>
@@ -185,7 +185,7 @@ export default async function CheckoutSuccessPage({
             <Banknote className="size-4 text-signal" /> Pay on delivery
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Keep {formatPKR(order.totalPaisa)} ready for the courier. Each shipment is paid for when it arrives at your door.
+            Keep {formatUSD(order.totalPaisa)} ready for the courier. Each shipment is paid for when it arrives at your door.
           </p>
         </section>
       )}
@@ -233,7 +233,7 @@ export default async function CheckoutSuccessPage({
                         <span className="text-faint">{vi.quantity}×</span> {oi.titleSnapshot}
                         <span className="ml-2 text-[11px] text-faint">{oi.variantLabel}</span>
                       </span>
-                      <span className="shrink-0 tabular-nums text-muted">{formatPKR(oi.lineTotalPaisa)}</span>
+                      <span className="shrink-0 tabular-nums text-muted">{formatUSD(oi.lineTotalPaisa)}</span>
                     </li>
                   );
                 })}
@@ -244,7 +244,7 @@ export default async function CheckoutSuccessPage({
                     ? `Tracking: ${vo.shipments[0].provider?.name ?? 'Courier'} ${vo.shipments[0].trackingCode ?? ''}`
                     : 'Awaiting dispatch — the store packs and hands over to a courier.'}
                 </span>
-                <span className="tabular-nums text-muted">Shipping {formatPKR(vo.shippingPaisa)}</span>
+                <span className="tabular-nums text-muted">Shipping {formatUSD(vo.shippingPaisa)}</span>
               </div>
             </div>
           ))}

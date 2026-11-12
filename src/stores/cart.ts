@@ -9,6 +9,7 @@ export type CartLine = {
   slug: string;
   title: string;
   vendorName: string;
+  vendorSlug: string;
   image?: string;
   size: string;
   color: string;

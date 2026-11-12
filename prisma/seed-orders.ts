@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 // Phase-2 fixture: orders, payments, shipments, ledger, payouts, returns — all
 // derived through the real finance engine so dashboard numbers are consistent.
 // Run after seed.ts: npx tsx prisma/seed-orders.ts
@@ -47,13 +46,26 @@ async function main() {
     const orderNo = formatOrderNo(seq);
     let subtotal = 0;
     let shipping = 0;
-    const itemsData: any[] = [];
-    const subData: any[] = [];
+    const itemsData: Array<{
+      productId: string;
+      variantId: string;
+      vendorId: string;
+      titleSnapshot: string;
+      variantLabel: string;
+      unitPricePaisa: number;
+      quantity: number;
+      lineTotalPaisa: number;
+      commissionBps: number;
+    }> = [];
+    const subData: Array<{
+      vendor: { id: string; commissionBps: number | null };
+      itemsTotal: number;
+      ship: number;
+    }> = [];
 
     for (const split of opts.vendorSplits) {
       const vendor = split.vendor;
       let itemsTotal = 0;
-      const varRows: any[] = [];
       for (const vref of split.variants) {
         const variant = await prisma.productVariant.findUniqueOrThrow({ where: { id: vref.id }, include: { product: true } });
         const unit = variant.product.basePricePaisa + variant.priceDeltaPaisa;
@@ -72,11 +84,10 @@ async function main() {
           lineTotalPaisa: line,
           commissionBps: bps,
         });
-        varRows.push({ idx: varRows.length });
       }
       const ship = itemsTotal >= rupeesToPaisa(5000) ? 0 : rupeesToPaisa(219);
       shipping += ship;
-      subData.push({ vendor, itemsTotal, ship, varRows: split.variants, items: itemsData.slice(-split.variants.length) });
+      subData.push({ vendor, itemsTotal, ship });
     }
 
     const order = await prisma.order.create({
@@ -173,7 +184,7 @@ async function main() {
   const vv2 = pickVariants(v2.id, 1);
   const vv3 = pickVariants(v3.id, 1);
   const vvAll = [...vv1, ...vv2, ...vv3];
-  const byVendor = (vid: string) => vvAll.filter((v: any) => v.product.vendorId === vid);
+  const byVendor = (vid: string) => vvAll.filter((v) => v.product.vendorId === vid);
 
   // 1) Multi-vendor COD order — delivered, collections AWAITING (must NOT count as revenue)
   await createOrder({

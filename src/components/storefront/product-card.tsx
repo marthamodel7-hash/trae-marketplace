@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import clsx from 'clsx';
 import type { Product } from '@prisma/client';
-import { formatPKR, discountPercent } from '@/lib/money';
+import { formatUSD, discountPercent } from '@/lib/money';
 import { WishlistButton } from './wishlist-button';
 
 export type ProductCardData = Pick<Product, 'id' | 'slug' | 'title' | 'basePricePaisa' | 'compareAtPaisa'> & {
@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <p className="truncate text-[13px] text-paper">{product.title}</p>
           <div className="flex items-baseline justify-between">
             <span className="text-xs text-muted">{product.vendorName}</span>
-            <span className="text-[13px] tabular-nums text-paper">{formatPKR(product.basePricePaisa)}</span>
+            <span className="text-[13px] tabular-nums text-paper">{formatUSD(product.basePricePaisa)}</span>
           </div>
         </div>
       </Link>

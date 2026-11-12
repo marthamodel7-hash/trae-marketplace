@@ -188,7 +188,7 @@ export default function ProductForm({
 
       <section className="rounded-card hairline bg-ink-900/60 p-6">
         <h2 className="font-display text-lg text-paper">Images</h2>
-        <p className="mt-1 text-xs text-faint">jpg / png / webp · up to 5 MB · first image is the cover. 4:5 vertical shots work best.</p>
+        <p className="mt-1 text-xs text-faint">jpg / png / webp · up to 4 MB · first image is the cover. 4:5 vertical shots work best.</p>
         <div className="mt-4">
           <input
             type="file"
