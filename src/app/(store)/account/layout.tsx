@@ -7,8 +7,8 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-signal">Your account</p>
-          <h1 className="mt-2 font-display text-3xl">Everything in one place.</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white">Your account</p>
+          <h1 className="mt-2 font-display text-3xl uppercase tracking-tighter text-white uppercase tracking-tighter text-white">Everything in one place.</h1>
         </div>
         <SignOutButton />
       </div>

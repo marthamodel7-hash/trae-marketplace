@@ -87,9 +87,9 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
 
   if (done) {
     return (
-      <div className="rounded-card hairline bg-signal/[0.06] p-6 text-sm">
-        <p className="font-display text-base text-paper">Return {done} submitted.</p>
-        <p className="mt-2 leading-relaxed text-muted">
+      <div className="rounded-none border-white/10 bg-white/[0.06] p-6 text-sm">
+        <p className="font-display text-base uppercase tracking-tight text-white uppercase tracking-tight text-white text-white">Return {done} submitted.</p>
+        <p className="mt-2 leading-relaxed text-white/60">
           Our team will review it — the outcome shows up in your account notifications and below. Refresh this page to see updates.
         </p>
         <Button size="sm" variant="secondary" className="mt-4" onClick={() => window.location.reload()}>
@@ -101,7 +101,7 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
 
   if (eligible.length === 0) {
     return (
-      <p className="rounded-card hairline bg-ink-900/50 px-5 py-8 text-center text-sm leading-relaxed text-muted">
+      <p className="rounded-none border-white/10 bg-white/[0.02] px-5 py-8 text-center text-sm leading-relaxed text-white/60">
         Nothing is returnable right now. Returns open once a store marks your shipment delivered, and stay available for{' '}
         {policyDays} days after delivery.
       </p>
@@ -109,7 +109,7 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
   }
 
   return (
-    <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-card hairline bg-ink-900/50 p-5 sm:grid-cols-2">
+    <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-none border-white/10 bg-white/[0.02] p-5 sm:grid-cols-2">
       <div className="sm:col-span-2">
         <Field label="Item to return" required>
           <Select
@@ -152,18 +152,18 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
         </Field>
       </div>
       <div className="sm:col-span-2">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Photos (optional, up to 6)</p>
+        <p className="text-xs font-bold uppercase tracking-wideststst text-white/40">Photos (optional, up to 6)</p>
         <input
           ref={filesRef}
           type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple
-          className="mt-2 block text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-paper file:px-3 file:py-1.5 file:text-[11px] file:font-medium file:text-ink-950"
+          className="mt-2 block text-xs text-white/60 file:mr-3 file:rounded-none file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-black"
           onChange={(e) => {
             if (e.target.files?.length) void attachPhotos(e.target.files);
           }}
         />
-        {evidenceKeys.length > 0 && <p className="mt-1 text-[11px] text-success">{evidenceKeys.length} photo{evidenceKeys.length > 1 ? 's' : ''} attached</p>}
+        {evidenceKeys.length > 0 && <p className="mt-1 text-xs text-success">{evidenceKeys.length} photo{evidenceKeys.length > 1 ? 's' : ''} attached</p>}
       </div>
       <div className="sm:col-span-2">
         <Button type="submit" loading={busy} disabled={!selected || uploading}>

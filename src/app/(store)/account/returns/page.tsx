@@ -91,8 +91,8 @@ async function Inner() {
     <div className="space-y-10">
       <section className="space-y-5">
         <div>
-          <h2 className="font-display text-lg">Open a return</h2>
-          <p className="mt-1 text-sm leading-relaxed text-muted">
+          <h2 className="font-display text-lg uppercase tracking-tight text-white">Open a return</h2>
+          <p className="mt-1 text-sm leading-relaxed text-white/60">
             Returns are accepted within {policyDays} days of delivery, per item. Once submitted, our team reviews the request and
             refunds the item&apos;s value (minus courier handling) to the original payment route.
           </p>
@@ -100,27 +100,27 @@ async function Inner() {
         <ReturnRequestForm eligible={eligible} policyDays={policyDays} />
       </section>
 
-      <section className="border-t border-hairline pt-8">
-        <h2 className="mb-4 font-display text-lg">Your return requests</h2>
+      <section className="border-t border-white/10 pt-8">
+        <h2 className="mb-4 font-display text-lg uppercase tracking-tight text-white">Your return requests</h2>
         {requests.length === 0 ? (
           <EmptyState title="No returns yet" body="Open a return above if something didn&apos;t work out." />
         ) : (
           <div className="space-y-3">
             {requests.map((r) => (
-              <div key={r.id} className="rounded-card hairline bg-ink-900/50 p-5">
+              <div key={r.id} className="rounded-none border-white/10 bg-white/[0.02] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-display text-sm tabular-nums text-paper">{r.returnNo}</p>
-                    <p className="mt-0.5 text-xs text-muted">
+                    <p className="font-display text-sm uppercase tracking-tight text-white tabular-nums text-white">{r.returnNo}</p>
+                    <p className="mt-0.5 text-xs text-white/60">
                       {r.vendorOrder.vendor.storeName} · sub-order {r.vendorOrder.vendorOrderNo} ·{' '}
-                      <Link href={`/account/orders/${r.order.id}`} className="text-signal hover:underline tabular-nums">
+                      <Link href={`/account/orders/${r.order.id}`} className="text-white hover:underline tabular-nums">
                         {r.order.orderNo}
                       </Link>
                     </p>
                   </div>
                   <StatusPill status={r.status} />
                 </div>
-                <ul className="mt-3 text-[13px] leading-relaxed text-muted">
+                <ul className="mt-3 text-[13px] leading-relaxed text-white/60">
                   {r.items.map((i) => {
                     const oi = orderItemById.get(i.orderItemId);
                     if (!oi) return null;
@@ -131,13 +131,13 @@ async function Inner() {
                     );
                   })}
                 </ul>
-                {r.description && <p className="mt-2 text-xs text-faint">&ldquo;{r.description}&rdquo;</p>}
+                {r.description && <p className="mt-2 text-xs text-white/40">&ldquo;{r.description}&rdquo;</p>}
                 {r.adminNote && (
-                  <p className="mt-2 rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-muted">
-                    <span className="text-faint">From our team:</span> {r.adminNote}
+                  <p className="mt-2 rounded-none bg-white/[0.04] px-3 py-2 text-xs text-white/60">
+                    <span className="text-white/40">From our team:</span> {r.adminNote}
                   </p>
                 )}
-                <p className="mt-2 text-[11px] text-faint">Opened {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(r.createdAt)}</p>
+                <p className="mt-2 text-xs text-white/40">Opened {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(r.createdAt)}</p>
               </div>
             ))}
           </div>

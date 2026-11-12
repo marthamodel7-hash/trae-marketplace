@@ -16,7 +16,7 @@ const NAV = [
 export function AccountNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Account sections" className="mb-8 w-fit max-w-full overflow-x-auto rounded-full hairline bg-ink-900/60 p-1 text-sm">
+    <nav aria-label="Account sections" className="mb-8 w-fit max-w-full overflow-x-auto rounded-none border-white/10 bg-white/[0.02] p-1 text-sm">
       {NAV.map((n) => {
         const active = n.exact ? pathname === n.href : pathname.startsWith(n.href);
         return (
@@ -24,8 +24,8 @@ export function AccountNav() {
             key={n.href}
             href={n.href}
             className={clsx(
-              'inline-block whitespace-nowrap rounded-full px-4 py-1.5 transition-colors',
-              active ? 'bg-paper font-medium text-ink-950' : 'text-muted hover:bg-white/[0.06] hover:text-paper',
+              'inline-block whitespace-nowrap rounded-none px-4 py-1.5 transition-colors',
+              active ? 'bg-white font-bold text-black' : 'text-white/60 hover:bg-white/[0.06] hover:text-white',
             )}
           >
             {n.label}

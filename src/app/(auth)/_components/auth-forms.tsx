@@ -55,23 +55,23 @@ export function LoginForm({ next }: { next?: string }) {
   return (
     <form onSubmit={(e) => void submit(e)} className="space-y-4">
       <Field label="Email" required>
-        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+        <Input id="login-email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
       </Field>
       <Field label="Password" required>
-        <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
+        <Input id="login-password" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
       </Field>
-      {error && <p className="text-xs text-danger">{error}</p>}
+      {error && <p className="text-xs font-bold uppercase tracking-wider text-danger">{error}</p>}
       <Button type="submit" size="lg" className="w-full" loading={busy}>
         Sign in
       </Button>
-      <p className="text-center text-xs text-muted">
-        <Link href="/auth/forgot" className="hover:text-paper">
+      <p className="text-center text-xs text-white/60">
+        <Link href="/auth/forgot" className="transition-colors hover:text-white">
           Forgot password?
         </Link>
       </p>
-      <p className="text-center text-xs text-faint">
+      <p className="text-center text-xs text-white/40">
         New here?{' '}
-        <Link href={`/auth/register${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="text-signal hover:underline">
+        <Link href={`/auth/register${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="font-bold text-white underline underline-offset-4 hover:text-white/70">
           Create an account
         </Link>
       </p>
@@ -118,27 +118,27 @@ export function RegisterForm({ next }: { next?: string }) {
   return (
     <form onSubmit={(e) => void submit(e)} className="space-y-4">
       <Field label="Full name" required error={errors.name}>
-        <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" />
+        <Input id="register-name" name="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" />
       </Field>
       <Field label="Email" required error={errors.email}>
-        <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />
+        <Input id="register-email" name="email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />
       </Field>
-      <Field label="Phone (optional)" error={errors.phone} hint="e.g. 0300-1234567 — helps couriers reach you">
-        <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" inputMode="tel" />
+      <Field label="Phone (optional)" error={errors.phone} hint="e.g. 415-555-0199 — helps the courier reach you">
+        <Input id="register-phone" name="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" inputMode="tel" />
       </Field>
       <Field label="Password" required error={errors.password} hint="At least 10 characters">
-        <Input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="new-password" />
+        <Input id="register-password" name="password" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="new-password" />
       </Field>
-      {general && <p className="text-xs text-danger">{general}</p>}
+      {general && <p className="text-xs font-bold uppercase tracking-wider text-danger">{general}</p>}
       <Button type="submit" size="lg" className="w-full" loading={busy}>
         Create account
       </Button>
-      <p className="text-center text-xs text-muted">
+      <p className="text-center text-xs text-white/60">
         We sign you in immediately — your guest cart is kept and merged.
       </p>
-      <p className="text-center text-xs text-faint">
+      <p className="text-center text-xs text-white/40">
         Already registered?{' '}
-        <Link href={`/auth/login${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="text-signal hover:underline">
+        <Link href={`/auth/login${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="font-bold text-white underline underline-offset-4 hover:text-white/70">
           Sign in
         </Link>
       </p>
@@ -171,34 +171,34 @@ export function ForgotForm() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2.5 rounded-lg bg-warning/10 px-3 py-2.5 text-xs leading-relaxed text-warning">
+      <div className="flex items-start gap-2.5 rounded-none bg-warning/10 px-3 py-2.5 text-xs leading-relaxed text-warning">
         <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
         <span>Email delivery is not configured in this build. In production this link is emailed — here it is shown on screen instead.</span>
       </div>
       {result ? (
-        <div className="space-y-4 rounded-card hairline bg-ink-900/60 p-4">
-          <p className="text-sm text-muted">{result.message}</p>
+        <div className="space-y-4 border border-white/10 bg-white/[0.02] p-4">
+          <p className="text-sm text-white/60">{result.message}</p>
           {result.devLink && (
-            <Link href={result.devLink} className="inline-block break-all text-sm text-signal underline underline-offset-4">
+            <Link href={result.devLink} className="inline-block break-all text-sm font-bold text-white underline underline-offset-4 hover:text-white/70">
               Open reset link
             </Link>
           )}
-          <button type="button" onClick={() => setResult(null)} className="block text-xs text-faint hover:text-paper">
+          <button type="button" onClick={() => setResult(null)} className="block text-xs text-white/40 transition-colors hover:text-white">
             Use a different email
           </button>
         </div>
       ) : (
         <form onSubmit={(e) => void submit(e)} className="space-y-4">
           <Field label="Account email" required error={error ?? undefined}>
-            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+            <Input id="forgot-email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
           </Field>
           <Button type="submit" size="lg" className="w-full" loading={busy}>
             Send reset link
           </Button>
         </form>
       )}
-      <p className="text-center text-xs text-faint">
-        <Link href="/auth/login" className="hover:text-paper">
+      <p className="text-center text-xs text-white/40">
+        <Link href="/auth/login" className="transition-colors hover:text-white">
           Back to sign in
         </Link>
       </p>
@@ -233,8 +233,8 @@ export function ResetForm({ initialToken }: { initialToken?: string }) {
   if (done) {
     return (
       <div className="space-y-4 text-center">
-        <p className="font-display text-lg">Password updated.</p>
-        <p className="text-sm text-muted">All previous sessions were signed out for safety.</p>
+        <p className="font-display text-lg uppercase tracking-tight text-white">Password updated.</p>
+        <p className="text-sm text-white/60">All previous sessions were signed out for safety.</p>
         <Link href="/auth/login">
           <Button size="lg" className="w-full">
             Sign in with the new password
@@ -246,21 +246,21 @@ export function ResetForm({ initialToken }: { initialToken?: string }) {
 
   return (
     <form onSubmit={(e) => void submit(e)} className="space-y-4">
-      <div className="flex items-start gap-2.5 rounded-lg bg-warning/10 px-3 py-2.5 text-xs leading-relaxed text-warning">
+      <div className="flex items-start gap-2.5 rounded-none bg-warning/10 px-3 py-2.5 text-xs leading-relaxed text-warning">
         <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
         <span>This link came from the on-screen reset notice — email delivery is not configured in this build yet.</span>
       </div>
       <Field label="Reset token" required error={error ?? undefined}>
-        <Input value={token} onChange={(e) => setToken(e.target.value)} className="font-mono text-xs" required />
+        <Input id="reset-token" name="token" value={token} onChange={(e) => setToken(e.target.value)} className="font-mono text-xs" required />
       </Field>
       <Field label="New password" required hint="At least 10 characters">
-        <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required minLength={10} />
+        <Input id="reset-password" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required minLength={10} />
       </Field>
       <Button type="submit" size="lg" className="w-full" loading={busy}>
         Reset password
       </Button>
-      <p className="text-center text-xs text-faint">
-        <Link href="/auth/login" className="hover:text-paper">
+      <p className="text-center text-xs text-white/40">
+        <Link href="/auth/login" className="transition-colors hover:text-white">
           Back to sign in
         </Link>
       </p>

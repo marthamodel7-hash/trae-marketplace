@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, LifeBuoy, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import clsx from 'clsx';
 import { useCart } from '@/stores/cart';
 import { formatUSDShort } from '@/lib/money';
@@ -16,19 +16,25 @@ type SearchHit = { slug: string; title: string; basePricePaisa: number; image: s
 const PLACEHOLDER_IMG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="100"><rect width="100%" height="100%" fill="#141418"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="100"><rect width="100%" height="100%" fill="#0a0a0a"/></svg>',
   );
+
+const NAV = [
+  { label: 'Home', href: '/' },
+  { label: 'Shop All', href: '/shop' },
+  { label: 'Collections', href: '/categories' },
+  { label: 'Tracking', href: '/account/track' },
+];
 
 export function StorefrontHeader({ categories, user }: { categories: HeaderCategory[]; user: HeaderUser }) {
   const router = useRouter();
+  const pathname = usePathname();
   const count = useCart((s) => s.lines.reduce((a, l) => a + l.quantity, 0));
   const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [catOpen, setCatOpen] = useState(false);
   const [q, setQ] = useState('');
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [searchFocus, setSearchFocus] = useState(false);
-  const catRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -38,7 +44,6 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
-      if (catRef.current && !catRef.current.contains(e.target as Node)) setCatOpen(false);
       if (searchRef.current && !searchRef.current.contains(e.target as Node)) setSearchFocus(false);
     };
     document.addEventListener('mousedown', onDoc);
@@ -65,79 +70,38 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
     router.push(`/shop?q=${encodeURIComponent(term)}`);
   };
 
-  const isStaff = user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN';
-  const portalHref = user?.role === 'VENDOR' ? '/vendor/dashboard' : '/vendor/application';
-  const portalLabel = user?.role === 'VENDOR' ? 'Vendor Dashboard' : 'Apply as Vendor';
-
   return (
-    <header className="glass sticky top-0 z-40">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
-        {/* Wordmark */}
-        <Link href="/" className="font-display text-xl font-semibold tracking-tight text-paper">
-          Diesel Dolls
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+        {/* Logo */}
+        <Link href="/" className="group flex items-center gap-2">
+          <div className="flex size-10 items-center justify-center bg-white text-black transition-transform group-hover:scale-110">
+            <LifeBuoy className="size-6" fill="currentColor" aria-hidden />
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-xl tracking-tighter">DIESEL DOLLS</span>
+            <span className="text-xs font-bold tracking-[0.2em] text-white/50">FULFILLMENT</span>
+          </div>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-          <Link href="/shop" className="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-paper">
-            Shop
-          </Link>
-          {!isStaff && (
+        <nav className="hidden lg:flex lg:gap-8" aria-label="Primary">
+          {NAV.map((item) => (
             <Link
-              href={portalHref}
-              className="rounded-full bg-signal px-4 py-1.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-signal/85"
+              key={item.href}
+              href={item.href}
+              className={clsx(
+                'text-xs font-bold uppercase tracking-widest transition-colors hover:text-white',
+                pathname === item.href ? 'text-white' : 'text-white/60',
+              )}
             >
-              {portalLabel}
+              {item.label}
             </Link>
-          )}
-          <div className="relative" ref={catRef}>
-            <button
-              type="button"
-              onClick={() => setCatOpen((v) => !v)}
-              aria-expanded={catOpen}
-              className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-paper"
-            >
-              Categories
-              <ChevronDown className={clsx('size-3.5 transition-transform', catOpen && 'rotate-180')} />
-            </button>
-            {catOpen && (
-              <div className="glass-strong absolute left-0 top-full z-50 mt-2 w-72 animate-fade-up rounded-card bg-ink-900/95 p-2 shadow-2xl">
-                <Link
-                  href="/categories"
-                  onClick={() => setCatOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-[13px] text-muted hover:bg-white/[0.05] hover:text-paper"
-                >
-                  All categories
-                </Link>
-                {categories.map((c) => (
-                  <div key={c.slug} className="rounded-lg px-3 py-2 hover:bg-white/[0.03]">
-                    <Link href={`/categories/${c.slug}`} onClick={() => setCatOpen(false)} className="text-[13px] font-medium text-paper">
-                      {c.name}
-                    </Link>
-                    {c.children.length > 0 && (
-                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                        {c.children.map((ch) => (
-                          <Link
-                            key={ch.slug}
-                            href={`/categories/${ch.slug}`}
-                            onClick={() => setCatOpen(false)}
-                            className="text-xs text-muted hover:text-signal"
-                          >
-                            {ch.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-                {categories.length === 0 && <p className="px-3 py-2 text-xs text-faint">Categories will appear here soon.</p>}
-              </div>
-            )}
-          </div>
+          ))}
         </nav>
 
         {/* Search */}
-        <div className="relative ml-auto hidden max-w-xs flex-1 lg:block" ref={searchRef}>
+        <div className="relative ml-auto hidden max-w-xs flex-1 md:block lg:ml-8" ref={searchRef}>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -145,19 +109,19 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
             }}
           >
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/40" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 onFocus={() => setSearchFocus(true)}
                 placeholder="Search drops, brands…"
                 aria-label="Search products"
-                className="w-full rounded-full border border-hairline bg-ink-800/60 py-2 pl-9 pr-3 text-[13px] text-paper placeholder:text-faint focus:border-signal/40 focus:outline-none"
+                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-white focus:outline-none transition-colors"
               />
             </div>
           </form>
           {searchFocus && q.trim().length >= 2 && hits.length > 0 && (
-            <div className="glass-strong absolute right-0 top-full z-50 mt-2 w-96 animate-fade-up overflow-hidden rounded-card bg-ink-900/95 shadow-2xl">
+            <div className="absolute right-0 top-full z-50 mt-2 w-96 animate-fade-up overflow-hidden border border-white/10 bg-black/95 shadow-2xl">
               {hits.map((h) => (
                 <Link
                   key={h.slug}
@@ -166,15 +130,15 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                   className="flex items-center gap-3 px-3 py-2.5 hover:bg-white/[0.05]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={h.image || PLACEHOLDER_IMG} alt="" className="size-10 shrink-0 rounded object-cover" />
-                  <span className="min-w-0 flex-1 truncate text-[13px] text-paper">{h.title}</span>
-                  <span className="text-xs tabular-nums text-muted">{formatUSDShort(h.basePricePaisa)}</span>
+                  <img src={h.image || PLACEHOLDER_IMG} alt="" className="size-10 shrink-0 object-cover" />
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-white">{h.title}</span>
+                  <span className="text-xs tabular-nums text-white/60">{formatUSDShort(h.basePricePaisa)}</span>
                 </Link>
               ))}
               <button
                 type="button"
                 onClick={submitSearch}
-                className="block w-full border-t border-hairline px-3 py-2.5 text-left text-xs text-signal hover:bg-white/[0.04]"
+                className="block w-full border-t border-white/10 px-3 py-2.5 text-left text-xs font-bold uppercase tracking-widest text-white/60 hover:bg-white/[0.04] hover:text-white"
               >
                 See all results for “{q.trim()}”
               </button>
@@ -183,94 +147,92 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
         </div>
 
         {/* Actions */}
-        <div className="ml-auto flex items-center gap-1 lg:ml-0">
-          <Link
-            href="/account/wishlist"
-            aria-label="Wishlist"
-            className="hidden rounded-full p-2 text-muted transition-colors hover:text-paper sm:block"
-          >
-            <Heart className="size-[18px]" />
+        <div className="ml-auto flex items-center gap-6 md:ml-6">
+          <Link href="/account/wishlist" aria-label="Wishlist" className="group hidden sm:block">
+            <Heart className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
-          <Link href={user ? '/account' : '/auth/login'} aria-label={user ? 'Account' : 'Sign in'} className="rounded-full p-2 text-muted transition-colors hover:text-paper">
-            <User className="size-[18px]" />
+          <Link href={user ? '/account' : '/auth/login'} aria-label={user ? 'Account' : 'Sign in'} className="group">
+            <User className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
-          <Link
-            href="/cart"
-            className="glass relative ml-1 flex items-center gap-2 rounded-full px-4 py-2 text-sm text-paper transition-colors hover:bg-white/10"
-            aria-label={`Cart, ${count} items`}
-          >
-            <ShoppingBag className="size-4" />
-            <span className="hidden sm:inline">Cart</span>
+          <Link href="/cart" className="group relative" aria-label={`Cart, ${count} items`}>
+            <ShoppingBag className="size-6 text-white/60 transition-colors group-hover:text-white" />
             {mounted && count > 0 && (
-              <span className="rounded-full bg-signal px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-ink-950">
+              <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-none bg-white text-[10px] font-bold text-black">
                 {count > 99 ? '99+' : count}
               </span>
             )}
           </Link>
           <button
             type="button"
-            className="rounded-full p-2 text-muted hover:text-paper md:hidden"
+            className="text-white/60 hover:text-white lg:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
 
       {/* Mobile panel */}
       {mobileOpen && (
-        <div className="border-t border-hairline bg-ink-900/95 px-4 py-4 md:hidden">
+        <div className="absolute left-0 top-20 w-full border-b border-white/10 bg-black/95 px-6 py-8 lg:hidden">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               submitSearch();
               setMobileOpen(false);
             }}
-            className="mb-3"
+            className="mb-6"
           >
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/40" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search…"
                 aria-label="Search products"
-                className="w-full rounded-full border border-hairline bg-ink-800/60 py-2 pl-9 pr-3 text-sm text-paper placeholder:text-faint focus:outline-none"
+                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-white focus:outline-none transition-colors"
               />
             </div>
           </form>
-          <div className="flex flex-col divide-y divide-white/5">
-            <Link href="/shop" onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
-              Shop all
-            </Link>
-            <Link href="/categories" onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
-              Categories
-            </Link>
-            {categories.slice(0, 8).map((c) => (
-              <Link key={c.slug} href={`/categories/${c.slug}`} onClick={() => setMobileOpen(false)} className="py-2 pl-4 text-[13px] text-muted">
-                {c.name}
+          <div className="flex flex-col gap-6">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="text-lg font-display uppercase tracking-wider text-white"
+              >
+                {item.label}
               </Link>
             ))}
-            <Link href="/account/wishlist" onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
-              Wishlist
-            </Link>
-            <Link href={user ? '/account' : '/auth/login'} onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
-              {user ? 'My account' : 'Sign in'}
-            </Link>
-            <Link href="/account/track" onClick={() => setMobileOpen(false)} className="py-2.5 text-sm text-paper">
-              Track order
-            </Link>
-            {!isStaff && (
+            <div className="flex flex-col gap-4 border-t border-white/10 pt-6">
+              {categories.slice(0, 6).map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/categories/${c.slug}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="text-sm text-white/60 transition-colors hover:text-white"
+                >
+                  {c.name}
+                </Link>
+              ))}
               <Link
-                href={portalHref}
+                href="/account/wishlist"
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 rounded-full bg-signal px-4 py-2.5 text-center text-sm font-semibold text-ink-950"
+                className="text-sm text-white/60 transition-colors hover:text-white"
               >
-                {portalLabel}
+                Wishlist
               </Link>
-            )}
+              <Link
+                href={user ? '/account' : '/auth/login'}
+                onClick={() => setMobileOpen(false)}
+                className="text-sm text-white/60 transition-colors hover:text-white"
+              >
+                {user ? 'My account' : 'Sign in'}
+              </Link>
+            </div>
           </div>
         </div>
       )}

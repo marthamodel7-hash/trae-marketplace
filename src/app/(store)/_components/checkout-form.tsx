@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import clsx from 'clsx';
 import { CreditCard, Landmark, Package, Truck } from 'lucide-react';
 import { Button, Field, Input, Select, Textarea } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/overlay';
@@ -41,6 +42,9 @@ export type CheckoutLine = {
 const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'];
 
 const NEW_FORM = { recipient: '', phone: '', line1: '', line2: '', city: '', state: 'California', postalCode: '', label: '' };
+
+const modeTabBase = 'rounded-none border px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const cardBase = 'flex cursor-pointer items-start gap-3 rounded-none border p-4 transition-colors';
 
 function idempotencyKey(): string {
   let k = sessionStorage.getItem('trae_checkout_key');
@@ -82,7 +86,7 @@ export function CheckoutForm({
       if (form.recipient.trim().length < 2) e.recipient = 'Recipient name is required.';
       if (!/^(\+1)?\d{10}$/.test(form.phone.trim().replaceAll('-', '').replaceAll(' ', ''))) e.phone = 'Valid US phone number required (e.g. 415-555-0199).';
       if (form.line1.trim().length < 5) e.line1 = 'Street address is required.';
-      if (form.city.trim().length < 2) e.city = 'City is required — shipping is quoted per city.';
+      if (form.city.trim().length < 2) e.city = 'City is required — shipping is calculated by ZIP code.';
     }
     if (addressMode === 'saved' && !addressId) e.addressId = 'Choose a delivery address.';
     setErrors(e);
@@ -144,9 +148,9 @@ export function CheckoutForm({
 
   if (lines.length === 0) {
     return (
-      <div className="rounded-card hairline bg-ink-900/50 px-6 py-16 text-center">
-        <p className="font-display text-lg">Nothing to check out</p>
-        <p className="mt-2 text-sm text-muted">Your cart is empty — add a piece first.</p>
+      <div className="border border-white/5 bg-white/[0.02] px-6 py-16 text-center">
+        <p className="font-display text-xl uppercase tracking-tight text-white">Nothing to check out</p>
+        <p className="mt-2 text-sm text-white/60">Your cart is empty — add a piece first.</p>
         <Link href="/shop" className="mt-6 inline-block">
           <Button size="sm">Shop the drop</Button>
         </Link>
@@ -156,43 +160,43 @@ export function CheckoutForm({
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-      <div className="space-y-10">
+      <div className="space-y-12">
         {/* ---- Address ---- */}
         <section>
-          <h2 className="mb-4 flex items-center gap-2 font-display text-lg">
-            <Package className="size-4 text-signal" /> Delivery address
+          <h2 className="mb-5 flex items-center gap-3 font-display text-xl uppercase tracking-tight text-white">
+            <Package className="size-5 text-white" /> Delivery address
           </h2>
           {addresses.length > 0 && (
-            <div className="mb-4 flex gap-2 text-xs">
-              <button type="button" onClick={() => setAddressMode('saved')} className={addressMode === 'saved' ? 'rounded-full bg-paper px-3 py-1.5 font-medium text-ink-950' : 'rounded-full hairline px-3 py-1.5 text-muted hover:text-paper'}>
+            <div className="mb-5 flex gap-2">
+              <button type="button" onClick={() => setAddressMode('saved')} className={clsx(modeTabBase, addressMode === 'saved' ? 'border-white bg-white text-black' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
                 Saved addresses
               </button>
-              <button type="button" onClick={() => setAddressMode('new')} className={addressMode === 'new' ? 'rounded-full bg-paper px-3 py-1.5 font-medium text-ink-950' : 'rounded-full hairline px-3 py-1.5 text-muted hover:text-paper'}>
+              <button type="button" onClick={() => setAddressMode('new')} className={clsx(modeTabBase, addressMode === 'new' ? 'border-white bg-white text-black' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
                 New address
               </button>
             </div>
           )}
           {addressMode === 'saved' ? (
-            <div className="space-y-2">
+            <div className="space-y-3">
               {addresses.map((a) => (
-                <label key={a.id} className={`flex cursor-pointer items-start gap-3 rounded-card p-4 hairline transition-colors ${addressId === a.id ? 'border-signal/50 bg-signal/[0.04]' : 'hover:bg-white/[0.02]'}`}>
-                  <input type="radio" name="addressId" checked={addressId === a.id} onChange={() => setAddressId(a.id)} className="mt-1 accent-[#d9b45b]" />
-                  <span className="text-[13px] leading-relaxed">
-                    <span className="block font-medium text-paper">
+                <label key={a.id} className={clsx(cardBase, addressId === a.id ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+                  <input type="radio" name="addressId" checked={addressId === a.id} onChange={() => setAddressId(a.id)} className="mt-1 accent-white" />
+                  <span className="text-sm leading-relaxed">
+                    <span className="block font-bold text-white">
                       {a.recipient}
-                      {a.label && <span className="ml-2 text-xs text-faint">({a.label})</span>}
-                      {a.isDefault && <span className="ml-2 text-[10px] uppercase tracking-wide text-signal">default</span>}
+                      {a.label && <span className="ml-2 text-xs font-normal text-white/40">({a.label})</span>}
+                      {a.isDefault && <span className="ml-2 text-[10px] font-bold uppercase tracking-widest text-white">default</span>}
                     </span>
-                    <span className="block text-muted">
+                    <span className="block text-white/60">
                       {a.line1}
-                      {a.line2 ? `, ${a.line2}` : ''}, {a.city} {a.state}
+                      {a.line2 ? `, ${a.line2}` : ''}, {a.city}, {a.state}
                       {a.postalCode ? ` ${a.postalCode}` : ''}
                     </span>
-                    <span className="block text-faint">{a.phone}</span>
+                    <span className="block text-white/40">{a.phone}</span>
                   </span>
                 </label>
               ))}
-              {errors.addressId && <p className="text-xs text-danger">{errors.addressId}</p>}
+              {errors.addressId && <p className="text-xs font-bold text-danger">{errors.addressId}</p>}
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
@@ -204,19 +208,19 @@ export function CheckoutForm({
               </Field>
               <div className="sm:col-span-2">
                 <Field label="Street address" required error={errors.line1}>
-                  <Input value={form.line1} onChange={(e) => setForm({ ...form, line1: e.target.value })} autoComplete="address-line1" placeholder="House / flat, street, area" />
+                  <Input value={form.line1} onChange={(e) => setForm({ ...form, line1: e.target.value })} autoComplete="address-line1" placeholder="Street, apt / suite" />
                 </Field>
               </div>
               <div className="sm:col-span-2">
-                <Field label="Apartment / floor (optional)">
+                <Field label="Apartment / unit (optional)">
                   <Input value={form.line2} onChange={(e) => setForm({ ...form, line2: e.target.value })} autoComplete="address-line2" />
                 </Field>
               </div>
-              <Field label="City" required error={errors.city} hint="Courier rates are quoted per city">
+              <Field label="City" required error={errors.city} hint="Shipping is calculated by ZIP code">
                 <Input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} autoComplete="address-level2" />
               </Field>
               <Field label="State" required>
-                <Select value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })}>
+                <Select value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} autoComplete="address-level1">
                   {STATES.map((s) => (
                     <option key={s} value={s}>
                       {s}
@@ -224,8 +228,8 @@ export function CheckoutForm({
                   ))}
                 </Select>
               </Field>
-              <Field label="Postal code (optional)">
-                <Input value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })} autoComplete="postal-code" />
+              <Field label="ZIP code (optional)">
+                <Input value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })} autoComplete="postal-code" inputMode="numeric" />
               </Field>
               <Field label="Label (optional)" hint="Home, office…">
                 <Input value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} maxLength={40} />
@@ -236,27 +240,27 @@ export function CheckoutForm({
 
         {/* ---- Payment ---- */}
         <section>
-          <h2 className="mb-4 flex items-center gap-2 font-display text-lg">
-            <Truck className="size-4 text-signal" /> Payment
+          <h2 className="mb-5 flex items-center gap-3 font-display text-xl uppercase tracking-tight text-white">
+            <Truck className="size-5 text-white" /> Payment
           </h2>
-          <div className="space-y-2">
+          <div className="space-y-3">
             {enabledMethods.includes('COD') && (
-              <label className={`flex cursor-pointer items-start gap-3 rounded-card p-4 hairline ${method === 'COD' ? 'border-signal/50 bg-signal/[0.04]' : 'hover:bg-white/[0.02]'}`}>
-                <input type="radio" name="method" checked={method === 'COD'} onChange={() => setMethod('COD')} className="mt-1 accent-[#d9b45b]" />
+              <label className={clsx(cardBase, method === 'COD' ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+                <input type="radio" name="method" checked={method === 'COD'} onChange={() => setMethod('COD')} className="mt-1 accent-white" />
                 <span>
-                  <span className="block text-sm font-medium text-paper">Cash on delivery</span>
-                  <span className="block text-xs text-muted">Pay the courier when your parcel arrives. Order is confirmed immediately.</span>
+                  <span className="block text-sm font-bold text-white">Cash on delivery</span>
+                  <span className="block text-xs text-white/60">Pay the courier when your parcel arrives in 5–7 business days. Order is confirmed immediately.</span>
                 </span>
               </label>
             )}
             {enabledMethods.includes('BANK_TRANSFER') && (
-              <label className={`flex cursor-pointer items-start gap-3 rounded-card p-4 hairline ${method === 'BANK_TRANSFER' ? 'border-signal/50 bg-signal/[0.04]' : 'hover:bg-white/[0.02]'}`}>
-                <input type="radio" name="method" checked={method === 'BANK_TRANSFER'} onChange={() => setMethod('BANK_TRANSFER')} className="mt-1 accent-[#d9b45b]" />
+              <label className={clsx(cardBase, method === 'BANK_TRANSFER' ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+                <input type="radio" name="method" checked={method === 'BANK_TRANSFER'} onChange={() => setMethod('BANK_TRANSFER')} className="mt-1 accent-white" />
                 <span className="flex-1">
-                  <span className="flex items-center gap-2 text-sm font-medium text-paper">
-                    <Landmark className="size-4 text-muted" /> Bank transfer / IBFT
+                  <span className="flex items-center gap-2 text-sm font-bold text-white">
+                    <Landmark className="size-4 text-white/60" /> Bank transfer
                   </span>
-                  <span className="block text-xs text-muted">We hold the order until the payment is verified by our team.</span>
+                  <span className="block text-xs text-white/60">We hold the order until the payment is verified by our team.</span>
                   {method === 'BANK_TRANSFER' && (
                     <span className="mt-3 block">
                       <Input value={paymentReference} onChange={(e) => setPaymentReference(e.target.value)} placeholder="Your transfer reference (optional)" maxLength={120} />
@@ -266,19 +270,19 @@ export function CheckoutForm({
               </label>
             )}
             {enabledMethods.includes('CARD') && (
-              <label className={`flex cursor-pointer items-start gap-3 rounded-card p-4 hairline ${method === 'CARD' ? 'border-signal/50 bg-signal/[0.04]' : 'hover:bg-white/[0.02]'}`}>
-                <input type="radio" name="method" checked={method === 'CARD'} onChange={() => setMethod('CARD')} className="mt-1 accent-[#d9b45b]" />
+              <label className={clsx(cardBase, method === 'CARD' ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+                <input type="radio" name="method" checked={method === 'CARD'} onChange={() => setMethod('CARD')} className="mt-1 accent-white" />
                 <span>
-                  <span className="flex items-center gap-2 text-sm font-medium text-paper">
-                    <CreditCard className="size-4 text-muted" /> Card
-                    <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-warning">sandbox</span>
+                  <span className="flex items-center gap-2 text-sm font-bold text-white">
+                    <CreditCard className="size-4 text-white/60" /> Card
+                    <span className="rounded-none bg-warning/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-warning">sandbox</span>
                   </span>
-                  <span className="block text-xs text-muted">No real gateway is onboarded yet — card payments run against a labelled sandbox. No money moves.</span>
+                  <span className="block text-xs text-white/60">No real gateway is onboarded yet — card payments run against a labelled sandbox. No money moves.</span>
                 </span>
               </label>
             )}
           </div>
-          <div className="mt-4">
+          <div className="mt-5">
             <Field label="Order note for the vendors (optional)">
               <Textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} placeholder="Gift wrap, delivery instructions…" className="min-h-20" />
             </Field>
@@ -287,55 +291,55 @@ export function CheckoutForm({
       </div>
 
       {/* ---- Summary ---- */}
-      <aside className="h-fit rounded-card hairline bg-ink-900/60 p-6 lg:sticky lg:top-24">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">Order summary</p>
+      <aside className="h-fit border border-white/10 bg-white/[0.02] p-6 lg:sticky lg:top-28">
+        <p className="text-xs font-bold uppercase tracking-widest text-white/60">Order summary</p>
         <div className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-1">
           {usable.map((l) => (
             <div key={l.variantId} className="flex items-center gap-3">
               {l.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={l.image} alt="" className="size-12 rounded object-cover hairline" />
+                <img src={l.image} alt="" className="size-12 rounded-none border border-white/10 object-cover" />
               ) : (
-                <div className="size-12 rounded bg-ink-800 hairline" />
+                <div className="size-12 rounded-none border border-white/10 bg-white/5" />
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] text-paper">{l.title}</p>
-                <p className="text-[11px] text-faint">
+                <p className="truncate text-[13px] font-bold text-white">{l.title}</p>
+                <p className="text-[11px] text-white/40">
                   {l.color} / {l.size} × {l.quantity}
                 </p>
               </div>
-              <p className="text-xs tabular-nums text-muted">{formatUSD(l.unitPricePaisa * l.quantity)}</p>
+              <p className="text-xs tabular-nums text-white/60">{formatUSD(l.unitPricePaisa * l.quantity)}</p>
             </div>
           ))}
         </div>
         {unavailable.length > 0 && (
-          <div className="mt-4 rounded-lg bg-danger/10 p-3 text-xs leading-relaxed text-danger">
+          <div className="mt-4 rounded-none bg-danger/10 p-3 text-xs leading-relaxed text-danger">
             {unavailable.length} item{unavailable.length > 1 ? 's are' : ' is'} no longer available and {unavailable.length > 1 ? 'were' : 'was'} excluded.{' '}
             <Link href="/cart" className="underline">
               Review cart
             </Link>
           </div>
         )}
-        <div className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-sm">
-          <div className="flex justify-between text-muted">
+        <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm">
+          <div className="flex justify-between text-white/60">
             <span>Items subtotal</span>
-            <span className="tabular-nums text-paper">{formatUSD(subtotal)}</span>
+            <span className="font-bold tabular-nums text-white">{formatUSD(subtotal)}</span>
           </div>
-          <div className="flex justify-between text-xs text-faint">
+          <div className="flex justify-between text-xs text-white/40">
             <span>
               Shipping ({vendorCount} {vendorCount === 1 ? 'shipment' : 'shipments'})
             </span>
-            <span>quoted by city at finalisation</span>
+            <span>by ZIP · free over $150</span>
           </div>
         </div>
         <Button size="lg" className="mt-6 w-full" onClick={() => void submit()} loading={submitting} disabled={usable.length === 0}>
           Place order
         </Button>
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-faint">
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-white/40">
           Server-side pricing &amp; stock apply. Submitting twice won’t duplicate — the request is idempotent.
         </p>
         {lineErrors.length > 0 && (
-          <ul className="mt-4 space-y-1 rounded-lg bg-danger/10 p-3 text-xs text-danger">
+          <ul className="mt-4 space-y-1 rounded-none bg-danger/10 p-3 text-xs text-danger">
             {lineErrors.map((m, i) => (
               <li key={i}>{m}</li>
             ))}

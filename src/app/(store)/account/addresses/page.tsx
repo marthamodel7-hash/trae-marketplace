@@ -30,8 +30,8 @@ export default function AddressesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-lg">Saved addresses</h2>
-        <p className="mt-1 text-sm text-muted">Courier rates are quoted per city — the default address is pre-selected at checkout.</p>
+        <h2 className="font-display text-lg uppercase tracking-tight text-white">Saved addresses</h2>
+        <p className="mt-1 text-sm text-white/60">Shipping is calculated by ZIP code — the default address is pre-selected at checkout.</p>
       </div>
       <Suspense fallback={<Skeleton className="h-48 w-full" />}>
         <Inner />

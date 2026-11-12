@@ -77,9 +77,9 @@ async function Inner() {
   return (
     <div className="space-y-6">
       <WishlistGrid initial={cards} />
-      <p className="text-xs text-faint">
+      <p className="text-xs text-white/40">
         Wishlist helps us gauge demand — popular saved items may restock first.{' '}
-        <Link href="/shop" className="text-signal hover:underline">
+        <Link href="/shop" className="text-white hover:underline">
           Keep exploring →
         </Link>
       </p>

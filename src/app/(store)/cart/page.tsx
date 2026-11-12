@@ -83,8 +83,8 @@ export default function CartPage() {
 
   if (!mounted) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <Skeleton className="h-9 w-40" />
+      <div className="mx-auto max-w-5xl px-6 py-16 md:px-8 md:py-24">
+        <Skeleton className="h-10 w-44" />
         <div className="mt-10 space-y-4">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-32 w-full" />
@@ -95,61 +95,65 @@ export default function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-3xl tracking-tight">Your cart</h1>
-      <p className="mt-1 text-sm text-muted">Items ship separately from each vendor’s studio.</p>
+    <div className="mx-auto max-w-5xl px-6 py-16 md:px-8 md:py-24">
+      <div className="flex flex-col gap-4">
+        <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">Shopping Cart</p>
+        <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">Your Gear</h1>
+        <div className="h-1 w-20 bg-white" />
+        <p className="text-sm text-white/60">Items ship separately from each vendor’s studio.</p>
+      </div>
 
       {lines.length === 0 ? (
         <div className="mt-12">
           <EmptyState title="Your cart is empty" body="Find something worth wearing." action={{ label: 'Start shopping', href: '/shop' }} />
         </div>
       ) : (
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_340px]">
           <div className="space-y-10">
             {grouped.map(([vendorSlug, vlines]) => (
               <section key={vendorSlug}>
-                <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.16em] text-faint">
-                  <Link href={`/store/${vendorSlug}`} className="hover:text-paper">
+                <p className="mb-4 text-xs font-bold uppercase tracking-widest text-white/40">
+                  <Link href={`/store/${vendorSlug}`} className="transition-colors hover:text-white">
                     {vlines[0].vendorName}
                   </Link>
                 </p>
-                <div className="divide-y divide-[rgba(255,255,255,0.07)]">
+                <div className="divide-y divide-white/10">
                   {vlines.map((l) => (
-                    <div key={l.variantId} className="flex gap-4 py-4">
-                      <Link href={`/product/${l.slug}`} className="block shrink-0 overflow-hidden rounded-lg hairline bg-ink-900">
+                    <div key={l.variantId} className="flex gap-4 py-5">
+                      <Link href={`/product/${l.slug}`} className="block shrink-0 overflow-hidden rounded-none border border-white/10 bg-black">
                         {l.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={l.image} alt={l.title} className="h-24 w-20 object-cover sm:h-28 sm:w-[88px]" />
                         ) : (
-                          <div className="flex h-24 w-20 items-center justify-center text-[10px] text-faint sm:h-28 sm:w-[88px]">No img</div>
+                          <div className="flex h-24 w-20 items-center justify-center text-[10px] text-white/30 sm:h-28 sm:w-[88px]">No img</div>
                         )}
                       </Link>
                       <div className="min-w-0 flex-1">
-                        <Link href={`/product/${l.slug}`} className="text-sm text-paper hover:text-signal">
+                        <Link href={`/product/${l.slug}`} className="text-sm font-bold text-white transition-colors hover:text-white/70">
                           {l.title}
                         </Link>
-                        <p className="mt-0.5 text-xs text-muted">
+                        <p className="mt-1 text-xs text-white/60">
                           {l.color} / {l.size} · {formatUSD(l.unitPricePaisa)} each
                         </p>
-                        {l.stock <= 5 && l.stock > 0 && <p className="mt-1 text-[11px] text-warning">Only {l.stock} left</p>}
-                        {l.stock === 0 && <p className="mt-1 text-[11px] text-danger">Out of stock — remove to check out</p>}
+                        {l.stock <= 5 && l.stock > 0 && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-warning">Only {l.stock} left</p>}
+                        {l.stock === 0 && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-danger">Out of stock — remove to check out</p>}
                         <div className="mt-3 flex items-center gap-3">
-                          <div className="flex items-center rounded-full hairline">
-                            <button type="button" aria-label="Decrease quantity" disabled={l.quantity <= 1 || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity - 1)} className="p-2 text-muted hover:text-paper disabled:opacity-30">
+                          <div className="flex items-center rounded-none border border-white/10">
+                            <button type="button" aria-label="Decrease quantity" disabled={l.quantity <= 1 || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity - 1)} className="p-2 text-white/60 transition-colors hover:text-white disabled:opacity-30">
                               <Minus className="size-3" />
                             </button>
-                            <span className="w-7 text-center text-[13px] tabular-nums">{l.quantity}</span>
-                            <button type="button" aria-label="Increase quantity" disabled={l.quantity >= l.stock || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity + 1)} className="p-2 text-muted hover:text-paper disabled:opacity-30">
+                            <span className="w-7 text-center text-[13px] tabular-nums text-white">{l.quantity}</span>
+                            <button type="button" aria-label="Increase quantity" disabled={l.quantity >= l.stock || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity + 1)} className="p-2 text-white/60 transition-colors hover:text-white disabled:opacity-30">
                               <Plus className="size-3" />
                             </button>
                           </div>
-                          <button type="button" onClick={() => void remove(l.variantId)} disabled={busy === l.variantId} className="flex items-center gap-1.5 text-xs text-faint transition-colors hover:text-danger disabled:opacity-40">
+                          <button type="button" onClick={() => void remove(l.variantId)} disabled={busy === l.variantId} className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-white/40 transition-colors hover:text-danger disabled:opacity-40">
                             <Trash2 className="size-3.5" />
                             Remove
                           </button>
                         </div>
                       </div>
-                      <p className="shrink-0 self-start pt-0.5 text-sm tabular-nums text-paper">{formatUSD(l.unitPricePaisa * l.quantity)}</p>
+                      <p className="shrink-0 self-start pt-0.5 text-sm font-bold tabular-nums text-white">{formatUSD(l.unitPricePaisa * l.quantity)}</p>
                     </div>
                   ))}
                 </div>
@@ -157,14 +161,14 @@ export default function CartPage() {
             ))}
           </div>
 
-          <aside className="h-fit rounded-card hairline bg-ink-900/60 p-6 lg:sticky lg:top-24">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">Summary</p>
+          <aside className="h-fit border border-white/10 bg-white/[0.02] p-6 lg:sticky lg:top-28">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/60">Summary</p>
             <div className="mt-4 flex items-baseline justify-between">
-              <span className="text-sm text-muted">Subtotal</span>
-              <span className="font-display text-xl tabular-nums">{formatUSD(subtotal)}</span>
+              <span className="text-sm text-white/60">Subtotal</span>
+              <span className="font-display text-2xl tabular-nums text-white">{formatUSD(subtotal)}</span>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-faint">
-              Shipping is quoted per store at checkout by destination city — {grouped.length} {grouped.length === 1 ? 'shipment' : 'shipments'} in this cart.
+            <p className="mt-3 text-[11px] leading-relaxed text-white/40">
+              Shipping is calculated by ZIP code at checkout — {grouped.length} {grouped.length === 1 ? 'shipment' : 'shipments'} in this cart. Free US shipping over $150.
             </p>
             <Link href="/checkout" className="mt-6 block">
               <Button size="lg" className="w-full" disabled={lines.some((l) => l.stock < 1)}>
@@ -172,8 +176,8 @@ export default function CartPage() {
                 Checkout
               </Button>
             </Link>
-            {lines.some((l) => l.stock < 1) && <p className="mt-2 text-center text-[11px] text-danger">Remove out-of-stock items to continue.</p>}
-            <Link href="/shop" className="mt-3 block text-center text-xs text-muted hover:text-paper">
+            {lines.some((l) => l.stock < 1) && <p className="mt-2 text-center text-[11px] font-bold uppercase tracking-widest text-danger">Remove out-of-stock items to continue.</p>}
+            <Link href="/shop" className="mt-4 block text-center text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:text-white">
               Continue shopping
             </Link>
           </aside>

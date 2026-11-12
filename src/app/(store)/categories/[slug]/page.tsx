@@ -16,6 +16,8 @@ const SORTS: { value: ShopSort; label: string }[] = [
   { value: 'popular', label: 'Popular' },
 ];
 
+const sortPillBase = 'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+
 async function CategoryInner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params;
   const sp = await searchParams;
@@ -44,37 +46,39 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
   const path = `/categories/${slug}`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <nav className="text-xs text-faint" aria-label="Breadcrumb">
-        <Link href="/categories" className="hover:text-paper">
+    <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
+      <nav className="text-xs font-bold uppercase tracking-widest text-white/40" aria-label="Breadcrumb">
+        <Link href="/categories" className="transition-colors hover:text-white">
           Categories
         </Link>
         {cat.parent && (
           <>
             {' / '}
-            <Link href={`/categories/${cat.parent.slug}`} className="hover:text-paper">
+            <Link href={`/categories/${cat.parent.slug}`} className="transition-colors hover:text-white">
               {cat.parent.name}
             </Link>
           </>
         )}
-        <span className="text-muted"> / {cat.name}</span>
+        <span className="text-white/60"> / {cat.name}</span>
       </nav>
-      <div className="mt-4 mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl tracking-tight">{cat.name}</h1>
-          <p className="mt-1 text-sm text-muted">
+      <div className="mb-12 mt-6 flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-col gap-4">
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">Collection</p>
+          <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">{cat.name}</h1>
+          <div className="h-1 w-20 bg-white" />
+          <p className="text-sm text-white/60">
             {total} {total === 1 ? 'piece' : 'pieces'}
           </p>
         </div>
-        <div className="flex items-center gap-1 rounded-full glass p-1" aria-label="Sort products">
+        <div className="flex flex-wrap items-center gap-2" aria-label="Sort products">
           {SORTS.map((s) => (
             <Link
               key={s.value}
               href={buildQuery(path, base, { sort: s.value === 'new' ? null : s.value, page: null })}
               className={
                 s.value === sort
-                  ? 'rounded-full bg-paper px-3.5 py-1.5 text-xs font-medium text-ink-950'
-                  : 'rounded-full px-3.5 py-1.5 text-xs text-muted hover:text-paper'
+                  ? `${sortPillBase} border-white bg-white text-black`
+                  : `${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`
               }
             >
               {s.label}
@@ -84,9 +88,9 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
       </div>
 
       {cat.children.length > 0 && (
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="mb-10 flex flex-wrap gap-2">
           {cat.children.map((ch) => (
-            <Link key={ch.slug} href={`/categories/${ch.slug}`} className="rounded-full border border-hairline px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-signal/40 hover:text-paper">
+            <Link key={ch.slug} href={`/categories/${ch.slug}`} className="rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:border-white hover:bg-white hover:text-black">
               {ch.name}
             </Link>
           ))}
@@ -101,16 +105,16 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
           {totalPages > 1 && (
             <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
               {page > 1 && (
-                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className="rounded-full px-3.5 py-1.5 text-[13px] text-muted hairline hover:text-paper">
+                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
                   Prev
                 </Link>
               )}
               {page < totalPages && (
-                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className="rounded-full px-3.5 py-1.5 text-[13px] text-muted hairline hover:text-paper">
+                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
                   Next
                 </Link>
               )}
-              <span className="px-2 text-xs text-faint">
+              <span className="px-2 text-xs font-bold uppercase tracking-widest text-white/40">
                 page {page} / {totalPages}
               </span>
             </nav>
@@ -125,9 +129,9 @@ export default function CategoryPage({ params, searchParams }: { params: Promise
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <div className="h-8 w-40 animate-pulse rounded bg-ink-800" />
-          <div className="mt-8">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
+          <div className="h-8 w-40 animate-pulse rounded-none bg-white/10" />
+          <div className="mt-10">
             <ProductGridSkeleton />
           </div>
         </div>

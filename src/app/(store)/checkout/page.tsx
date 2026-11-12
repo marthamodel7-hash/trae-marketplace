@@ -59,19 +59,20 @@ async function CheckoutInner() {
 
 export default function CheckoutPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="mb-8 flex items-end justify-between gap-4">
-        <div>
-          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-signal">
-            <CreditCard className="size-3.5" /> Secure checkout
+    <div className="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-24">
+      <div className="mb-12 flex items-end justify-between gap-4">
+        <div className="flex flex-col gap-4">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.4em] text-white/60">
+            <CreditCard className="size-4" /> Secure checkout
           </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-4xl">Almost yours.</h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+          <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">Almost Yours</h1>
+          <div className="h-1 w-20 bg-white" />
+          <p className="max-w-xl text-sm leading-relaxed text-white/60">
             Prices and stock are re-verified on our servers at the moment of order. Multi-vendor carts split into one
-            shipment per store — you&apos;ll see each courier charge before you confirm.
+            shipment per store — you&apos;ll see the shipping charge for each before you confirm.
           </p>
         </div>
-        <Link href="/cart" className="hidden text-xs text-muted underline-offset-4 hover:text-paper hover:underline sm:block">
+        <Link href="/cart" className="hidden text-xs font-bold uppercase tracking-widest text-white/60 underline-offset-4 hover:text-white hover:underline sm:block">
           Back to cart
         </Link>
       </div>

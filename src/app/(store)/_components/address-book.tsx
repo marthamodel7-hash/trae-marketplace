@@ -117,7 +117,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
   return (
     <div className="space-y-6">
       {addresses.length === 0 && !editing && (
-        <p className="rounded-card hairline bg-ink-900/50 px-5 py-8 text-center text-sm text-muted">
+        <p className="rounded-none border-white/10 bg-white/[0.02] px-5 py-8 text-center text-sm text-white/60">
           No saved addresses yet. Orders can still be placed with a new address at checkout — saving one makes future checkouts faster.
         </p>
       )}
@@ -125,19 +125,19 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
       {addresses.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {addresses.map((a) => (
-            <div key={a.id} className={`rounded-card p-5 hairline ${a.isDefault ? 'border-signal/40 bg-signal/[0.04]' : 'bg-ink-900/50'}`}>
+            <div key={a.id} className={`rounded-none p-5 border-white/10 ${a.isDefault ? 'border-white/40 bg-white/[0.04]' : 'bg-white/[0.02]'}`}>
               <div className="flex items-start justify-between gap-3">
-                <p className="text-sm font-medium text-paper">
+                <p className="text-sm font-bold text-white">
                   {a.recipient}
-                  {a.label && <span className="ml-2 text-xs text-faint">({a.label})</span>}
+                  {a.label && <span className="ml-2 text-xs text-white/40">({a.label})</span>}
                 </p>
                 {a.isDefault && (
-                  <span className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-signal">
+                  <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widestst text-white">
                     <Star className="size-3 fill-current" /> default
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-white/60">
                 {a.line1}
                 {a.line2 ? `, ${a.line2}` : ''}
                 <br />
@@ -147,11 +147,11 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
                 {a.phone}
               </p>
               <div className="mt-3 flex items-center gap-2">
-                <button type="button" onClick={() => startEdit(a)} className="flex items-center gap-1 text-xs text-muted hover:text-paper" title="Edit">
+                <button type="button" onClick={() => startEdit(a)} className="flex items-center gap-1 text-xs text-white/60 hover:text-white" title="Edit">
                   <Pencil className="size-3" /> Edit
                 </button>
                 {!a.isDefault && (
-                  <button type="button" onClick={() => void makeDefault(a)} className="flex items-center gap-1 text-xs text-muted hover:text-paper" title="Make default">
+                  <button type="button" onClick={() => void makeDefault(a)} className="flex items-center gap-1 text-xs text-white/60 hover:text-white" title="Make default">
                     <Check className="size-3" /> Set default
                   </button>
                 )}
@@ -165,7 +165,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
       )}
 
       {editing ? (
-        <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-card hairline bg-ink-900/50 p-5 sm:grid-cols-2">
+        <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-none border-white/10 bg-white/[0.02] p-5 sm:grid-cols-2">
           <Field label="Recipient" required error={errors.recipient}>
             <Input value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} autoComplete="name" />
           </Field>
@@ -210,7 +210,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
           </div>
         </form>
       ) : (
-        <button type="button" onClick={startCreate} className="flex items-center gap-2 text-sm text-signal hover:underline">
+        <button type="button" onClick={startCreate} className="flex items-center gap-2 text-sm text-white hover:underline">
           <Plus className="size-4" /> Add a new address
         </button>
       )}

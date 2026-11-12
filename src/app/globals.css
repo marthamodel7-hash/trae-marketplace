@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* deep charcoal — never pure black surfaces */
-  --color-ink-950: #0a0a0c;
-  --color-ink-900: #0e0e11;
-  --color-ink-800: #141418;
-  --color-ink-700: #1c1c22;
-  --color-ink-600: #26262e;
-  --color-ink-500: #3a3a45;
+  /* pure-black industrial base (Diesel Dolls dark theme) */
+  --color-ink-950: #000000;
+  --color-ink-900: #050505;
+  --color-ink-800: #0a0a0a;
+  --color-ink-700: #141414;
+  --color-ink-600: #1f1f1f;
+  --color-ink-500: #2e2e2e;
 
-  --color-paper: #f4f4f2; /* primary text */
-  --color-muted: #9b9ba3; /* secondary text */
-  --color-faint: #62626c; /* tertiary */
+  --color-paper: #ffffff; /* primary text */
+  --color-muted: rgba(255, 255, 255, 0.6); /* secondary text */
+  --color-faint: rgba(255, 255, 255, 0.35); /* tertiary */
 
-  --color-signal: #d9b45b; /* restrained brass accent */
+  --color-signal: #ffffff; /* monochrome accent */
   --color-success: #5fbf7a;
   --color-warning: #d9a441;
   --color-danger: #e06a5f;
@@ -22,12 +22,12 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo-black), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 0.75rem;
+  --radius-card: 0rem;
 
   /* glass — used selectively, not everywhere */
-  --color-glass: rgba(255, 255, 255, 0.05);
-  --color-glass-strong: rgba(255, 255, 255, 0.08);
-  --color-hairline: rgba(255, 255, 255, 0.09);
+  --color-glass: rgba(0, 0, 0, 0.55);
+  --color-glass-strong: rgba(0, 0, 0, 0.72);
+  --color-hairline: rgba(255, 255, 255, 0.1);
 }
 
 :root {
@@ -35,19 +35,20 @@
 }
 
 body {
-  background: var(--color-ink-950);
-  color: var(--color-paper);
+  background: #000000;
+  color: #ffffff;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(217, 180, 91, 0.25);
+  background: #ffffff;
+  color: #000000;
 }
 
-/* thin elegant scrollbar */
+/* thin industrial scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: var(--color-ink-600); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #2e2e2e; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 @utility glass {

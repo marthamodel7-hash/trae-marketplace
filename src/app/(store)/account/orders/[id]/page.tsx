@@ -62,11 +62,11 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div className="space-y-8">
       {/* ---- Master order ---- */}
-      <section className="rounded-card hairline bg-ink-900/50 p-6">
+      <section className="rounded-none border-white/10 bg-white/[0.02] p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-xl tabular-nums">{order.orderNo}</h2>
-            <p className="mt-1 text-xs text-muted">Placed {fmt(order.placedAt)}</p>
+            <h2 className="font-display text-xl uppercase tracking-tight text-white tabular-nums">{order.orderNo}</h2>
+            <p className="mt-1 text-xs text-white/60">Placed {fmt(order.placedAt)}</p>
           </div>
           <div className="flex flex-wrap gap-1.5">
             <StatusPill status={order.status} />
@@ -76,9 +76,9 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
 
         <div className="mt-5 grid gap-5 text-sm sm:grid-cols-2">
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-faint">Ship to</p>
-            <p className="mt-1 leading-relaxed text-muted">
-              <span className="block text-paper">{addr.recipient}</span>
+            <p className="text-xs font-bold uppercase tracking-widest text-white/40">Ship to</p>
+            <p className="mt-1 leading-relaxed text-white/60">
+              <span className="block text-white">{addr.recipient}</span>
               {addr.line1}
               {addr.line2 ? `, ${addr.line2}` : ''}
               <br />
@@ -90,8 +90,8 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
             </p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-faint">Payment</p>
-            <p className="mt-1 text-muted">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/40">Payment</p>
+            <p className="mt-1 text-white/60">
               {order.paymentMethod === 'COD' && 'Cash on delivery'}
               {order.paymentMethod === 'BANK_TRANSFER' && 'Bank transfer / IBFT'}
               {order.paymentMethod === 'CARD' && 'Card '}
@@ -100,7 +100,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                   sandbox
                 </Badge>
               )}
-              {payment?.reference && order.paymentMethod === 'BANK_TRANSFER' && <span className="block text-xs text-faint">Ref: {payment.reference}</span>}
+              {payment?.reference && order.paymentMethod === 'BANK_TRANSFER' && <span className="block text-xs text-white/40">Ref: {payment.reference}</span>}
             </p>
             {cardSandboxPending && (
               <div className="mt-3">
@@ -109,19 +109,19 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
             )}
             {bankInstructions && (
               <>
-                <p className="mt-2 whitespace-pre-line rounded-lg bg-warning/10 px-3 py-2 text-xs leading-relaxed text-warning">{bankInstructions}</p>
+                <p className="mt-2 whitespace-pre-line rounded-none bg-warning/10 px-3 py-2 text-xs leading-relaxed text-warning">{bankInstructions}</p>
                 <BankProofUpload orderNo={order.orderNo} />
               </>
             )}
           </div>
         </div>
 
-        <div className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-sm">
-          <div className="flex justify-between text-muted">
+        <div className="mt-5 space-y-1.5 border-t border-white/10 pt-4 text-sm">
+          <div className="flex justify-between text-white/60">
             <span>Items</span>
             <span className="tabular-nums">{formatUSD(order.subtotalPaisa)}</span>
           </div>
-          <div className="flex justify-between text-muted">
+          <div className="flex justify-between text-white/60">
             <span>Shipping</span>
             <span className="tabular-nums">{formatUSD(order.shippingPaisa)}</span>
           </div>
@@ -131,7 +131,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
               <span className="tabular-nums">− {formatUSD(order.discountPaisa)}</span>
             </div>
           )}
-          <div className="flex justify-between border-t border-hairline pt-2 font-display text-base text-paper">
+          <div className="flex justify-between border-t border-white/10 pt-2 font-display text-base uppercase tracking-tight text-white text-white">
             <span>Total</span>
             <span className="tabular-nums">{formatUSD(order.totalPaisa)}</span>
           </div>
@@ -140,38 +140,38 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
 
       {/* ---- Per-store shipments ---- */}
       <section>
-        <h3 className="mb-3 font-display text-base">Shipments ({order.subOrders.length})</h3>
+        <h3 className="mb-3 font-display text-base uppercase tracking-tight text-white">Shipments ({order.subOrders.length})</h3>
         <div className="space-y-4">
           {order.subOrders.map((vo) => {
             const shipment = vo.shipments[0] ?? null;
             return (
-              <div key={vo.id} className="rounded-card hairline bg-ink-900/50 p-5">
+              <div key={vo.id} className="rounded-none border-white/10 bg-white/[0.02] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <Link href={`/store/${vo.vendor.slug}`} className="text-sm font-medium text-paper hover:text-signal">
+                    <Link href={`/store/${vo.vendor.slug}`} className="text-sm font-bold text-white hover:text-white">
                       {vo.vendor.storeName}
                     </Link>
-                    <p className="text-[11px] tabular-nums text-faint">{vo.vendorOrderNo}</p>
+                    <p className="text-xs tabular-nums text-white/40">{vo.vendorOrderNo}</p>
                   </div>
                   <StatusPill status={vo.fulfillmentStatus} />
                 </div>
-                <ul className="mt-3 divide-y divide-hairline text-sm">
+                <ul className="mt-3 divide-y divide-white/10 text-sm">
                   {vo.items.map((vi) => {
                     const oi = orderItemById.get(vi.orderItemId);
                     if (!oi) return null;
                     return (
                       <li key={vi.id} className="flex items-center justify-between gap-3 py-2">
-                        <span className="min-w-0 truncate text-muted">
-                          <span className="text-faint">{vi.quantity}×</span> {oi.titleSnapshot}
-                          <span className="ml-2 text-[11px] text-faint">{oi.variantLabel}</span>
+                        <span className="min-w-0 truncate text-white/60">
+                          <span className="text-white/40">{vi.quantity}×</span> {oi.titleSnapshot}
+                          <span className="ml-2 text-xs text-white/40">{oi.variantLabel}</span>
                         </span>
-                        <span className="shrink-0 tabular-nums text-muted">{formatUSD(oi.lineTotalPaisa)}</span>
+                        <span className="shrink-0 tabular-nums text-white/60">{formatUSD(oi.lineTotalPaisa)}</span>
                       </li>
                     );
                   })}
                 </ul>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 text-xs">
-                  <span className="text-faint">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-xs">
+                  <span className="text-white/40">
                     {shipment ? (
                       <>
                         {shipment.provider?.name ?? 'Courier'}
@@ -182,7 +182,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                       'Awaiting dispatch — the store packs and hands over to a courier.'
                     )}
                   </span>
-                  <span className="tabular-nums text-muted">Shipping {formatUSD(vo.shippingPaisa)}</span>
+                  <span className="tabular-nums text-white/60">Shipping {formatUSD(vo.shippingPaisa)}</span>
                 </div>
               </div>
             );
@@ -193,12 +193,12 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
       {/* ---- Return requests on this order ---- */}
       {order.returnRequests.length > 0 && (
         <section>
-          <h3 className="mb-3 font-display text-base">Returns on this order</h3>
+          <h3 className="mb-3 font-display text-base uppercase tracking-tight text-white">Returns on this order</h3>
           <div className="space-y-2">
             {order.returnRequests.map((r) => (
-              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-card hairline bg-ink-900/50 px-4 py-3 text-sm">
-                <span className="min-w-0 truncate text-muted">
-                  <span className="tabular-nums text-paper">{r.returnNo}</span> · {r.items.map((i) => `${i.quantity}× ${orderItemById.get(i.orderItemId)?.titleSnapshot ?? 'Item'}`).join(', ')} · {r.reasonCode.replaceAll('_', ' ').toLowerCase()}
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-none border-white/10 bg-white/[0.02] px-4 py-3 text-sm">
+                <span className="min-w-0 truncate text-white/60">
+                  <span className="tabular-nums text-white">{r.returnNo}</span> · {r.items.map((i) => `${i.quantity}× ${orderItemById.get(i.orderItemId)?.titleSnapshot ?? 'Item'}`).join(', ')} · {r.reasonCode.replaceAll('_', ' ').toLowerCase()}
                 </span>
                 <StatusPill status={r.status} />
               </div>
@@ -209,29 +209,29 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
 
       {/* ---- Timeline ---- */}
       <section>
-        <h3 className="mb-3 font-display text-base">Order activity</h3>
-        <ol className="space-y-3 border-l border-hairline pl-4">
+        <h3 className="mb-3 font-display text-base uppercase tracking-tight text-white">Order activity</h3>
+        <ol className="space-y-3 border-l border-white/10 pl-4">
           {order.statusEvents.map((ev) => (
             <li key={ev.id} className="relative text-sm">
-              <span className="absolute -left-[21px] top-1.5 size-2 rounded-full bg-signal/60" />
-              <p className="text-muted">
-                <span className="text-paper">{ev.toValue.replaceAll('_', ' ')}</span>
+              <span className="absolute -left-[21px] top-1.5 size-2 rounded-none bg-white/60" />
+              <p className="text-white/60">
+                <span className="text-white">{ev.toValue.replaceAll('_', ' ')}</span>
                 {ev.note ? ` — ${ev.note}` : ''}
               </p>
-              <p className="text-[11px] text-faint">
+              <p className="text-xs text-white/40">
                 {fmt(ev.createdAt)} · {ev.actorRole.toLowerCase()}
               </p>
             </li>
           ))}
-          {order.statusEvents.length === 0 && <li className="text-sm text-faint">No recorded activity yet.</li>}
+          {order.statusEvents.length === 0 && <li className="text-sm text-white/40">No recorded activity yet.</li>}
         </ol>
       </section>
 
       <div className="flex flex-wrap gap-4 text-sm">
-        <Link href="/account/orders" className="text-muted hover:text-paper">
+        <Link href="/account/orders" className="text-white/60 hover:text-white">
           ← All orders
         </Link>
-        <Link href="/account/returns" className="text-signal hover:underline">
+        <Link href="/account/returns" className="text-white hover:underline">
           Start a return
         </Link>
       </div>

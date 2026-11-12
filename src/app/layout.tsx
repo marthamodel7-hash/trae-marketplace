@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${archivoBlack.variable}`}>
-      <body className="min-h-screen bg-ink-950 font-sans text-paper antialiased">
+      <body className="min-h-screen bg-black font-sans text-white antialiased selection:bg-white selection:text-black">
         {children}
         <ToastViewport />
       </body>

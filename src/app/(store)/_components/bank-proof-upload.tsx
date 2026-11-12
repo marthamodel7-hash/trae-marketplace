@@ -36,7 +36,7 @@ export function BankProofUpload({ orderNo }: { orderNo: string }) {
 
   if (done) {
     return (
-      <p className="mt-3 rounded-lg bg-success/10 px-3 py-2 text-xs leading-relaxed text-success">
+      <p className="mt-3 rounded-none bg-success/10 px-3 py-2 text-xs leading-relaxed text-success">
         Receipt received. Your order stays on hold until our team verifies the payment.
       </p>
     );
@@ -57,7 +57,7 @@ export function BankProofUpload({ orderNo }: { orderNo: string }) {
       <Button size="sm" variant="secondary" loading={busy} onClick={() => inputRef.current?.click()}>
         Upload transfer receipt
       </Button>
-      <span className="text-[11px] text-faint">JPG / PNG / WebP, up to 5&nbsp;MB — stored privately, only our team sees it.</span>
+      <span className="text-xs text-white/40">JPG / PNG / WebP, up to 5&nbsp;MB — stored privately, only our team sees it.</span>
     </div>
   );
 }

@@ -32,7 +32,7 @@ export function WishlistGrid({ initial }: { initial: ProductCardData[] }) {
             onClick={() => void remove(product.id)}
             disabled={busy === product.id}
             aria-label={`Remove ${product.title} from wishlist`}
-            className="glass absolute -top-2 left-3 z-10 rounded-full p-1.5 text-muted transition-colors hover:text-danger disabled:opacity-40"
+            className="glass absolute -top-2 left-3 z-10 rounded-none p-1.5 text-white/60 transition-colors hover:text-danger disabled:opacity-40"
           >
             <X className="size-3.5" />
           </button>

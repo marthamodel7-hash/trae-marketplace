@@ -62,17 +62,17 @@ export function TrackOrderForm() {
         </Button>
       </form>
 
-      {message && <p className="rounded-lg bg-danger/10 px-4 py-3 text-sm text-danger">{message}</p>}
+      {message && <p className="rounded-none bg-danger/10 px-4 py-3 text-sm text-danger">{message}</p>}
 
-      {busy && !result && <Spinner className="size-5 text-signal" />}
+      {busy && !result && <Spinner className="size-5 text-white" />}
 
       {result && (
         <div className="space-y-4 animate-fade-up">
-          <div className="rounded-card hairline bg-ink-900/50 p-5">
+          <div className="rounded-none border-white/10 bg-white/[0.02] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-display text-lg tabular-nums">{result.orderNo}</p>
-                <p className="text-xs text-muted">
+                <p className="font-display text-lg uppercase tracking-tight text-white uppercase tracking-tight text-white tabular-nums">{result.orderNo}</p>
+                <p className="text-xs text-white/60">
                   Placed {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(result.placedAt))}
                 </p>
               </div>
@@ -84,37 +84,37 @@ export function TrackOrderForm() {
           </div>
 
           {result.subOrders.map((vo) => (
-            <div key={vo.vendorOrderNo} className="rounded-card hairline bg-ink-900/50 p-5">
+            <div key={vo.vendorOrderNo} className="rounded-none border-white/10 bg-white/[0.02] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-sm font-medium text-paper">{vo.vendor.storeName}</p>
-                  <p className="text-[11px] tabular-nums text-faint">{vo.vendorOrderNo}</p>
+                  <p className="text-sm font-bold text-white">{vo.vendor.storeName}</p>
+                  <p className="text-xs tabular-nums text-white/40">{vo.vendorOrderNo}</p>
                 </div>
                 <StatusPill status={vo.fulfillmentStatus} />
               </div>
-              <ul className="mt-3 text-[13px] text-muted">
+              <ul className="mt-3 text-[13px] text-white/60">
                 {vo.items.map((it, i) =>
                   it.orderItem ? (
                     <li key={i}>
-                      {it.orderItem.quantity}× {it.orderItem.titleSnapshot} <span className="text-faint">({it.orderItem.variantLabel})</span>
+                      {it.orderItem.quantity}× {it.orderItem.titleSnapshot} <span className="text-white/40">({it.orderItem.variantLabel})</span>
                     </li>
                   ) : null,
                 )}
               </ul>
               {vo.shipments[0] ? (
-                <div className="mt-4 border-t border-hairline pt-3">
-                  <p className="text-xs text-muted">
+                <div className="mt-4 border-t border-white/10 pt-3">
+                  <p className="text-xs text-white/60">
                     {vo.shipments[0].provider?.name ?? 'Courier'}
-                    {vo.shipments[0].awbNo ? ` · AWB ${vo.shipments[0].awbNo}` : ''} — <span className="text-paper">{vo.shipments[0].status.replaceAll('_', ' ')}</span>
+                    {vo.shipments[0].awbNo ? ` · AWB ${vo.shipments[0].awbNo}` : ''} — <span className="text-white">{vo.shipments[0].status.replaceAll('_', ' ')}</span>
                   </p>
                   {vo.shipments[0].events.length > 0 && (
                     <ol className="mt-3 space-y-2">
                       {vo.shipments[0].events.map((ev, i) => (
                         <li key={i} className="flex items-baseline gap-3 text-xs">
-                          <span className="shrink-0 tabular-nums text-faint">
+                          <span className="shrink-0 tabular-nums text-white/40">
                             {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ev.occurredAt))}
                           </span>
-                          <span className="text-muted">
+                          <span className="text-white/60">
                             {ev.status.replaceAll('_', ' ')}
                             {ev.location ? ` — ${ev.location}` : ''}
                             {ev.note ? ` (${ev.note})` : ''}
@@ -126,7 +126,7 @@ export function TrackOrderForm() {
                   )}
                 </div>
               ) : (
-                <p className="mt-4 border-t border-hairline pt-3 text-xs text-faint">Not dispatched yet — the store is still packing.</p>
+                <p className="mt-4 border-t border-white/10 pt-3 text-xs text-white/40">Not dispatched yet — the store is still packing.</p>
               )}
             </div>
           ))}

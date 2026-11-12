@@ -16,15 +16,15 @@ export function Button({ variant = 'primary', size = 'md', loading, className, c
     <button
       disabled={disabled || loading}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-signal/60 focus-visible:outline-offset-2',
-        size === 'sm' && 'h-8 px-3.5 text-[13px]',
-        size === 'md' && 'h-10 px-5 text-sm',
-        size === 'lg' && 'h-12 px-7 text-[15px] tracking-wide',
-        variant === 'primary' && 'bg-paper text-ink-950 hover:bg-white',
-        variant === 'secondary' && 'bg-transparent text-paper hairline hover:bg-glass',
-        variant === 'ghost' && 'bg-transparent text-muted hover:text-paper',
-        variant === 'danger' && 'bg-danger/15 text-danger hairline hover:bg-danger/25',
-        variant === 'glass' && 'glass-strong text-paper hover:bg-white/10',
+        'inline-flex items-center justify-center gap-2 rounded-none font-bold uppercase tracking-widest transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-white/70 focus-visible:outline-offset-2',
+        size === 'sm' && 'h-9 px-4 text-[11px]',
+        size === 'md' && 'h-10 px-6 text-xs',
+        size === 'lg' && 'h-14 px-10 text-xs',
+        variant === 'primary' && 'bg-white text-black hover:bg-white/80',
+        variant === 'secondary' && 'border border-white/20 bg-transparent text-white hover:bg-white hover:text-black',
+        variant === 'ghost' && 'bg-transparent text-white/60 hover:text-white',
+        variant === 'danger' && 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger hover:text-black',
+        variant === 'glass' && 'border border-white/10 bg-white/5 text-white hover:bg-white/10',
         className,
       )}
       {...rest}
@@ -38,7 +38,7 @@ export function Button({ variant = 'primary', size = 'md', loading, className, c
 /* ---------- Inputs ---------- */
 
 const fieldBase =
-  'w-full rounded-lg bg-ink-800/70 hairline px-3.5 py-2.5 text-sm text-paper placeholder:text-faint focus:outline-none focus:border-signal/50 focus:bg-ink-800 transition-colors';
+  'w-full rounded-none border border-white/20 bg-black px-4 h-12 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white transition-colors';
 
 export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={clsx(fieldBase, className)} {...rest} />;
@@ -59,13 +59,13 @@ export function Select({ className, children, ...rest }: SelectHTMLAttributes<HT
 export function Field({ label, error, hint, children, required }: { label: string; error?: string; hint?: string; children: ReactNode; required?: boolean }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-[13px] font-medium text-muted">
+      <span className="text-xs font-bold uppercase tracking-widest text-white/60">
         {label}
         {required && <span className="text-danger"> *</span>}
       </span>
       {children}
-      {hint && !error && <span className="block text-xs text-faint">{hint}</span>}
-      {error && <span className="block text-xs text-danger">{error}</span>}
+      {hint && !error && <span className="block text-xs text-white/40">{hint}</span>}
+      {error && <span className="block text-xs font-bold uppercase tracking-wider text-danger">{error}</span>}
     </label>
   );
 }
@@ -76,13 +76,13 @@ export function Badge({ tone = 'neutral', children, className }: { tone?: 'neutr
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-wide uppercase',
-        tone === 'neutral' && 'bg-ink-700 text-muted',
-        tone === 'success' && 'bg-success/12 text-success',
-        tone === 'warning' && 'bg-warning/12 text-warning',
-        tone === 'danger' && 'bg-danger/12 text-danger',
-        tone === 'info' && 'bg-info/12 text-info',
-        tone === 'signal' && 'bg-signal/12 text-signal',
+        'inline-flex items-center gap-1 rounded-none px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest',
+        tone === 'neutral' && 'bg-white/10 text-white/70',
+        tone === 'success' && 'bg-success/15 text-success',
+        tone === 'warning' && 'bg-warning/15 text-warning',
+        tone === 'danger' && 'bg-danger/15 text-danger',
+        tone === 'info' && 'bg-info/15 text-info',
+        tone === 'signal' && 'bg-white/15 text-white',
         className,
       )}
     >
@@ -110,7 +110,7 @@ export function StatusPill({ status }: { status: string }) {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={clsx('animate-pulse rounded-lg bg-ink-700/70', className)} />;
+  return <div className={clsx('animate-pulse rounded-none bg-white/10', className)} />;
 }
 
 export function Spinner({ className }: { className?: string }) {
@@ -124,9 +124,9 @@ export function Spinner({ className }: { className?: string }) {
 
 export function EmptyState({ title, body, action }: { title: string; body?: string; action?: { label: string; href: string } | ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-card hairline bg-ink-900/50 px-8 py-16 text-center">
-      <p className="font-display text-lg text-paper">{title}</p>
-      {body && <p className="mt-2 max-w-sm text-sm text-muted">{body}</p>}
+    <div className="flex flex-col items-center justify-center rounded-none border border-white/5 bg-white/[0.02] px-8 py-16 text-center">
+      <p className="font-display text-xl uppercase tracking-tight text-white">{title}</p>
+      {body && <p className="mt-2 max-w-sm text-sm text-white/60">{body}</p>}
       {action && (
         <div className="mt-6">
           {typeof action === 'object' && 'href' in action ? (
@@ -149,7 +149,7 @@ export function Price({ paisa, compareAtPaisa, size = 'md' }: { paisa: number; c
     <span className="inline-flex items-baseline gap-2">
       <span
         className={clsx(
-          'font-medium text-paper tabular-nums',
+          'font-bold text-white tabular-nums',
           size === 'sm' && 'text-[13px]',
           size === 'md' && 'text-sm',
           size === 'lg' && 'text-xl tracking-tight',
@@ -158,9 +158,9 @@ export function Price({ paisa, compareAtPaisa, size = 'md' }: { paisa: number; c
         {formatUSD(paisa)}
       </span>
       {off !== null && compareAtPaisa && (
-        <span className="text-xs text-faint line-through tabular-nums">{formatUSD(compareAtPaisa)}</span>
+        <span className="text-xs text-white/40 line-through tabular-nums">{formatUSD(compareAtPaisa)}</span>
       )}
-      {off !== null && <span className="text-[11px] font-medium text-signal">−{off}%</span>}
+      {off !== null && <span className="text-[11px] font-bold text-white">−{off}%</span>}
     </span>
   );
 }

@@ -28,6 +28,9 @@ export type BuyProduct = {
 
 type SyncPayload = { lines: Parameters<typeof toCartLine>[0][] };
 
+const chipBase =
+  'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+
 /**
  * Variant matrix picker + stock-aware add-to-cart. Writes a snapshot line into
  * the persisted client store, then adopts the authoritative server cart from
@@ -126,22 +129,22 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
   const soldOut = product.variants.every((v) => v.stock === 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <p className="text-[13px] text-muted">
-          <Link href={`/store/${product.vendorSlug}`} className="hover:text-signal">
+        <p className="text-xs font-bold uppercase tracking-widest text-white/60">
+          <Link href={`/store/${product.vendorSlug}`} className="transition-colors hover:text-white">
             {product.vendorName}
           </Link>
         </p>
-        <h1 className="mt-1 font-display text-2xl tracking-tight text-paper sm:text-3xl">{product.title}</h1>
-        <div className="mt-3">
+        <h1 className="mt-2 font-display text-3xl uppercase tracking-tighter text-white sm:text-5xl">{product.title}</h1>
+        <div className="mt-4">
           <Price paisa={price} compareAtPaisa={compareAt} size="lg" />
         </div>
       </div>
 
       {product.colors.length > 0 && (
         <div>
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/60">
             Colour{color && ` — ${color}`}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -157,9 +160,9 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
                     setQty(1);
                   }}
                   className={clsx(
-                    'rounded-full px-3.5 py-1.5 text-[13px] transition-colors',
-                    color === c ? 'bg-paper text-ink-950' : 'hairline text-muted hover:text-paper',
-                    !ok && c !== color && 'cursor-not-allowed line-through opacity-40 hover:text-muted',
+                    chipBase,
+                    color === c ? 'border-white bg-white text-black' : 'text-white/60 hover:border-white/40 hover:text-white',
+                    !ok && c !== color && 'cursor-not-allowed line-through opacity-40 hover:text-white/60',
                   )}
                 >
                   {c}
@@ -172,7 +175,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
 
       {product.sizes.length > 0 && (
         <div>
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Size{size && ` — ${size}`}</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/60">Size{size && ` — ${size}`}</p>
           <div className="flex flex-wrap gap-2">
             {product.sizes.map((s) => {
               const exists = product.variants.some((v) => v.size === s && (!color || v.color === color));
@@ -187,9 +190,10 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
                     setQty(1);
                   }}
                   className={clsx(
-                    'min-w-11 rounded-full px-3.5 py-1.5 text-[13px] tabular-nums transition-colors',
-                    size === s ? 'bg-paper text-ink-950' : 'hairline text-muted hover:text-paper',
-                    !ok && s !== size && 'cursor-not-allowed line-through opacity-40 hover:text-muted',
+                    chipBase,
+                    'min-w-12 tabular-nums',
+                    size === s ? 'border-white bg-white text-black' : 'text-white/60 hover:border-white/40 hover:text-white',
+                    !ok && s !== size && 'cursor-not-allowed line-through opacity-40 hover:text-white/60',
                   )}
                   title={!exists ? 'Combination not offered' : ok ? undefined : 'Sold out'}
                 >
@@ -203,17 +207,17 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
 
       {!soldOut && selected && selected.stock > 0 && (
         <div className="flex items-center gap-4">
-          <div className="flex items-center rounded-full hairline">
-            <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity" className="p-2.5 text-muted hover:text-paper disabled:opacity-30">
-              <Minus className="size-3.5" />
+          <div className="flex items-center rounded-none border border-white/10">
+            <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity" className="p-3 text-white/60 transition-colors hover:text-white disabled:opacity-30">
+              <Minus className="size-4" />
             </button>
-            <span className="w-8 text-center text-sm tabular-nums">{qty}</span>
-            <button type="button" onClick={() => setQty((q) => Math.min(maxQty, q + 1))} disabled={qty >= maxQty} aria-label="Increase quantity" className="p-2.5 text-muted hover:text-paper disabled:opacity-30">
-              <Plus className="size-3.5" />
+            <span className="w-10 text-center text-sm tabular-nums text-white">{qty}</span>
+            <button type="button" onClick={() => setQty((q) => Math.min(maxQty, q + 1))} disabled={qty >= maxQty} aria-label="Increase quantity" className="p-3 text-white/60 transition-colors hover:text-white disabled:opacity-30">
+              <Plus className="size-4" />
             </button>
           </div>
           {selected.stock <= 5 && (
-            <span className="text-xs text-warning">
+            <span className="text-xs font-bold uppercase tracking-widest text-white">
               Only {selected.stock} left in {selected.color} / {selected.size}
             </span>
           )}
@@ -233,14 +237,17 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
           type="button"
           onClick={() => void toggleWishlist()}
           aria-label="Save to wishlist"
-          className={clsx('glass rounded-full p-3.5 transition-colors', wished ? 'text-signal' : 'text-muted hover:text-paper')}
+          className={clsx(
+            'rounded-none border p-4 transition-colors',
+            wished ? 'border-white bg-white text-black' : 'border-white/20 text-white/60 hover:border-white hover:text-white',
+          )}
         >
           {wished ? <Check className="size-5" /> : <Heart className="size-5" />}
         </button>
       </div>
 
       {size && color && !selected && (
-        <p className="text-xs text-faint">{product.title} isn’t offered in this colour/size combination — pick another.</p>
+        <p className="text-xs text-white/40">{product.title} isn’t offered in this colour/size combination — pick another.</p>
       )}
     </div>
   );

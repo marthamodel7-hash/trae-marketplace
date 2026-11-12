@@ -21,9 +21,9 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" onClick={onClose} />
-      <div className={clsx('glass-strong relative max-h-[85vh] w-full overflow-y-auto rounded-card bg-ink-900/90 p-6 shadow-2xl', wide ? 'max-w-2xl' : 'max-w-md')}>
-        {title && <p className="font-display text-lg mb-4 text-paper">{title}</p>}
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div className={clsx('border border-white/10 bg-black relative max-h-[85vh] w-full overflow-y-auto rounded-none bg-black/90 p-6 shadow-2xl', wide ? 'max-w-2xl' : 'max-w-md')}>
+        {title && <p className="font-display text-lg uppercase tracking-tight text-white uppercase tracking-tight text-white mb-4 text-white">{title}</p>}
         {children}
       </div>
     </div>
@@ -51,7 +51,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onCancel} title={title}>
-      {body && <p className="mb-6 text-sm text-muted">{body}</p>}
+      {body && <p className="mb-6 text-sm text-white/60">{body}</p>}
       <div className="flex justify-end gap-3">
         <Button variant="ghost" size="sm" onClick={onCancel} disabled={loading}>
           Cancel
@@ -99,7 +99,7 @@ export function ToastViewport() {
         <div
           key={t.id}
           className={clsx(
-            'glass-strong pointer-events-auto animate-fade-up rounded-lg px-4 py-3 text-sm shadow-lg',
+            'border border-white/10 bg-black pointer-events-auto animate-fade-up rounded-none px-4 py-3 text-sm shadow-lg',
             t.kind === 'success' && 'border-l-2 border-l-success',
             t.kind === 'error' && 'border-l-2 border-l-danger',
             t.kind === 'info' && 'border-l-2 border-l-info',

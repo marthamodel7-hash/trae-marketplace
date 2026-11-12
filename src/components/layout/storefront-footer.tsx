@@ -18,96 +18,99 @@ async function platformName() {
   return getSetting<string>(SETTINGS_KEYS.PLATFORM_NAME);
 }
 
+const socials = ['Instagram', 'X', 'YouTube', 'TikTok'];
+
 export async function StorefrontFooter() {
   const [cats, name, user] = await Promise.all([footerCategories(), platformName(), getCurrentUser()]);
   const isStaff = user?.role === ROLE.ADMIN || user?.role === ROLE.SUPER_ADMIN;
   return (
-    <footer className="mt-24 border-t border-hairline bg-ink-900/40">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <p className="font-display text-lg font-semibold tracking-tight">{name || 'Diesel Dolls'}</p>
-          <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-muted">
-            A multi-vendor marketplace for American streetwear — oversized tees, hoodies, cargo and independent labels. Prices in USD,
-            shipped nationwide.
-          </p>
-        </div>
+    <footer className="border-t border-white/10 bg-black pt-20 pb-12">
+      <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
+        <div className="mb-20 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-2">
+              <div className="flex size-8 items-center justify-center bg-white text-black">
+                <span className="font-display text-lg">D</span>
+              </div>
+              <span className="font-display text-xl uppercase tracking-tighter">Diesel Dolls</span>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-white/60">
+              Premium apparel for those who live life on the edge. Built to ride, born to haul. Ships nationwide across the USA.
+            </p>
+            <div className="flex gap-4">
+              {socials.map((label) => (
+                <span key={label} aria-label={label} className="cursor-pointer text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:text-white">
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
 
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">Shop</p>
-          <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
-            <li>
-              <Link href="/shop" className="hover:text-paper">
-                All products
-              </Link>
-            </li>
-            <li>
-              <Link href="/shop?sort=new" className="hover:text-paper">
-                New arrivals
-              </Link>
-            </li>
-            <li>
-              <Link href="/shop?sort=popular" className="hover:text-paper">
-                Best sellers
-              </Link>
-            </li>
-            <li>
-              <Link href="/categories" className="hover:text-paper">
-                Categories
-              </Link>
-            </li>
-            {cats.slice(0, 3).map((c) => (
-              <li key={c.slug}>
-                <Link href={`/categories/${c.slug}`} className="hover:text-paper">
-                  {c.name}
-                </Link>
+          {/* Shop */}
+          <div className="space-y-6">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">Shop</h4>
+            <ul className="space-y-3 text-sm text-white/60">
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/shop">All Products</Link>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">Help</p>
-          <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
-            <li>
-              <Link href="/account/track" className="hover:text-paper">
-                Track your order
-              </Link>
-            </li>
-            <li>
-              <Link href="/account/returns" className="hover:text-paper">
-                Returns &amp; refunds
-              </Link>
-            </li>
-            <li>
-              <Link href="/cart" className="hover:text-paper">
-                Cart
-              </Link>
-            </li>
-            <li>
-              <Link href="/account/wishlist" className="hover:text-paper">
-                Wishlist
-              </Link>
-            </li>
-            {!isStaff && (
-              <li>
-                <Link href="/vendor/application" className="hover:text-paper">
-                  Sell on Diesel Dolls — vendor application
-                </Link>
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/shop?sort=new">New Arrivals</Link>
               </li>
-            )}
-          </ul>
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/shop?sort=popular">Best Sellers</Link>
+              </li>
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/categories">Collections</Link>
+              </li>
+              {cats.slice(0, 2).map((c) => (
+                <li key={c.slug} className="cursor-pointer transition-colors hover:text-white">
+                  <Link href={`/categories/${c.slug}`}>{c.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div className="space-y-6">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">Support</h4>
+            <ul className="space-y-3 text-sm text-white/60">
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/account/track">Order Status</Link>
+              </li>
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/account/returns">Shipping &amp; Returns</Link>
+              </li>
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/cart">Cart</Link>
+              </li>
+              <li className="cursor-pointer transition-colors hover:text-white">
+                <Link href="/account/wishlist">Wishlist</Link>
+              </li>
+              {!isStaff && (
+                <li className="cursor-pointer transition-colors hover:text-white">
+                  <Link href="/vendor/application">Sell on Diesel Dolls</Link>
+                </li>
+              )}
+            </ul>
+          </div>
+
+          {/* Newsletter */}
+          <div className="space-y-6">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">Join The Crew</h4>
+            <p className="text-sm text-white/60">Get early access to drops and exclusive content.</p>
+            <NewsletterForm />
+          </div>
         </div>
 
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">Stay in the loop</p>
-          <p className="mb-4 mt-4 text-[13px] text-muted">New drops and vendor stories, straight to your inbox.</p>
-          <NewsletterForm />
-        </div>
-      </div>
-      <div className="border-t border-hairline">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-[11px] text-faint sm:px-6">
-          <p>© {new Date().getFullYear()} {name || 'Diesel Dolls'} Marketplace</p>
-          <p>Payments: Cash on Delivery · Bank transfer · Cards (sandbox)</p>
+        <div className="flex flex-col items-center justify-between gap-6 border-t border-white/5 pt-12 text-xs font-bold uppercase tracking-widest text-white/20 md:flex-row">
+          <p>© {new Date().getFullYear()} {name || 'Diesel Dolls'}. All rights reserved.</p>
+          <p>Free US shipping over $150 · 5–7 business days · 30-day returns</p>
+          <div className="flex gap-8">
+            <span className="cursor-pointer hover:text-white/60">Privacy Policy</span>
+            <span className="cursor-pointer hover:text-white/60">Terms of Service</span>
+            <span className="cursor-pointer hover:text-white/60">Accessibility</span>
+          </div>
         </div>
       </div>
     </footer>

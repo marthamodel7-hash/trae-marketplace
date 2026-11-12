@@ -50,18 +50,18 @@ async function Inner({ searchParams }: { searchParams: Promise<{ page?: string }
           <Link
             key={o.id}
             href={`/account/orders/${o.id}`}
-            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-card hairline bg-ink-900/50 px-5 py-4 transition-colors hover:bg-ink-900/80"
+            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-none border-white/10 bg-white/[0.02] px-5 py-4 transition-colors hover:bg-white/[0.04]"
           >
             <div className="min-w-0">
-              <p className="font-display text-sm tabular-nums text-paper">{o.orderNo}</p>
-              <p className="mt-0.5 text-xs text-muted">
+              <p className="font-display text-sm uppercase tracking-tight text-white tabular-nums text-white">{o.orderNo}</p>
+              <p className="mt-0.5 text-xs text-white/60">
                 {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(o.placedAt)} · {itemCount} item
                 {itemCount === 1 ? '' : 's'} · {stores.join(', ')}
               </p>
             </div>
             <div className="flex items-center gap-3">
               <StatusPill status={o.status} />
-              <span className="text-sm tabular-nums text-paper">{formatUSD(o.totalPaisa)}</span>
+              <span className="text-sm tabular-nums text-white">{formatUSD(o.totalPaisa)}</span>
             </div>
           </Link>
         );
@@ -69,15 +69,15 @@ async function Inner({ searchParams }: { searchParams: Promise<{ page?: string }
       {pages > 1 && (
         <div className="flex items-center justify-center gap-4 pt-4 text-sm">
           {pageNum > 1 && (
-            <Link href={`/account/orders?page=${pageNum - 1}`} className="text-muted hover:text-paper">
+            <Link href={`/account/orders?page=${pageNum - 1}`} className="text-white/60 hover:text-white">
               ← Previous
             </Link>
           )}
-          <span className="tabular-nums text-faint">
+          <span className="tabular-nums text-white/40">
             Page {pageNum} of {pages}
           </span>
           {pageNum < pages && (
-            <Link href={`/account/orders?page=${pageNum + 1}`} className="text-muted hover:text-paper">
+            <Link href={`/account/orders?page=${pageNum + 1}`} className="text-white/60 hover:text-white">
               Next →
             </Link>
           )}
@@ -91,8 +91,8 @@ export default function OrdersPage({ searchParams }: { searchParams: Promise<{ p
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-lg">Order history</h2>
-        <p className="mt-1 text-sm text-muted">Each order may split into one shipment per store — open an order for the full picture.</p>
+        <h2 className="font-display text-lg uppercase tracking-tight text-white">Order history</h2>
+        <p className="mt-1 text-sm text-white/60">Each order may split into one shipment per store — open an order for the full picture.</p>
       </div>
       <Suspense fallback={<Skeleton className="h-64 w-full" />}>
         <Inner searchParams={searchParams} />

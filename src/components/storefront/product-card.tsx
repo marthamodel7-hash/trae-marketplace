@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Eye } from 'lucide-react';
 import clsx from 'clsx';
 import type { Product } from '@prisma/client';
 import { formatUSD, discountPercent } from '@/lib/money';
@@ -13,54 +14,77 @@ export type ProductCardData = Pick<Product, 'id' | 'slug' | 'title' | 'basePrice
 };
 
 const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="100%" height="100%" fill="#141418"/><text x="50%" y="50%" fill="#3a3a45" font-family="sans-serif" font-size="16" text-anchor="middle">No image</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#0a0a0a"/><text x="50%" y="50%" fill="#2e2e2e" font-family="sans-serif" font-size="16" text-anchor="middle">No image</text></svg>`,
 );
 
-/** Consistent 4:5 proportions; glass only on the hover overlay action. */
+/** Diesel Dolls card — square image, hairline border, hover overlay actions. */
 export function ProductCard({ product }: { product: ProductCardData }) {
   const off = discountPercent(product.basePricePaisa, product.compareAtPaisa);
   return (
-    <div className="group relative">
-      <Link href={`/product/${product.slug}`} className="block">
-        <div className="relative overflow-hidden rounded-card hairline bg-ink-900">
+    <div className="group relative flex flex-col border border-white/5 bg-white/[0.02] p-4 transition-all hover:bg-white/[0.05]">
+      <div className="relative mb-6 aspect-square overflow-hidden">
+        <Link href={`/product/${product.slug}`} aria-label={`View ${product.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.image || PLACEHOLDER}
             alt={product.title}
             loading="lazy"
-            className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
-          {off !== null && (
-            <span className="absolute left-3 top-3 rounded-full bg-ink-950/70 px-2 py-0.5 text-[11px] font-medium text-signal backdrop-blur-md">
-              −{off}%
-            </span>
-          )}
-          {product.inStock === false && (
-            <span className="absolute right-3 top-3 rounded-full bg-ink-950/70 px-2 py-0.5 text-[11px] text-muted backdrop-blur-md">
-              Sold out
-            </span>
-          )}
-          <WishlistButton productId={product.id} title={product.title} />
+        </Link>
+        <div className="absolute inset-0 flex items-center justify-center gap-4 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+          <Link
+            href={`/product/${product.slug}`}
+            aria-label={`View ${product.title}`}
+            className="flex size-11 items-center justify-center rounded-none bg-white text-black transition-colors hover:bg-zinc-200"
+          >
+            <Eye className="size-5" />
+          </Link>
+          <WishlistButton productId={product.id} title={product.title} overlay />
         </div>
-        <div className="mt-3 space-y-0.5 px-0.5">
-          <p className="truncate text-[13px] text-paper">{product.title}</p>
-          <div className="flex items-baseline justify-between">
-            <span className="text-xs text-muted">{product.vendorName}</span>
-            <span className="text-[13px] tabular-nums text-paper">{formatUSD(product.basePricePaisa)}</span>
+        {product.inStock === false && (
+          <div className="absolute left-2 top-2 bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-black">
+            Sold out
           </div>
+        )}
+        {off !== null && product.inStock !== false && (
+          <div className="absolute left-2 top-2 bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-black">
+            −{off}%
+          </div>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <span className="text-xs font-bold uppercase tracking-widest text-white/60">{product.vendorName}</span>
+        <h3 className="font-display text-lg tracking-tight text-white transition-colors group-hover:text-white/80">
+          <Link href={`/product/${product.slug}`}>{product.title}</Link>
+        </h3>
+        <div className="mt-2 flex items-center justify-between">
+          <span className="font-bold text-white tabular-nums">
+            {formatUSD(product.basePricePaisa)}
+            {off !== null && product.compareAtPaisa && (
+              <span className="ml-2 text-xs font-normal text-white/40 line-through">{formatUSD(product.compareAtPaisa)}</span>
+            )}
+          </span>
+          <Link
+            href={`/product/${product.slug}`}
+            className="text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:text-white"
+          >
+            View
+          </Link>
         </div>
-      </Link>
+      </div>
     </div>
   );
 }
 
 export function ProductCardSkeleton() {
   return (
-    <div>
-      <div className="aspect-[4/5] animate-pulse rounded-card bg-ink-800" />
-      <div className="mt-3 space-y-2">
-        <div className="h-3 w-3/4 animate-pulse rounded bg-ink-800" />
-        <div className="h-3 w-1/2 animate-pulse rounded bg-ink-800" />
+    <div className="border border-white/5 bg-white/[0.02] p-4">
+      <div className="mb-6 aspect-square animate-pulse bg-white/5" />
+      <div className="space-y-2">
+        <div className="h-3 w-1/2 animate-pulse bg-white/10" />
+        <div className="h-4 w-3/4 animate-pulse bg-white/10" />
+        <div className="h-3 w-1/3 animate-pulse bg-white/10" />
       </div>
     </div>
   );

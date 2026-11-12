@@ -10,10 +10,12 @@ export function WishlistButton({
   productId,
   title,
   initialSaved = false,
+  overlay = false,
 }: {
   productId: string;
   title: string;
   initialSaved?: boolean;
+  overlay?: boolean;
 }) {
   const [saved, setSaved] = useState(initialSaved);
   const [pending, start] = useTransition();
@@ -50,9 +52,13 @@ export function WishlistButton({
       aria-pressed={saved}
       disabled={pending}
       onClick={toggle}
-      className="glass absolute bottom-3 right-3 rounded-full p-2 text-muted opacity-0 transition-opacity duration-200 hover:text-paper group-hover:opacity-100 focus-visible:opacity-100"
+      className={
+        overlay
+          ? 'flex size-11 items-center justify-center rounded-none bg-white text-black transition-colors hover:bg-zinc-200 disabled:opacity-40'
+          : 'absolute bottom-3 right-3 rounded-none border border-white/10 bg-black/60 p-2 text-white/70 opacity-0 transition-opacity duration-200 hover:text-white group-hover:opacity-100 focus-visible:opacity-100'
+      }
     >
-      <Heart className={clsx('size-4', saved && 'fill-signal text-signal')} />
+      <Heart className={clsx(overlay ? 'size-5' : 'size-4', saved && 'fill-white text-white')} />
     </button>
   );
 }

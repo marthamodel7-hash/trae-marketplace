@@ -3,12 +3,12 @@ import type { ReactNode } from 'react';
 
 export function Table({ head, children, className }: { head: ReactNode[]; children: ReactNode; className?: string }) {
   return (
-    <div className="overflow-x-auto rounded-card hairline bg-ink-900/60">
+    <div className="overflow-x-auto rounded-none border-white/10 bg-white/[0.02]">
       <table className={clsx('w-full text-left text-sm', className)}>
         <thead>
-          <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-faint">
+          <tr className="border-b border-white/10 text-xs font-bold uppercase tracking-wideststr text-white/40">
             {head.map((h, i) => (
-              <th key={i} className="px-4 py-3 font-medium">
+              <th key={i} className="px-4 py-3 font-bold">
                 {h}
               </th>
             ))}
@@ -25,11 +25,11 @@ export function Tr({ children, className }: { children: ReactNode; className?: s
 }
 
 export function Td({ children, className }: { children: ReactNode; className?: string }) {
-  return <td className={clsx('px-4 py-3 text-muted', className)}>{children}</td>;
+  return <td className={clsx('px-4 py-3 text-white/60', className)}>{children}</td>;
 }
 
 export function Th({ children }: { children: ReactNode }) {
-  return <th className="px-4 py-3 font-medium text-paper">{children}</th>;
+  return <th className="px-4 py-3 font-bold text-white">{children}</th>;
 }
 
 /** Reusable filter/search bar row for data pages. */

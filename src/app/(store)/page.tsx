@@ -1,213 +1,186 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Store, Truck, Undo2 } from 'lucide-react';
 import { prisma } from '@/lib/db';
-import { PRODUCT_STATUS, VENDOR_STATUS, PAYMENT_STATUS } from '@/lib/enums';
 import { Button } from '@/components/ui/primitives';
 import { ProductCard, ProductCardSkeleton } from '@/components/storefront/product-card';
-import { ProductGrid, ProductGridSkeleton } from '@/app/(store)/_components/product-grid';
-import { PUBLIC_PRODUCT_WHERE, PRODUCT_CARD_SELECT, toCard } from '@/lib/services/catalog';
+import { PRODUCT_CARD_SELECT, PUBLIC_PRODUCT_WHERE, toCard } from '@/lib/services/catalog';
 
 /* ---------- home queries ---------- */
 
-async function featuredCategories() {
-  const cats = await prisma.category.findMany({
-    where: { parentId: null, active: true },
-    orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
-    take: 6,
-    select: {
-      id: true,
-      name: true,
-      slug: true,
-      imageUrl: true,
-      _count: { select: { products: { where: PUBLIC_PRODUCT_WHERE } } },
-    },
-  });
-  return cats.filter((c) => c._count.products > 0).map((c) => ({ name: c.name, slug: c.slug, imageUrl: c.imageUrl, count: c._count.products }));
-}
-
-async function newArrivals() {
+async function featuredGear() {
   const rows = await prisma.product.findMany({
     where: PUBLIC_PRODUCT_WHERE,
     select: PRODUCT_CARD_SELECT,
     orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
-    take: 8,
+    take: 3,
   });
   return rows.map(toCard);
 }
 
-async function bestSellers() {
-  const paid = await prisma.orderItem.groupBy({
-    by: ['productId'],
-    where: { order: { paymentStatus: { in: [PAYMENT_STATUS.PAID, PAYMENT_STATUS.COLLECTED] } } },
-    _sum: { quantity: true },
-    orderBy: { _sum: { quantity: 'desc' } },
-    take: 8,
-  });
-  if (paid.length === 0) return [];
-  const rows = await prisma.product.findMany({
-    where: { id: { in: paid.map((p) => p.productId) }, ...PUBLIC_PRODUCT_WHERE },
-    select: PRODUCT_CARD_SELECT,
-  });
-  const byId = new Map(rows.map((r) => [r.id, r]));
-  return paid.map((p) => byId.get(p.productId)).filter((r): r is NonNullable<typeof r> => !!r).map(toCard);
-}
-
-async function featuredBrands() {
-  const vendors = await prisma.vendorProfile.findMany({
-    where: { status: VENDOR_STATUS.APPROVED, products: { some: { status: PRODUCT_STATUS.PUBLISHED, deletedAt: null } } },
-    orderBy: { approvedAt: 'desc' },
-    take: 6,
-    select: {
-      slug: true,
-      storeName: true,
-      brandColor: true,
-      _count: { select: { products: { where: PUBLIC_PRODUCT_WHERE } } },
-    },
-  });
-  return vendors.map((v) => ({ slug: v.slug, storeName: v.storeName, brandColor: v.brandColor, count: v._count.products }));
-}
-
-/* ---------- sections ---------- */
-
-function SectionHead({ title, href, cta = 'View all' }: { title: string; href?: string; cta?: string }) {
-  return (
-    <div className="mb-8 flex items-end justify-between gap-4">
-      <h2 className="font-display text-2xl tracking-tight text-paper sm:text-[28px]">{title}</h2>
-      {href && (
-        <Link href={href} className="group inline-flex items-center gap-1.5 pb-1 text-[13px] text-muted transition-colors hover:text-signal">
-          {cta}
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-        </Link>
-      )}
-    </div>
-  );
-}
-
-async function CategoriesSection() {
-  const cats = await featuredCategories();
-  if (cats.length === 0) return null;
-  return (
-    <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-      <SectionHead title="Shop by category" href="/categories" />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {cats.map((c) => (
-          <Link
-            key={c.slug}
-            href={`/categories/${c.slug}`}
-            className="group relative overflow-hidden rounded-card hairline bg-ink-900 transition-colors hover:border-signal/30"
-          >
-            {c.imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={c.imageUrl} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover opacity-80 transition group-hover:scale-[1.03] group-hover:opacity-100" />
-            ) : (
-              <div className="flex aspect-[4/5] items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(217,180,91,0.08),transparent_60%)]">
-                <span className="font-display text-3xl text-ink-600 transition-colors group-hover:text-signal/60">{c.name.slice(0, 1)}</span>
-              </div>
-            )}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/95 to-transparent p-3 pt-8">
-              <p className="text-[13px] font-medium text-paper">{c.name}</p>
-              <p className="text-[11px] text-muted">{c.count} {c.count === 1 ? 'piece' : 'pieces'}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-async function ArrivalsSection() {
-  const products = await newArrivals();
-  if (products.length === 0) return null;
-  return (
-    <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-      <SectionHead title="New arrivals" href="/shop?sort=new" cta="All new drops" />
-      <ProductGrid products={products} />
-    </section>
-  );
-}
-
-async function BestSellersSection() {
-  const products = await bestSellers();
-  if (products.length === 0) return null;
-  return (
-    <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-      <SectionHead title="Best sellers" href="/shop?sort=popular" cta="Most purchased" />
-      <ProductGrid products={products} />
-    </section>
-  );
-}
-
-async function BrandsSection() {
-  const brands = await featuredBrands();
-  if (brands.length === 0) return null;
-  return (
-    <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-      <SectionHead title="Featured brands" href="/shop" cta="Browse everything" />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {brands.map((b) => (
-          <Link
-            key={b.slug}
-            href={`/store/${b.slug}`}
-            className="group flex items-center gap-4 rounded-card hairline bg-ink-900/60 p-5 transition-colors hover:bg-ink-800/70"
-          >
-            <span
-              className="flex size-12 shrink-0 items-center justify-center rounded-full font-display text-lg"
-              style={{ backgroundColor: `${b.brandColor ?? '#d9b45b'}22`, color: b.brandColor ?? '#d9b45b' }}
-            >
-              {b.storeName.slice(0, 1).toUpperCase()}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-paper group-hover:text-signal">{b.storeName}</span>
-              <span className="block text-xs text-muted">{b.count} products live</span>
-            </span>
-            <ArrowRight className="size-4 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-paper" />
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ---------- hero (type-driven, CSS/SVG only) ---------- */
+/* ---------- hero ---------- */
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-hairline">
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.35]" aria-hidden>
-        <defs>
-          <pattern id="hairline-grid" width="72" height="72" patternUnits="userSpaceOnUse">
-            <path d="M 72 0 L 0 0 0 72" fill="none" stroke="rgba(255,255,255,0.035)" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#hairline-grid)" />
-        <line x1="0" y1="100%" x2="100%" y2="0" stroke="rgba(217,180,91,0.08)" strokeWidth="1" />
-      </svg>
-      <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-4 py-24 sm:px-6 sm:py-32 lg:py-40">
-        <p className="animate-fade-up text-[11px] font-medium uppercase tracking-[0.3em] text-signal">American Streetwear Marketplace</p>
-        <h1 className="animate-fade-up font-display text-5xl font-semibold leading-[0.95] tracking-tighter text-balance-tight text-paper sm:text-7xl lg:text-8xl">
-          Streetwear from
-          <br />
-          the labels you
-          <br />
-          <span className="text-muted">should know.</span>
-        </h1>
-        <p className="max-w-md animate-fade-up text-sm leading-relaxed text-muted sm:text-[15px]">
-          Oversized tees, heavyweight hoodies, cargos and stitch — curated from independent American labels, shipped to your door. Pay by
-          COD, bank transfer or card.
-        </p>
-        <div className="animate-fade-up flex flex-wrap items-center gap-3">
+    <section className="relative h-[90dvh] w-full overflow-hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero.jpg"
+        alt="Diesel Dolls biker on a motorcycle"
+        className="absolute inset-0 h-full w-full object-cover grayscale-[0.1] brightness-[0.5]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-6 pb-24 md:px-8 md:pb-32">
+        <div className="max-w-4xl">
+          <span className="mb-4 block text-xs font-bold uppercase tracking-[0.4em] text-white/60">
+            Built To Ride • Born To Haul
+          </span>
+          <h1 className="mb-8 font-display text-5xl uppercase leading-[0.85] tracking-tighter text-white md:text-8xl lg:text-9xl">
+            Fueling
+            <br />
+            The Force
+          </h1>
+          <p className="mb-10 max-w-xl font-sans text-lg tracking-tight text-white/80 md:text-xl">
+            Premium industrial apparel for the high-octane lifestyle. Built for the road, engineered for strength, and born
+            for the long haul — shipped anywhere in the USA.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/shop">
+              <Button size="lg" className="h-14 rounded-none px-10 text-xs font-bold uppercase tracking-widest">
+                Shop The Collection <ArrowRight className="ml-2 size-4" />
+              </Button>
+            </Link>
+            <Link href="#our-identity">
+              <Button
+                size="lg"
+                variant="secondary"
+                className="h-14 rounded-none border-white/20 bg-transparent px-10 text-xs font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black"
+              >
+                Our Story
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+      <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+    </section>
+  );
+}
+
+/* ---------- featured gear ---------- */
+
+async function FeaturedSection() {
+  const products = await featuredGear();
+  return (
+    <section className="w-full bg-zinc-950 py-16 md:py-24 lg:py-32">
+      <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
+        <div className="mb-16 flex flex-col items-center gap-4 text-center">
+          <span className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">New Arrivals</span>
+          <h2 className="font-display text-4xl uppercase tracking-tighter md:text-6xl">Featured Gear</h2>
+          <div className="h-1 w-12 bg-white" />
+        </div>
+        {products.length === 0 ? (
+          <div className="border border-white/5 bg-white/[0.01] py-20 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/60">Awaiting New Gear Drops</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {products.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        )}
+        <div className="mt-16 flex justify-center">
           <Link href="/shop">
-            <Button size="lg">
-              Shop the drop
-              <ArrowRight className="size-4" />
+            <Button
+              variant="secondary"
+              className="h-14 rounded-none border-white/20 px-12 font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black"
+            >
+              View All Merchandise <ArrowRight className="ml-2 size-4" />
             </Button>
           </Link>
-          <Link href="/categories">
-            <Button size="lg" variant="secondary">
-              Browse categories
-            </Button>
-          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- about split ---------- */
+
+function AboutSection() {
+  return (
+    <section id="our-identity" className="grid min-h-[70dvh] lg:grid-cols-2">
+      <div className="group relative overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/about.jpg"
+          alt="Diesel Dolls lifestyle"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover grayscale transition-transform duration-1000 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-black/60 transition-colors group-hover:bg-black/40" />
+      </div>
+      <div className="flex flex-col justify-center border-y border-white/10 bg-black p-12 lg:border-y-0 lg:border-l lg:p-24">
+        <span className="mb-6 block text-xs font-bold uppercase tracking-[0.4em] text-white/60">Our Identity</span>
+        <h2 className="mb-8 font-display text-4xl uppercase leading-[0.9] tracking-tighter md:text-6xl">
+          Built To Ride
+          <br />
+          Born To Haul
+        </h2>
+        <p className="mb-10 max-w-lg text-lg leading-relaxed text-white/60">
+          Diesel Dolls isn&apos;t just a brand—it&apos;s a statement of power. We engineer premium merchandise for the women
+          who keep the world moving. From the open road to the driver&apos;s seat, our gear is built for the long haul.
+        </p>
+        <Link href="/shop" className="w-fit">
+          <Button
+            variant="secondary"
+            className="h-12 rounded-none border-white/20 px-10 font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black"
+          >
+            Learn More
+          </Button>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- features strip ---------- */
+
+const FEATURES = [
+  {
+    Icon: Store,
+    title: 'Multi-Vendor',
+    body: 'Sourced from the best specialized apparel vendors across the United States.',
+  },
+  {
+    Icon: ShieldCheck,
+    title: 'Verified Quality',
+    body: 'Every piece is inspected for strength and durability before it ships.',
+  },
+  {
+    Icon: Truck,
+    title: 'Direct Ship',
+    body: 'Free US shipping on orders over $150 — delivered to your doorstep in 5–7 business days.',
+  },
+  {
+    Icon: Undo2,
+    title: '30-Day Returns',
+    body: 'Rugged 30-day return policy. If it doesn’t hold up, send it back.',
+  },
+];
+
+function FeaturesSection() {
+  return (
+    <section className="w-full border-t border-white/10 py-16 md:py-24 lg:py-32">
+      <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
+        <div className="grid gap-12 md:grid-cols-4">
+          {FEATURES.map(({ Icon, title, body }) => (
+            <div key={title} className="space-y-4">
+              <Icon className="size-10 text-white/60" />
+              <h3 className="font-display text-xl uppercase tracking-tight">{title}</h3>
+              <p className="text-sm text-white/60">{body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -218,35 +191,23 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Suspense fallback={null}>
-        <CategoriesSection />
-      </Suspense>
       <Suspense
         fallback={
-          <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-            <SectionHead title="New arrivals" />
-            <ProductGridSkeleton />
-          </section>
-        }
-      >
-        <ArrivalsSection />
-      </Suspense>
-      <Suspense
-        fallback={
-          <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <ProductCardSkeleton key={i} />
-              ))}
+          <section className="w-full bg-zinc-950 py-16 md:py-24 lg:py-32">
+            <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 3 }).map((_, i) => (
+                  <ProductCardSkeleton key={i} />
+                ))}
+              </div>
             </div>
           </section>
         }
       >
-        <BestSellersSection />
+        <FeaturedSection />
       </Suspense>
-      <Suspense fallback={null}>
-        <BrandsSection />
-      </Suspense>
+      <AboutSection />
+      <FeaturesSection />
     </>
   );
 }

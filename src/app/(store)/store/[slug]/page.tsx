@@ -11,6 +11,8 @@ import { buildQuery, firstParam } from '@/app/(store)/_components/query-utils';
 
 type SP = Record<string, string | string[] | undefined>;
 
+const pillBase = 'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+
 async function StoreInner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params;
   const sp = await searchParams;
@@ -56,44 +58,44 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
   if (categorySlug) base.category = categorySlug;
   if (size) base.size = size;
   const path = `/store/${slug}`;
-  const brand = vendor.brandColor || '#d9b45b';
+  const brand = vendor.brandColor || '#ffffff';
   const imgPath = (k: string | null) => (k && k.startsWith('/') ? k : k ? `/${k}` : null);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
       {/* Store header — brand color used as a restrained accent only */}
-      <div className="relative overflow-hidden rounded-card hairline bg-ink-900">
+      <div className="relative overflow-hidden border border-white/10 bg-white/[0.02]">
         {vendor.bannerKey ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imgPath(vendor.bannerKey) ?? ''} alt="" className="h-40 w-full object-cover opacity-50 sm:h-52" />
+          <img src={imgPath(vendor.bannerKey) ?? ''} alt="" className="h-40 w-full object-cover opacity-40 grayscale sm:h-52" />
         ) : (
           <div className="h-28 w-full sm:h-36" style={{ background: `radial-gradient(120% 180% at 12% 0%, ${brand}26, transparent 55%)` }} />
         )}
-        <div className="px-6 pb-6">
+        <div className="px-6 pb-8">
           <div className="-mt-8 flex items-end gap-4">
             {vendor.logoKey ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={imgPath(vendor.logoKey) ?? ''} alt={`${vendor.storeName} logo`} className="size-16 rounded-full border-2 border-ink-900 bg-ink-800 object-cover" />
+              <img src={imgPath(vendor.logoKey) ?? ''} alt={`${vendor.storeName} logo`} className="size-16 rounded-none border-2 border-black bg-black object-cover" />
             ) : (
-              <span className="flex size-16 items-center justify-center rounded-full border-2 border-ink-900 font-display text-2xl" style={{ backgroundColor: `${brand}22`, color: brand }}>
+              <span className="flex size-16 items-center justify-center rounded-none border-2 border-black font-display text-2xl" style={{ backgroundColor: `${brand}22`, color: brand }}>
                 {vendor.storeName.slice(0, 1).toUpperCase()}
               </span>
             )}
             <div className="min-w-0 pb-1">
-              <h1 className="truncate font-display text-2xl tracking-tight">{vendor.storeName}</h1>
-              <p className="text-xs text-muted">
+              <h1 className="truncate font-display text-3xl uppercase tracking-tighter text-white">{vendor.storeName}</h1>
+              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-white/40">
                 {vendor._count.products} live {vendor._count.products === 1 ? 'piece' : 'pieces'}
                 {vendor.approvedAt && <> · verified since {vendor.approvedAt.getFullYear()}</>}
               </p>
             </div>
           </div>
-          {vendor.description && <p className="mt-4 max-w-2xl whitespace-pre-line text-[13px] leading-relaxed text-muted">{vendor.description}</p>}
+          {vendor.description && <p className="mt-4 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-white/60">{vendor.description}</p>}
         </div>
       </div>
 
       {/* In-store filters */}
-      <form method="get" action={path} className="mt-8 flex flex-wrap items-center gap-3">
-        <Select name="category" defaultValue={categorySlug} aria-label="Filter store by category" className="!w-48 !py-2 text-[13px]">
+      <form method="get" action={path} className="mt-10 flex flex-wrap items-center gap-3">
+        <Select name="category" defaultValue={categorySlug} aria-label="Filter store by category" className="!h-11 !w-52 !px-3 !text-xs">
           <option value="">All in store</option>
           {cats.map((c) => (
             <option key={c.slug} value={c.slug}>
@@ -101,7 +103,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
             </option>
           ))}
         </Select>
-        <Select name="size" defaultValue={size} aria-label="Filter store by size" className="!w-32 !py-2 text-[13px]">
+        <Select name="size" defaultValue={size} aria-label="Filter store by size" className="!h-11 !w-36 !px-3 !text-xs">
           <option value="">Any size</option>
           {sizeOpts.map((s) => (
             <option key={s.size} value={s.size}>
@@ -109,18 +111,18 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
             </option>
           ))}
         </Select>
-        <button type="submit" className="rounded-full hairline px-4 py-2 text-[13px] text-muted transition-colors hover:text-paper">
+        <button type="submit" className="h-11 rounded-none bg-white px-6 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80">
           Apply
         </button>
         {(categorySlug || size) && (
-          <Link href={path} className="text-[13px] text-faint underline-offset-4 hover:text-paper hover:underline">
+          <Link href={path} className="text-xs font-bold uppercase tracking-widest text-white/60 underline-offset-4 hover:text-white hover:underline">
             Clear
           </Link>
         )}
-        <span className="ml-auto text-xs text-faint">{result.total} items</span>
+        <span className="ml-auto text-xs font-bold uppercase tracking-widest text-white/40">{result.total} items</span>
       </form>
 
-      <div className="mt-8">
+      <div className="mt-10">
         {result.products.length === 0 ? (
           <EmptyState title="Nothing matches in this store" body="Try clearing the in-store filters." action={{ label: 'Browse the whole shop', href: '/shop' }} />
         ) : (
@@ -129,15 +131,15 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
             {result.totalPages > 1 && (
               <nav className="mt-12 flex items-center justify-center gap-3" aria-label="Pagination">
                 {result.page > 1 && (
-                  <Link href={buildQuery(path, base, { page: String(result.page - 1) })} className="rounded-full px-3.5 py-1.5 text-[13px] text-muted hairline hover:text-paper">
+                  <Link href={buildQuery(path, base, { page: String(result.page - 1) })} className={`${pillBase} text-white/60 hover:border-white/40 hover:text-white`}>
                     Prev
                   </Link>
                 )}
-                <span className="text-xs text-faint">
+                <span className="text-xs font-bold uppercase tracking-widest text-white/40">
                   page {result.page} / {result.totalPages}
                 </span>
                 {result.page < result.totalPages && (
-                  <Link href={buildQuery(path, base, { page: String(result.page + 1) })} className="rounded-full px-3.5 py-1.5 text-[13px] text-muted hairline hover:text-paper">
+                  <Link href={buildQuery(path, base, { page: String(result.page + 1) })} className={`${pillBase} text-white/60 hover:border-white/40 hover:text-white`}>
                     Next
                   </Link>
                 )}
@@ -154,9 +156,9 @@ export default function StorePage({ params, searchParams }: { params: Promise<{ 
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <div className="h-36 animate-pulse rounded-card bg-ink-900" />
-          <div className="mt-8">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
+          <div className="h-36 animate-pulse rounded-none bg-white/[0.04]" />
+          <div className="mt-10">
             <ProductGridSkeleton />
           </div>
         </div>

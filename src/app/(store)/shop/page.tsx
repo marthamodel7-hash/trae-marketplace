@@ -26,6 +26,8 @@ const SORTS: { value: ShopSort; label: string }[] = [
   { value: 'popular', label: 'Popular' },
 ];
 
+const sortPillBase = 'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+
 async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const q = first(sp.q).slice(0, 100);
@@ -43,7 +45,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
   const categoryIds = categorySlug ? (await categoryIdsForSlug(categorySlug))?.ids : undefined;
   if (categorySlug && !categoryIds) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
         <EmptyState title="Category not found" body="That category doesn’t exist or is inactive." action={{ label: 'Browse the shop', href: '/shop' }} />
       </div>
     );
@@ -71,24 +73,28 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
   const hasFilters = Object.keys(baseParams).some((k) => k !== 'sort');
   const topCats = opts.cats.filter((c) => !c.parentId);
 
+  const heading = q ? `Results for “${q}”` : categorySlug ? topCats.find((c) => c.slug === categorySlug)?.name ?? 'Collection' : 'Shop all';
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl tracking-tight">{q ? `Results for “${q}”` : categorySlug ? topCats.find((c) => c.slug === categorySlug)?.name ?? 'Collection' : 'Shop all'}</h1>
-          <p className="mt-1 text-sm text-muted">
+    <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-col gap-4">
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">The Full Catalog</p>
+          <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">{heading}</h1>
+          <div className="h-1 w-20 bg-white" />
+          <p className="text-sm text-white/60">
             {total} {total === 1 ? 'piece' : 'pieces'} from independent vendors
           </p>
         </div>
-        <div className="flex items-center gap-1 rounded-full glass p-1" role="navigation" aria-label="Sort products">
+        <div className="flex flex-wrap items-center gap-2" role="navigation" aria-label="Sort products">
           {SORTS.map((s) => (
             <Link
               key={s.value}
               href={buildQuery('/shop', baseParams, { sort: s.value === 'new' ? null : s.value, page: null })}
               className={
                 s.value === sort
-                  ? 'rounded-full bg-paper px-3.5 py-1.5 text-xs font-medium text-ink-950'
-                  : 'rounded-full px-3.5 py-1.5 text-xs text-muted transition-colors hover:text-paper'
+                  ? `${sortPillBase} bg-white text-black border-white`
+                  : `${sortPillBase} text-white/60 hover:text-white hover:border-white/40`
               }
             >
               {s.label}
@@ -97,7 +103,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
         </div>
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
+      <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
         {/* Filter sidebar — plain GET form, no JS required */}
         <aside aria-label="Filters">
           <form method="get" action="/shop" className="space-y-6">
@@ -106,7 +112,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
             {sort !== 'new' && <input type="hidden" name="sort" value={sort} />}
 
             <div>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Category</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/60">Category</p>
               <Select name="category" defaultValue={categorySlug} aria-label="Filter by category">
                 <option value="">All categories</option>
                 {topCats.map((c) => (
@@ -118,7 +124,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
             </div>
 
             <div>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Size</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/60">Size</p>
               <Select name="size" defaultValue={size} aria-label="Filter by size">
                 <option value="">Any size</option>
                 {opts.sizes.map((s) => (
@@ -130,7 +136,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
             </div>
 
             <div>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Colour</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/60">Colour</p>
               <Select name="color" defaultValue={color} aria-label="Filter by colour">
                 <option value="">Any colour</option>
                 {opts.colors.map((c) => (
@@ -142,7 +148,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
             </div>
 
             <div>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">Price ($)</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/60">Price ($)</p>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -151,9 +157,9 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   defaultValue={minPrice ? Math.round(minPrice / 100) : ''}
                   placeholder="Min"
                   aria-label="Minimum price in dollars"
-                  className="w-full rounded-lg border border-hairline bg-ink-800/70 px-2.5 py-2 text-sm text-paper placeholder:text-faint focus:outline-none"
+                  className="h-11 w-full rounded-none border border-white/20 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none"
                 />
-                <span className="text-faint">–</span>
+                <span className="text-white/40">–</span>
                 <input
                   type="number"
                   name="maxPrice"
@@ -161,25 +167,25 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   defaultValue={maxPrice ? Math.round(maxPrice / 100) : ''}
                   placeholder="Max"
                   aria-label="Maximum price in dollars"
-                  className="w-full rounded-lg border border-hairline bg-ink-800/70 px-2.5 py-2 text-sm text-paper placeholder:text-faint focus:outline-none"
+                  className="h-11 w-full rounded-none border border-white/20 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-[13px] text-muted">
-              <input type="checkbox" name="inStock" value="1" defaultChecked={inStock} className="size-4 rounded border-hairline bg-ink-800 accent-[#d9b45b]" />
+            <label className="flex cursor-pointer items-center gap-2 text-[13px] text-white/60">
+              <input type="checkbox" name="inStock" value="1" defaultChecked={inStock} className="size-4 rounded-none border-white/20 bg-black accent-white" />
               In stock only
             </label>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4 pt-2">
               <button
                 type="submit"
-                className="rounded-full bg-paper px-4 py-2 text-[13px] font-medium text-ink-950 transition-colors hover:bg-white"
+                className="h-11 rounded-none bg-white px-6 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80"
               >
                 Apply filters
               </button>
               {hasFilters && (
-                <Link href="/shop" className="text-[13px] text-muted underline-offset-4 hover:text-paper hover:underline">
+                <Link href="/shop" className="text-xs font-bold uppercase tracking-widest text-white/60 underline-offset-4 hover:text-white hover:underline">
                   Clear
                 </Link>
               )}
@@ -200,7 +206,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
               {totalPages > 1 && (
                 <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
                   {page > 1 && (
-                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className="rounded-full px-3.5 py-1.5 text-[13px] text-muted hairline hover:text-paper">
+                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
                       Prev
                     </Link>
                   )}
@@ -214,8 +220,8 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                         aria-current={p === page ? 'page' : undefined}
                         className={
                           p === page
-                            ? 'rounded-full bg-paper px-3.5 py-1.5 text-[13px] font-medium text-ink-950'
-                            : 'rounded-full px-3.5 py-1.5 text-[13px] text-muted hover:text-paper'
+                            ? `${sortPillBase} border-white bg-white text-black`
+                            : `${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`
                         }
                       >
                         {p}
@@ -223,13 +229,13 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                     ) : null;
                   })}
                   {page < totalPages && (
-                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className="rounded-full px-3.5 py-1.5 text-[13px] text-muted hairline hover:text-paper">
+                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
                       Next
                     </Link>
                   )}
                 </nav>
               )}
-              <p className="mt-4 text-center text-[11px] text-faint">
+              <p className="mt-4 text-center text-xs font-bold uppercase tracking-widest text-white/40">
                 Showing {products.length} of {total} · page {page} of {totalPages}
               </p>
             </>
@@ -244,8 +250,8 @@ export default function ShopPage({ searchParams }: { searchParams: Promise<SP> }
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <div className="mb-8 h-8 w-48 animate-pulse rounded bg-ink-800" />
+        <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
+          <div className="mb-12 h-10 w-64 animate-pulse rounded-none bg-white/10" />
           <ProductGridSkeleton />
         </div>
       }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Input } from '@/components/ui/primitives';
+
 
 /** Newsletter signup — records the address for the team; honestly labeled. */
 export function NewsletterForm() {
@@ -42,21 +42,24 @@ export function NewsletterForm() {
           void submit();
         }}
       >
-        <Input
+        <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-          aria-label="Email for newsletter"
-          className="!py-2 text-[13px]"
+          placeholder="Email Address"
+          aria-label="Newsletter email"
+          className="h-auto min-w-0 flex-1 rounded-none border border-white/10 bg-white/5 px-4 py-2 text-xs text-white placeholder:text-white/40 focus:border-white focus:outline-none transition-colors"
           disabled={state === 'sending'}
         />
-        <Button type="submit" size="sm" variant="secondary" loading={state === 'sending'} className="shrink-0">
-          Join
-        </Button>
+        <button
+          type="submit"
+          disabled={state === 'sending'}
+          className="shrink-0 bg-white px-6 py-2 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-zinc-200 disabled:opacity-40"
+        >
+          {state === 'sending' ? 'Joining…' : 'Join'}
+        </button>
       </form>
-      {message && <p className={state === 'error' ? 'mt-2 text-xs text-danger' : 'mt-2 text-xs text-muted'}>{message}</p>}
-      <p className="mt-2 text-[11px] text-faint">Signups are recorded for the marketplace team — no email is sent yet.</p>
+      {message && <p className={state === 'error' ? 'mt-2 text-xs font-bold uppercase tracking-wider text-danger' : 'mt-2 text-xs text-white/60'}>{message}</p>}
     </div>
   );
 }
