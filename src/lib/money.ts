@@ -1,4 +1,5 @@
-// All monetary values are integer paisa (1 PKR = 100 paisa). Never floats.
+// All monetary values are integer minor units (cents). The US storefront treats them as
+// USD cents (1 USD = 100 cents). Never floats.
 
 export const PAISA_PER_RUPEE = 100;
 
@@ -9,6 +10,11 @@ export function toPaisa(paise: number): number {
 
 export function rupeesToPaisa(rupees: number): number {
   return Math.round(rupees * PAISA_PER_RUPEE);
+}
+
+/** USD dollars -> integer cents for storefront prices */
+export function dollarsToCents(dollars: number): number {
+  return Math.round(dollars * PAISA_PER_RUPEE);
 }
 
 export function paisaToRupees(paisa: number): number {

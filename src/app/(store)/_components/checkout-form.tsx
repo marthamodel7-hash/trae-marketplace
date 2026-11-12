@@ -107,7 +107,7 @@ export function CheckoutForm({
           line1: form.line1.trim(),
           line2: form.line2.trim() || undefined,
           city: form.city.trim(),
-          state: form.state,
+          province: form.state,
           postalCode: form.postalCode.trim() || undefined,
           label: form.label.trim() || undefined,
         };

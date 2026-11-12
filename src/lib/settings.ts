@@ -9,10 +9,10 @@ const DEFAULTS: Record<string, unknown> = {
   [SETTINGS_KEYS.PAYMENT_METHODS_ENABLED]: ['COD', 'BANK_TRANSFER'],
   [SETTINGS_KEYS.BANK_TRANSFER_INSTRUCTIONS]:
     'Bank transfer to Diesel Dolls Marketplace (Chase Bank), Account Title: Diesel Dolls Marketplace LLC, Account: 0001234567 (dev placeholder — configure the real account before launch). Include your order number in the reference.',
-  [SETTINGS_KEYS.RETURN_POLICY_DAYS]: 7,
+  [SETTINGS_KEYS.RETURN_POLICY_DAYS]: 30,
   [SETTINGS_KEYS.RETURN_POLICY_TEXT]:
-    'Items may be returned within 7 days of delivery if unworn, unwashed, with tags attached. Final-sale items are excluded. See each product page for details.',
-  [SETTINGS_KEYS.FREE_SHIPPING_OVER_PAISA]: 500000, // $5,000
+    'Items may be returned within 30 days of delivery if unworn, unwashed, with tags attached. Final-sale items are excluded. See each product page for details.',
+  [SETTINGS_KEYS.FREE_SHIPPING_OVER_PAISA]: 15000, // $150
   [SETTINGS_KEYS.DEFAULT_SHIPPING_SERVICE]: 'standard',
   [SETTINGS_KEYS.VENDOR_DOCS_REQUIRED]: ['CNIC_FRONT', 'CNIC_BACK'],
   [SETTINGS_KEYS.PLATFORM_NAME]: 'Diesel Dolls',

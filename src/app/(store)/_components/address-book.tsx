@@ -59,7 +59,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
     const res = await fetch(url, {
       method: editing.mode === 'edit' ? 'PUT' : 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...form, label: form.label.trim() || undefined, line2: form.line2.trim() || undefined, postalCode: form.postalCode.trim() || undefined }),
+      body: JSON.stringify({ ...form, province: form.state, label: form.label.trim() || undefined, line2: form.line2.trim() || undefined, postalCode: form.postalCode.trim() || undefined }),
     });
     const data = (await res.json().catch(() => ({}))) as {
       error?: string;

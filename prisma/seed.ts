@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-// Dev seed for TRAЕ marketplace. Run: npm run db:seed
+// Dev seed for the Diesel Dolls marketplace (US storefront, USD prices). Run: npm run db:seed
 // Creates labeled development fixtures — not real businesses, payments or shipments.
 import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { encryptSecret } from '../src/lib/crypto';
-import { rupeesToPaisa } from '../src/lib/money';
+import { dollarsToCents } from '../src/lib/money';
 
 const prisma = new PrismaClient();
 
@@ -29,7 +29,7 @@ function svgFor(title: string, tag: string, hue: number): string {
 }
 
 async function main() {
-  console.log('Seeding TRAЕ (dev fixtures only)…');
+  console.log('Seeding Diesel Dolls (dev fixtures only)…');
   // Dev-only wipe: truncate every public table at once — FK-order-independent.
   const tables = await prisma.$queryRaw<{ tablename: string }[]>`
     select tablename from pg_tables where schemaname = 'public'`;
@@ -47,15 +47,15 @@ async function main() {
     'settlement.returnWindowDays': 7,
     'payment.methods.enabled': ['COD', 'BANK_TRANSFER'],
     'payment.bank.instructions':
-      'Transfer to TRADE Marketplace, HBL, Account Title: TRADE Marketplace (Pvt) Ltd, IBAN: PK36HBBN00100012345601 (dev placeholder). Put your order number in the reference.',
-    'returns.policyDays': 7,
+      'Transfer to Diesel Dolls Marketplace (Chase Bank), Account Title: Diesel Dolls Marketplace LLC, Account: 0001234567 (dev placeholder — configure the real account before launch). Include your order number in the reference.',
+    'returns.policyDays': 30,
     'returns.policyText':
-      'Return unworn items with tags within 7 days of delivery. Innerwear and final-sale items are excluded. Refunds are issued to the original payment method within 10 working days of approval.',
-    'shipping.freeOverPaisa': rupeesToPaisa(5000),
+      'Items may be returned within 30 days of delivery if unworn, unwashed, with tags attached. Final-sale items are excluded. Refunds are issued to the original payment method within 5–7 business days of approval.',
+    'shipping.freeOverPaisa': 15000, // $150
     'shipping.defaultService': 'standard',
     'vendor.docsRequired': ['CNIC_FRONT', 'CNIC_BACK'],
     'order.sequence': 0,
-    'platform.name': 'TRAЕ',
+    'platform.name': 'Diesel Dolls',
   };
   for (const [key, value] of Object.entries(settings)) {
     await prisma.platformSetting.upsert({ where: { key }, update: { value: JSON.stringify(value) }, create: { key, value: JSON.stringify(value) } });
@@ -87,26 +87,26 @@ async function main() {
         create: [
           {
             code: 'standard',
-            name: 'Standard 48h',
-            etaDays: 3,
-            baseRatePaisa: rupeesToPaisa(199),
-            perKgPaisa: rupeesToPaisa(60),
+            name: 'Standard 5–7 business days',
+            etaDays: 6,
+            baseRatePaisa: 899, // $8.99
+            perKgPaisa: 250, // $2.50 / kg
             shippingRates: {
               create: [
-                { zone: 'Karachi', ratePaisa: rupeesToPaisa(199) },
-                { zone: 'Lahore', ratePaisa: rupeesToPaisa(219) },
-                { zone: 'Islamabad', ratePaisa: rupeesToPaisa(229) },
-                { zone: 'ALL', ratePaisa: rupeesToPaisa(249) },
+                { zone: 'Los Angeles', ratePaisa: 899 },
+                { zone: 'New York', ratePaisa: 999 },
+                { zone: 'Houston', ratePaisa: 1099 },
+                { zone: 'ALL', ratePaisa: 1199 },
               ],
             },
           },
           {
             code: 'express',
-            name: 'Express 24h',
-            etaDays: 1,
-            baseRatePaisa: rupeesToPaisa(349),
-            perKgPaisa: rupeesToPaisa(90),
-            shippingRates: { create: [{ zone: 'ALL', ratePaisa: rupeesToPaisa(349) }] },
+            name: 'Express 2–3 business days',
+            etaDays: 2,
+            baseRatePaisa: 1499, // $14.99
+            perKgPaisa: 350, // $3.50 / kg
+            shippingRates: { create: [{ zone: 'ALL', ratePaisa: 1499 }] },
           },
         ],
       },
@@ -119,7 +119,7 @@ async function main() {
 
   // ---- users ----
   const admin = await prisma.user.create({
-    data: { email: 'admin@trae.pk', name: 'Marketplace Admin', passwordHash: hash, role: 'ADMIN', phone: '+92 300 1110001' },
+    data: { email: 'admin@trae.pk', name: 'Marketplace Admin', passwordHash: hash, role: 'ADMIN', phone: '+1 213 555 0100' },
   });
   const customers = await Promise.all(
     ['sara', 'hamza', 'ayesha'].map((n, i) =>
@@ -129,7 +129,7 @@ async function main() {
           name: n[0].toUpperCase() + n.slice(1) + ' (dev fixture)',
           passwordHash: hash,
           role: 'CUSTOMER',
-          phone: `+92 32${i} 700000${i}`,
+          phone: `+1 310 555 010${i}`,
         },
       }),
     ),
@@ -138,10 +138,11 @@ async function main() {
     data: {
       userId: customers[0].id,
       recipient: 'Sara Khan',
-      phone: '+92 320 7000000',
-      line1: 'House 12, Street 4, DHA Phase 5',
-      city: 'Lahore',
-      province: 'Punjab',
+      phone: '+1 213 555 0147',
+      line1: '412 Sunset Blvd Apt 7',
+      city: 'Los Angeles',
+      province: 'California',
+      postalCode: '90026',
       isDefault: true,
     },
   });
@@ -151,8 +152,8 @@ async function main() {
   type SeedProduct = {
     title: string;
     cat: string;
-    priceRs: number;
-    compareRs?: number;
+    priceUsd: number;
+    compareUsd?: number;
     fabric: string;
     sizes: string[];
     colors: string[];
@@ -164,53 +165,53 @@ async function main() {
       store: 'Concrete Stitch',
       slug: 'concrete-stitch',
       legal: 'Bilal Ahmed',
-      city: 'Karachi',
+      city: 'Los Angeles',
       status: 'APPROVED',
       commissionBps: 800,
       products: [
-        { title: 'Heavyweight Box Tee — Bone', cat: 'oversized-tees', priceRs: 2450, compareRs: 2950, fabric: '240gsm combed cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Bone', 'Charcoal'], stock: 40, desc: 'A drop-shoulder, boxy-cut heavyweight tee with a clean ribbed collar. Pre-shrunk and garment-dyed for a lived-in feel from day one.' },
-        { title: 'Nightshift Hoodie — Jet', cat: 'hoodies', priceRs: 5900, fabric: '480gsm brushed fleece', sizes: ['M', 'L', 'XL'], colors: ['Jet', 'Ash'], stock: 25, desc: 'Oversized 480gsm fleece with a double-layer hood, kangaroo pocket and raglan sleeves. Built for winter streets.' },
-        { title: 'Utility Cargo — Olive', cat: 'cargo-pants', priceRs: 4250, fabric: 'Ripstop cotton twill', sizes: ['30', '32', '34', '36'], colors: ['Olive', 'Black'], stock: 30, desc: 'Six-pocket ripstop cargo with adjustable hem straps and a relaxed tapered fit.' },
-        { title: 'Static Noise Graphic Tee', cat: 'graphic-tees', priceRs: 2100, fabric: '200gsm ring-spun cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Washed Black'], stock: 60, desc: 'Distorted signal-print on a relaxed ring-spun base. Screen-printed with water-based inks.' },
+        { title: 'Heavyweight Box Tee — Bone', cat: 'oversized-tees', priceUsd: 38, compareUsd: 45, fabric: '240gsm combed cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Bone', 'Charcoal'], stock: 40, desc: 'A drop-shoulder, boxy-cut heavyweight tee with a clean ribbed collar. Pre-shrunk and garment-dyed for a lived-in feel from day one.' },
+        { title: 'Nightshift Hoodie — Jet', cat: 'hoodies', priceUsd: 85, fabric: '480gsm brushed fleece', sizes: ['M', 'L', 'XL'], colors: ['Jet', 'Ash'], stock: 25, desc: 'Oversized 480gsm fleece with a double-layer hood, kangaroo pocket and raglan sleeves. Built for winter streets.' },
+        { title: 'Utility Cargo — Olive', cat: 'cargo-pants', priceUsd: 64, fabric: 'Ripstop cotton twill', sizes: ['30', '32', '34', '36'], colors: ['Olive', 'Black'], stock: 30, desc: 'Six-pocket ripstop cargo with adjustable hem straps and a relaxed tapered fit.' },
+        { title: 'Static Noise Graphic Tee', cat: 'graphic-tees', priceUsd: 34, fabric: '200gsm ring-spun cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Washed Black'], stock: 60, desc: 'Distorted signal-print on a relaxed ring-spun base. Screen-printed with water-based inks.' },
       ],
     },
     {
       store: 'Monogram Club',
       slug: 'monogram-club',
       legal: 'Hina Raza',
-      city: 'Lahore',
+      city: 'New York',
       status: 'APPROVED',
       commissionBps: null,
       products: [
-        { title: 'Signature Logo Tee — Ivory', cat: 'graphic-tees', priceRs: 1950, fabric: '190gsm cotton jersey', sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: ['Ivory', 'Slate'], stock: 80, desc: 'Embroidered chest monogram on a true-to-size jersey tee. The house staple.' },
-        { title: 'Campus Zip Hoodie — Navy', cat: 'hoodies', priceRs: 6400, compareRs: 7200, fabric: 'French terry', sizes: ['M', 'L', 'XL'], colors: ['Navy'], stock: 18, desc: 'Full-zip french terry hoodie with storm flaps and tonal hardware.' },
-        { title: 'Heritage Overshirt — Oatmeal', cat: 'jackets', priceRs: 5100, fabric: 'Cotton corduroy', sizes: ['S', 'M', 'L', 'XL'], colors: ['Oatmeal'], stock: 22, desc: 'Corduroy overshirt with dual chest pockets — a layering piece between seasons.' },
-        { title: 'Everyday Cap — Black', cat: 'accessories', priceRs: 1200, fabric: 'Brushed twill', sizes: ['OS'], colors: ['Black', 'Sand'], stock: 100, desc: 'Six-panel brushed twill cap with embroidered mark and adjustable strap.' },
+        { title: 'Signature Logo Tee — Ivory', cat: 'graphic-tees', priceUsd: 32, fabric: '190gsm cotton jersey', sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: ['Ivory', 'Slate'], stock: 80, desc: 'Embroidered chest monogram on a true-to-size jersey tee. The house staple.' },
+        { title: 'Campus Zip Hoodie — Navy', cat: 'hoodies', priceUsd: 92, compareUsd: 98, fabric: 'French terry', sizes: ['M', 'L', 'XL'], colors: ['Navy'], stock: 18, desc: 'Full-zip french terry hoodie with storm flaps and tonal hardware.' },
+        { title: 'Heritage Overshirt — Oatmeal', cat: 'jackets', priceUsd: 72, fabric: 'Cotton corduroy', sizes: ['S', 'M', 'L', 'XL'], colors: ['Oatmeal'], stock: 22, desc: 'Corduroy overshirt with dual chest pockets — a layering piece between seasons.' },
+        { title: 'Everyday Cap — Black', cat: 'accessories', priceUsd: 24, fabric: 'Brushed twill', sizes: ['OS'], colors: ['Black', 'Sand'], stock: 100, desc: 'Six-panel brushed twill cap with embroidered mark and adjustable strap.' },
       ],
     },
     {
       store: 'Third Floor',
       slug: 'third-floor',
       legal: 'Usman Tariq',
-      city: 'Islamabad',
+      city: 'Chicago',
       status: 'APPROVED',
       commissionBps: 1200,
       products: [
-        { title: 'Blank Slate Oversized Tee — Fog', cat: 'oversized-tees', priceRs: 2250, fabric: '230gsm cotton', sizes: ['M', 'L', 'XL'], colors: ['Fog', 'Jet', 'Moss'], stock: 55, desc: 'The perfect blank: slightly cropped body, wide sleeves, no print. Wear it loud or quiet.' },
-        { title: 'Cloudwear Hoodie — Dove', cat: 'hoodies', priceRs: 6800, fabric: 'Recycled cotton blend', sizes: ['S', 'M', 'L', 'XL'], colors: ['Dove'], stock: 12, desc: 'Buttery recycled-blend fleece, drop shoulders, hidden phone pocket inside the kangaroo.' },
-        { title: 'Wide-Leg Technical Pant', cat: 'cargo-pants', priceRs: 4800, fabric: '4-way stretch twill', sizes: ['S', 'M', 'L'], colors: ['Graphite'], stock: 26, desc: 'Fluid wide-leg silhouette in matte stretch twill with zip-back pockets.' },
+        { title: 'Blank Slate Oversized Tee — Fog', cat: 'oversized-tees', priceUsd: 36, fabric: '230gsm cotton', sizes: ['M', 'L', 'XL'], colors: ['Fog', 'Jet', 'Moss'], stock: 55, desc: 'The perfect blank: slightly cropped body, wide sleeves, no print. Wear it loud or quiet.' },
+        { title: 'Cloudwear Hoodie — Dove', cat: 'hoodies', priceUsd: 95, fabric: 'Recycled cotton blend', sizes: ['S', 'M', 'L', 'XL'], colors: ['Dove'], stock: 12, desc: 'Buttery recycled-blend fleece, drop shoulders, hidden phone pocket inside the kangaroo.' },
+        { title: 'Wide-Leg Technical Pant', cat: 'cargo-pants', priceUsd: 68, fabric: '4-way stretch twill', sizes: ['S', 'M', 'L'], colors: ['Graphite'], stock: 26, desc: 'Fluid wide-leg silhouette in matte stretch twill with zip-back pockets.' },
       ],
     },
     {
       store: 'Signal Weft',
       slug: 'signal-weft',
       legal: 'Zara Iqbal',
-      city: 'Rawalpindi',
+      city: 'Houston',
       status: 'PENDING', // awaiting admin review — used to exercise moderation queue
       commissionBps: null,
       products: [
-        { title: 'Grid Pattern Boxy Tee', cat: 'graphic-tees', priceRs: 2050, fabric: '210gsm cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Ecru'], stock: 35, desc: 'Engineered grid jacquard on a boxy template. Awaiting first-collection approval.' },
-        { title: 'Transit Jacket — Storm', cat: 'jackets', priceRs: 8900, fabric: 'Waxed cotton', sizes: ['M', 'L', 'XL'], colors: ['Storm', 'Black'], stock: 10, desc: 'Waxed cotton field jacket, storm-proof seams, interior media pocket.' },
+        { title: 'Grid Pattern Boxy Tee', cat: 'graphic-tees', priceUsd: 34, fabric: '210gsm cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Ecru'], stock: 35, desc: 'Engineered grid jacquard on a boxy template. Awaiting first-collection approval.' },
+        { title: 'Transit Jacket — Storm', cat: 'jackets', priceUsd: 120, fabric: 'Waxed cotton', sizes: ['M', 'L', 'XL'], colors: ['Storm', 'Black'], stock: 10, desc: 'Waxed cotton field jacket, storm-proof seams, interior media pocket.' },
       ],
     },
   ];
@@ -225,7 +226,7 @@ async function main() {
         name: v.legal + ' (dev fixture)',
         passwordHash: hash,
         role: 'VENDOR',
-        phone: `+92 33${vi} 400000${vi}`,
+        phone: `+1 323 555 400${vi}`,
         status: v.status === 'APPROVED' ? 'ACTIVE' : 'PENDING',
       },
     });
@@ -235,9 +236,9 @@ async function main() {
         storeName: v.store,
         slug: v.slug,
         legalName: v.legal,
-        phone: `+92 33${vi} 400000${vi}`,
+        phone: `+1 323 555 400${vi}`,
         description: `${v.store} — independent streetwear label from ${v.city}. Small batches, heavyweight fabrics. (Dev fixture content)`,
-        businessAddress: `Workshop 3, ${v.city}, Pakistan`,
+        businessAddress: `Unit 3, ${v.city}, USA`,
         cnicNumber: encryptSecret(`35${vi}101-${1000000 + vi}-1`),
         bankAccountTitle: `${v.legal} / ${v.store}`,
         iban: encryptSecret(`PK36SCBL000000${11111110 + vi}`),
@@ -277,7 +278,7 @@ async function main() {
     if (await prisma.product.findFirst({ where: { slug } })) slug = `${slugBase}-${crypto.randomBytes(2).toString('hex')}`;
     const hue = (p.title.length * 37) % 360;
     const imgFile = `${slug}.svg`;
-    fs.writeFileSync(path.join('public', 'products', imgFile), svgFor(p.title, 'TRAЕ dev placeholder', hue));
+    fs.writeFileSync(path.join('public', 'products', imgFile), svgFor(p.title, 'Diesel Dolls dev placeholder', hue));
     const product = await prisma.product.create({
       data: {
         vendorId,
@@ -287,8 +288,8 @@ async function main() {
         description: p.desc,
         fabric: p.fabric,
         brandLabel: undefined,
-        basePricePaisa: rupeesToPaisa(p.priceRs),
-        compareAtPaisa: p.compareRs ? rupeesToPaisa(p.compareRs) : null,
+        basePricePaisa: dollarsToCents(p.priceUsd),
+        compareAtPaisa: p.compareUsd ? dollarsToCents(p.compareUsd) : null,
         status,
         sizesCsv: p.sizes.join(','),
         colorsCsv: p.colors.join(','),

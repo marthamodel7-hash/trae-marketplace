@@ -3,7 +3,6 @@
 // Run after seed.ts: npx tsx prisma/seed-orders.ts
 import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
-import { rupeesToPaisa } from '../src/lib/money';
 import { postLedger, recordDeliveredSubOrder, resolveCommissionBps } from '../src/lib/finance-engine';
 import { formatOrderNo, formatVendorOrderNo, formatReturnNo } from '../src/lib/ids';
 
@@ -20,7 +19,7 @@ async function main() {
   const published = await prisma.product.findMany({ where: { status: 'PUBLISHED' }, include: { variants: true } });
 
   const addrSnap = (u: typeof sara) =>
-    JSON.stringify({ recipient: u.name, phone: u.phone, line1: 'House 12, Street 4, DHA Phase 5', city: 'Lahore', province: 'Punjab' });
+    JSON.stringify({ recipient: u.name, phone: u.phone, line1: '412 Sunset Blvd Apt 7', city: 'Los Angeles', state: 'California', postalCode: '90026' });
 
   const seqRow = await prisma.platformSetting.findUnique({ where: { key: 'order.sequence' } });
   let seq = seqRow ? Number(JSON.parse(seqRow.value)) || 1 : 1;
@@ -85,7 +84,7 @@ async function main() {
           commissionBps: bps,
         });
       }
-      const ship = itemsTotal >= rupeesToPaisa(5000) ? 0 : rupeesToPaisa(219);
+      const ship = itemsTotal >= 15000 ? 0 : 999; // free over $150, else $9.99
       shipping += ship;
       subData.push({ vendor, itemsTotal, ship });
     }
@@ -153,9 +152,9 @@ async function main() {
             deliveredAt,
             events: {
               create: [
-                { status: 'LABEL_CREATED', location: 'Lahore Hub', source: 'SANDBOX', occurredAt: order.placedAt },
+                { status: 'LABEL_CREATED', location: 'Los Angeles Hub', source: 'SANDBOX', occurredAt: order.placedAt },
                 { status: 'IN_TRANSIT', location: 'Central Line-Haul', source: 'SANDBOX', occurredAt: new Date(deliveredAt.getTime() - 864e5) },
-                { status: 'DELIVERED', location: 'DHA Phase 5, Lahore', source: 'SANDBOX', occurredAt: deliveredAt },
+                { status: 'DELIVERED', location: 'Sunset Blvd, Los Angeles, CA', source: 'SANDBOX', occurredAt: deliveredAt },
               ],
             },
           },
@@ -168,8 +167,8 @@ async function main() {
               amountDuePaisa: s.itemsTotal + s.ship,
               status: opts.paymentStatus === 'COLLECTED' ? 'RECONCILED' : 'AWAITING',
               amountCollectedPaisa: opts.paymentStatus === 'COLLECTED' ? s.itemsTotal + s.ship : null,
-              netRemittedPaisa: opts.paymentStatus === 'COLLECTED' ? s.itemsTotal + s.ship - rupeesToPaisa(150) : null,
-              courierDeductionPaisa: opts.paymentStatus === 'COLLECTED' ? rupeesToPaisa(150) : 0,
+              netRemittedPaisa: opts.paymentStatus === 'COLLECTED' ? s.itemsTotal + s.ship - 1500 : null,
+              courierDeductionPaisa: opts.paymentStatus === 'COLLECTED' ? 1500 : 0,
               remittedAt: opts.paymentStatus === 'COLLECTED' ? deliveredAt : null,
             },
           });

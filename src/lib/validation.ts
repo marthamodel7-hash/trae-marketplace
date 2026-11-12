@@ -5,6 +5,21 @@ export const pkPhone = z
   .trim()
   .regex(/^(\+92|0)(3\d{2}|[2-9]\d{2,3})-?\d{6,8}$/, 'Enter a valid Pakistani phone number (e.g. +92 300 1234567)');
 
+/** US phone: 10 digits, optional +1 country code and separators — e.g. +1 213 555 0147 */
+export const usPhone = z
+  .string()
+  .trim()
+  .regex(/^\+?1?[\s().-]*\d{3}[\s().-]*\d{3}[\s().-]*\d{4}$/, 'Enter a valid US phone number (e.g. +1 213 555 0147)');
+
+export const US_STATES = [
+  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia',
+  'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland',
+  'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire',
+  'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania',
+  'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington',
+  'West Virginia', 'Wisconsin', 'Wyoming',
+] as const;
+
 export const cnic = z
   .string()
   .trim()
@@ -20,7 +35,7 @@ export const password = z.string().min(10, 'Password must be at least 10 charact
 export const registerSchema = z.object({
   name: z.string().trim().min(2, 'Name is required').max(80),
   email: z.string().trim().toLowerCase().email(),
-  phone: pkPhone.optional().or(z.literal('')),
+  phone: usPhone.optional().or(z.literal('')),
   password,
 });
 
@@ -32,11 +47,11 @@ export const loginSchema = z.object({
 export const addressSchema = z.object({
   label: z.string().max(40).optional(),
   recipient: z.string().trim().min(2).max(80),
-  phone: pkPhone,
+  phone: usPhone,
   line1: z.string().trim().min(5).max(200),
   line2: z.string().trim().max(200).optional(),
   city: z.string().trim().min(2).max(60),
-  province: z.enum(['Punjab', 'Sindh', 'KPK', 'Balochistan', 'Islam Capital', 'Gilgit-Baltistan', 'Azad Kashmir']),
+  province: z.enum(US_STATES),
   postalCode: z.string().trim().max(10).optional(),
   isDefault: z.boolean().optional(),
 });
@@ -58,7 +73,7 @@ export const vendorApplicationSchema = z.object({
         title: z.string().trim().min(3).max(140),
         description: z.string().trim().min(20).max(5000),
         categoryId: z.string().min(1),
-        pricePaisa: z.number().int().min(10000, 'Minimum price Rs. 100').max(100_000_000),
+        pricePaisa: z.number().int().min(10000, 'Minimum price $100').max(100_000_000),
         fabric: z.string().trim().min(2).max(120),
         sizes: z.array(z.string().trim().min(1).max(10)).min(1),
         colors: z.array(z.string().trim().min(1).max(20)).min(1),
