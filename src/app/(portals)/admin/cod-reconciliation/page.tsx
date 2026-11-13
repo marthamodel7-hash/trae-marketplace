@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Prisma } from '@prisma/client';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { COD_STATUS } from '@/lib/enums';
 import { PageHeader, StatCard } from '@/components/layout/portal-shell';
 import { StatusPill, EmptyState } from '@/components/ui/primitives';
@@ -44,9 +44,9 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
       <PageHeader title="COD Reconciliation" body="Cash-on-delivery is NOT revenue until the courier remittance is reconciled. Deferred SALE/COMMISSION postings unlock on RECONCILED." />
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Awaiting reconciliation" value={formatPKR(awaitingAmt)} sub={`${(sumOf(COD_STATUS.AWAITING)?._count ?? 0) + (sumOf(COD_STATUS.COLLECTED)?._count ?? 0)} collections`} />
-        <StatCard label="Remitted & reconciled" value={formatPKR(reconciledAmt)} tone="up" sub={`${sumOf(COD_STATUS.RECONCILED)?._count ?? 0} collections`} />
-        <StatCard label="Disputed" value={formatPKR(sumOf(COD_STATUS.DISPUTED)?._sum.amountDuePaisa ?? 0)} tone="down" />
+        <StatCard label="Awaiting reconciliation" value={formatUSD(awaitingAmt)} sub={`${(sumOf(COD_STATUS.AWAITING)?._count ?? 0) + (sumOf(COD_STATUS.COLLECTED)?._count ?? 0)} collections`} />
+        <StatCard label="Remitted & reconciled" value={formatUSD(reconciledAmt)} tone="up" sub={`${sumOf(COD_STATUS.RECONCILED)?._count ?? 0} collections`} />
+        <StatCard label="Disputed" value={formatUSD(sumOf(COD_STATUS.DISPUTED)?._sum.amountDuePaisa ?? 0)} tone="down" />
         <StatCard label="Open batches" value={(reconciliations.filter((r) => r.status === 'OPEN' || r.status === 'DISPUTED').length).toString()} />
       </div>
 
@@ -68,35 +68,35 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
       <Toolbar>
         <div className="flex flex-wrap gap-2 text-xs">
           {[COD_STATUS.AWAITING, COD_STATUS.COLLECTED, COD_STATUS.REMITTED, COD_STATUS.DISPUTED, COD_STATUS.RECONCILED].map((s) => (
-            <Link key={s} href={`/admin/cod-reconciliation?status=${s}`} className={`rounded-full px-3 py-1 hairline transition-colors ${status === s ? 'bg-info/15 text-info' : 'text-muted hover:text-paper'}`}>
+            <Link key={s} href={`/admin/cod-reconciliation?status=${s}`} className={`rounded-none px-3 py-1 hairline transition-colors ${status === s ? 'bg-white/15 text-white' : 'text-white/60 hover:text-white'}`}>
               {s.toLowerCase()}
             </Link>
           ))}
-          <Link href="/admin/cod-reconciliation" className={`rounded-full px-3 py-1 hairline transition-colors ${!status ? 'bg-info/15 text-info' : 'text-muted hover:text-paper'}`}>
+          <Link href="/admin/cod-reconciliation" className={`rounded-none px-3 py-1 hairline transition-colors ${!status ? 'bg-white/15 text-white' : 'text-white/60 hover:text-white'}`}>
             open (non-reconciled)
           </Link>
         </div>
       </Toolbar>
 
       <section className="mb-8">
-        <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">Collections</p>
+        <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">Collections</p>
         {collections.length === 0 ? (
           <EmptyState title="No COD collections in this state" />
         ) : (
           <Table head={['Sub-order', 'Order', 'Vendor', 'Courier', 'Due', 'Collected', 'Net remitted', 'Status', 'Action']}>
             {collections.map((c) => (
               <Tr key={c.id}>
-                <Td className="text-xs text-paper">{c.shipment.vendorOrder.vendorOrderNo}</Td>
-                <Td><Link href={`/admin/orders/${c.shipment.vendorOrder.order.id}`} className="font-mono text-xs text-info hover:underline">{c.shipment.vendorOrder.order.orderNo}</Link></Td>
+                <Td className="text-xs text-white">{c.shipment.vendorOrder.vendorOrderNo}</Td>
+                <Td><Link href={`/admin/orders/${c.shipment.vendorOrder.order.id}`} className="font-mono text-xs text-white hover:underline">{c.shipment.vendorOrder.order.orderNo}</Link></Td>
                 <Td className="text-xs">{c.shipment.vendorOrder.vendor.storeName}</Td>
                 <Td className="text-xs">{c.shipment.provider?.code ?? '—'}</Td>
-                <Td className="tabular-nums">{formatPKR(c.amountDuePaisa)}</Td>
-                <Td className="tabular-nums">{c.amountCollectedPaisa != null ? formatPKR(c.amountCollectedPaisa) : <span className="text-warning">not collected</span>}</Td>
-                <Td className="tabular-nums">{c.netRemittedPaisa != null ? formatPKR(c.netRemittedPaisa) : '—'}</Td>
+                <Td className="tabular-nums">{formatUSD(c.amountDuePaisa)}</Td>
+                <Td className="tabular-nums">{c.amountCollectedPaisa != null ? formatUSD(c.amountCollectedPaisa) : <span className="text-warning">not collected</span>}</Td>
+                <Td className="tabular-nums">{c.netRemittedPaisa != null ? formatUSD(c.netRemittedPaisa) : '—'}</Td>
                 <Td><StatusPill status={c.status} /></Td>
                 <Td>
                   {c.status === COD_STATUS.AWAITING && (
-                    <AdminActionForm action="/api/admin/cod/collect" label="Record collection" variant="secondary" payload={{ shipmentId: c.shipmentId, courierCode: c.shipment.provider?.code ?? 'SANDBOX' }} modalTitle="Record courier collection" fields={[{ kind: 'number', name: 'collectedRupees', label: 'Collected (Rs)', required: true }, { kind: 'number', name: 'deductionRupees', label: 'Courier fee deduction (Rs)', required: true, min: 0 }]} />
+                    <AdminActionForm action="/api/admin/cod/collect" label="Record collection" variant="secondary" payload={{ shipmentId: c.shipmentId, courierCode: c.shipment.provider?.code ?? 'SANDBOX' }} modalTitle="Record courier collection" fields={[{ kind: 'number', name: 'collectedRupees', label: 'Collected ($)', required: true }, { kind: 'number', name: 'deductionRupees', label: 'Courier fee deduction ($)', required: true, min: 0 }]} />
                   )}
                   {c.reconciliation && <span className="text-xs text-success">batch {c.reconciliation.courierCode}</span>}
                 </Td>
@@ -107,18 +107,18 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
       </section>
 
       <section>
-        <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">Reconciliation batches (variance)</p>
+        <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">Reconciliation batches (variance)</p>
         {reconciliations.length === 0 ? (
-          <p className="text-sm text-muted">No batches reconciled yet.</p>
+          <p className="text-sm text-white/60">No batches reconciled yet.</p>
         ) : (
           <Table head={['Period', 'Courier', 'Expected', 'Received', 'Variance', 'Status', 'Note']}>
             {reconciliations.map((r) => (
               <Tr key={r.id}>
                 <Td className="tabular-nums">{r.period}</Td>
                 <Td>{r.courierCode}</Td>
-                <Td className="tabular-nums">{formatPKR(r.expectedPaisa)}</Td>
-                <Td className="tabular-nums">{formatPKR(r.receivedPaisa)}</Td>
-                <Td className={`tabular-nums ${r.variancePaisa === 0 ? 'text-success' : 'text-danger'}`}>{r.variancePaisa === 0 ? 'balanced' : `${r.variancePaisa > 0 ? '+' : '−'} ${formatPKR(Math.abs(r.variancePaisa))}`}</Td>
+                <Td className="tabular-nums">{formatUSD(r.expectedPaisa)}</Td>
+                <Td className="tabular-nums">{formatUSD(r.receivedPaisa)}</Td>
+                <Td className={`tabular-nums ${r.variancePaisa === 0 ? 'text-success' : 'text-danger'}`}>{r.variancePaisa === 0 ? 'balanced' : `${r.variancePaisa > 0 ? '+' : '−'} ${formatUSD(Math.abs(r.variancePaisa))}`}</Td>
                 <Td><StatusPill status={r.status} /></Td>
                 <Td className="max-w-48 truncate text-xs">{r.note ?? '—'}</Td>
               </Tr>

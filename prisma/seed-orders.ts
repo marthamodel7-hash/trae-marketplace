@@ -216,9 +216,9 @@ async function main() {
   }
   const payoutAmt = 150000;
   const pr = await prisma.payoutRequest.create({
-    data: { vendorId: v2.id, amountPaisa: payoutAmt, status: 'COMPLETED', bankReference: 'HBL-TRF-99887766 (dev fixture)', createdAt: new Date(Date.now() - 9 * 864e5), decidedBy: 'admin', completedAt: new Date(Date.now() - 8 * 864e5) },
+    data: { vendorId: v2.id, amountPaisa: payoutAmt, status: 'COMPLETED', bankReference: 'ACH-TRF-99887766 (dev fixture)', createdAt: new Date(Date.now() - 9 * 864e5), decidedBy: 'admin', completedAt: new Date(Date.now() - 8 * 864e5) },
   });
-  await postLedger(prisma, { vendorId: v2.id, entryType: 'PAYOUT', amountPaisa: -payoutAmt, description: 'Payout completed — HBL-TRF-99887766 (dev fixture)', payoutRequestId: pr.id, settled: true });
+  await postLedger(prisma, { vendorId: v2.id, entryType: 'PAYOUT', amountPaisa: -payoutAmt, description: 'Payout completed — ACH-TRF-99887766 (dev fixture)', payoutRequestId: pr.id, settled: true });
 
   // 3) Bank transfer order awaiting admin verification
   await createOrder({

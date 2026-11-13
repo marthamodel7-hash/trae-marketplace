@@ -73,7 +73,7 @@ export function ProfileEditForm({ initialName, initialPhone }: { initialName: st
         <Input value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
       <Field label="Phone (optional)">
-        <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+92 3XX XXXXXXX" />
+        <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 (XXX) XXX-XXXX" />
       </Field>
       <div className="flex justify-end">
         <Button type="submit" size="sm" loading={busy}>

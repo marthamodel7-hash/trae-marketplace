@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Prisma } from '@prisma/client';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PAYMENT_METHOD, PAYMENT_STATUS } from '@/lib/enums';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { StatusPill, Badge, EmptyState } from '@/components/ui/primitives';
@@ -47,14 +47,14 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       <Toolbar>
         <div className="flex gap-2 text-xs">
           {[PAYMENT_STATUS.AWAITING_VERIFICATION, 'VERIFIED', 'REJECTED', ''].map((s) => (
-            <Link key={s || 'all'} href={`/admin/payments${s ? `?status=${s}` : '?status='}`} className={`rounded-full px-3 py-1 hairline transition-colors ${status === s ? 'bg-info/15 text-info' : 'text-muted hover:text-paper'}`}>
+            <Link key={s || 'all'} href={`/admin/payments${s ? `?status=${s}` : '?status='}`} className={`rounded-none px-3 py-1 hairline transition-colors ${status === s ? 'bg-white/15 text-white' : 'text-white/60 hover:text-white'}`}>
               {s ? s.replace(/_/g, ' ') : 'All'}
             </Link>
           ))}
         </div>
         <form className="ml-auto" method="get">
           <input type="hidden" name="status" value={status} />
-          <select name="method" defaultValue={method} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <select name="method" defaultValue={method} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">All methods</option>
             {Object.values(PAYMENT_METHOD).map((m) => <option key={m} value={m}>{m.replace('_', ' ')}</option>)}
           </select>
@@ -62,7 +62,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       </Toolbar>
 
       {status === PAYMENT_STATUS.AWAITING_VERIFICATION && payments.length > 0 && (
-        <p className="mb-4 rounded-lg bg-warning/10 px-4 py-2.5 text-xs text-warning">
+        <p className="mb-4 rounded-none bg-warning/10 px-4 py-2.5 text-xs text-warning">
           Verify only after matching the customer reference against the bank statement. Rejecting returns the payment to the customer for resubmission.
         </p>
       )}
@@ -75,21 +75,21 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
             const sandbox = pm.method === PAYMENT_METHOD.CARD || pm.attempts.some((a) => a.provider.startsWith('SANDBOX'));
             const isBank = pm.method === PAYMENT_METHOD.BANK_TRANSFER;
             return (
-              <Tr key={pm.id} className={focus === pm.id ? 'bg-info/[0.06]' : undefined}>
+              <Tr key={pm.id} className={focus === pm.id ? 'bg-white/[0.06]' : undefined}>
                 <Td>
-                  <Link href={`/admin/orders/${pm.orderId}`} className="font-mono text-sm text-paper hover:underline">{pm.order.orderNo}</Link>
+                  <Link href={`/admin/orders/${pm.orderId}`} className="font-mono text-sm text-white hover:underline">{pm.order.orderNo}</Link>
                 </Td>
                 <Td>
-                  <div className="text-sm text-paper">{pm.order.user.name}</div>
-                  <div className="text-xs text-faint">{pm.order.user.email}</div>
+                  <div className="text-sm text-white">{pm.order.user.name}</div>
+                  <div className="text-xs text-white/40">{pm.order.user.email}</div>
                 </Td>
                 <Td>
                   <span className="text-xs">{pm.method.replace('_', ' ')}</span>
                   {sandbox && <Badge tone="warning" className="ml-2">SANDBOX</Badge>}
                 </Td>
-                <Td className="tabular-nums">{formatPKR(pm.amountPaisa)}</Td>
+                <Td className="tabular-nums">{formatUSD(pm.amountPaisa)}</Td>
                 <Td className="max-w-40 truncate font-mono text-xs">{pm.reference ?? '—'}</Td>
-                <Td>{pm.proofKey ? <DocViewer kind="payment" id={pm.id} fileName={`proof-${pm.order.orderNo}`} mime="image/png" /> : <span className="text-xs text-faint">{sandbox ? 'gateway (sandbox)' : 'none'}</span>}</Td>
+                <Td>{pm.proofKey ? <DocViewer kind="payment" id={pm.id} fileName={`proof-${pm.order.orderNo}`} mime="image/png" /> : <span className="text-xs text-white/40">{sandbox ? 'gateway (sandbox)' : 'none'}</span>}</Td>
                 <Td><StatusPill status={pm.status} /></Td>
                 <Td>
                   {pm.status === PAYMENT_STATUS.AWAITING_VERIFICATION && (
@@ -114,13 +114,13 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       )}
 
       {paged.pages > 1 && (
-        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
+        <div className="mt-4 flex items-center gap-3 text-sm text-white/60">
           <span>Page {paged.page} / {paged.pages} · {total}</span>
-          {paged.page > 1 && <Link href={`/admin/payments?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-info hover:underline">← Prev</Link>}
-          {paged.page < paged.pages && <Link href={`/admin/payments?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-info hover:underline">Next →</Link>}
+          {paged.page > 1 && <Link href={`/admin/payments?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-white hover:underline">← Prev</Link>}
+          {paged.page < paged.pages && <Link href={`/admin/payments?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-white hover:underline">Next →</Link>}
         </div>
       )}
-      <p className="mt-4 text-[11px] text-faint">COD payments are reconciled in the COD desk, not here. Card gateway is sandbox-only until onboarding completes.</p>
+      <p className="mt-4 text-xs text-white/40">COD payments are reconciled in the COD desk, not here. Card gateway is sandbox-only until onboarding completes.</p>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
 import { decryptSecret } from '@/lib/crypto';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { StatusPill, Badge } from '@/components/ui/primitives';
 import { AdminActionForm } from '../../../_components/action-form';
@@ -14,8 +14,8 @@ export const dynamic = 'force-dynamic';
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex justify-between gap-4 border-b border-white/5 py-2 text-sm">
-      <span className="text-faint">{label}</span>
-      <span className="text-right text-paper">{children}</span>
+      <span className="text-white/40">{label}</span>
+      <span className="text-right text-white">{children}</span>
     </div>
   );
 }
@@ -60,7 +60,7 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
   return (
     <div>
       <div className="mb-4">
-        <Link href="/admin/vendors/applications" className="text-xs text-info hover:underline">← All applications</Link>
+        <Link href="/admin/vendors/applications" className="text-xs text-white hover:underline">← All applications</Link>
       </div>
       <PageHeader
         title={app.vendor.storeName}
@@ -77,27 +77,27 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-card hairline bg-ink-900/70 p-5">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">Business & identity <span className="text-danger">(decrypted — admin only)</span></p>
+        <section className="rounded-card hairline bg-black/70 p-5">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">Business & identity <span className="text-danger">(decrypted — admin only)</span></p>
           <Row label="Legal name">{app.vendor.legalName}</Row>
           <Row label="Store name">{app.vendor.storeName}</Row>
           <Row label="Slug">{app.vendor.slug}</Row>
           <Row label="Applicant email">{app.vendor.user.email}</Row>
           <Row label="Phone">{app.vendor.phone}</Row>
-          <Row label="CNIC">{cnic}</Row>
+          <Row label="Tax ID">{cnic}</Row>
           <Row label="Business address">{app.vendor.businessAddress ?? '—'}</Row>
           <Row label="Description">
-            <span className="max-w-xs text-right text-xs text-muted">{(submitted.description as string) ?? app.vendor.description ?? '—'}</span>
+            <span className="max-w-xs text-right text-xs text-white/60">{(submitted.description as string) ?? app.vendor.description ?? '—'}</span>
           </Row>
         </section>
 
-        <section className="rounded-card hairline bg-ink-900/70 p-5">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">Bank & settlement <span className="text-danger">(decrypted — admin only)</span></p>
+        <section className="rounded-card hairline bg-black/70 p-5">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">Bank & settlement <span className="text-danger">(decrypted — admin only)</span></p>
           <Row label="Account title">{app.vendor.bankAccountTitle ?? '—'}</Row>
           <Row label="Bank">{app.vendor.bankName ?? '—'}</Row>
-          <Row label="IBAN">{iban}</Row>
+          <Row label="Bank account (ACH)">{iban}</Row>
 
-          <p className="mb-2 mt-6 text-[11px] uppercase tracking-[0.14em] text-faint">Documents ({app.vendor.documents.length})</p>
+          <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-widestst text-white/40">Documents ({app.vendor.documents.length})</p>
           {app.vendor.documents.length === 0 ? (
             <p className="text-sm text-warning">No documents uploaded. Required before approval if configured in Settings.</p>
           ) : (
@@ -113,22 +113,22 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
         </section>
       </div>
 
-      <section className="mt-6 rounded-card hairline bg-ink-900/70 p-5">
+      <section className="mt-6 rounded-card hairline bg-black/70 p-5">
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-faint">Product moderation ({products.length}) — independent of vendor approval</p>
-          <span className="text-xs text-faint">Approving the vendor does not publish these.</span>
+          <p className="text-xs font-bold uppercase tracking-widestst text-white/40">Product moderation ({products.length}) — independent of vendor approval</p>
+          <span className="text-xs text-white/40">Approving the vendor does not publish these.</span>
         </div>
         {products.length === 0 ? (
-          <p className="text-sm text-muted">No products submitted with this application.</p>
+          <p className="text-sm text-white/60">No products submitted with this application.</p>
         ) : (
           <div className="space-y-3">
             {products.map((p) => (
-              <div key={p.id} className="flex flex-wrap items-center gap-4 rounded-lg bg-ink-800/50 p-3">
-                {p.images[0] ? <img src={p.images[0].url} alt="" className="size-14 shrink-0 rounded object-cover hairline aspect-[4/5]" /> : <div className="size-14 shrink-0 rounded bg-ink-700" />}
+              <div key={p.id} className="flex flex-wrap items-center gap-4 rounded-none bg-black p-3">
+                {p.images[0] ? <img src={p.images[0].url} alt="" className="size-14 shrink-0 rounded object-cover hairline aspect-[4/5]" /> : <div className="size-14 shrink-0 rounded bg-black" />}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm text-paper">{p.title}</p>
-                  <p className="text-xs text-muted">{formatPKR(p.basePricePaisa)} · {p.sizesCsv} · {p.colorsCsv}</p>
-                  <p className="text-[11px] text-faint">{p.variants.length} variant(s) · stock {p.variants.reduce((a, v) => a + v.stock, 0)}</p>
+                  <p className="truncate text-sm text-white">{p.title}</p>
+                  <p className="text-xs text-white/60">{formatUSD(p.basePricePaisa)} · {p.sizesCsv} · {p.colorsCsv}</p>
+                  <p className="text-xs text-white/40">{p.variants.length} variant(s) · stock {p.variants.reduce((a, v) => a + v.stock, 0)}</p>
                 </div>
                 <StatusPill status={p.status} />
                 {p.status === 'PENDING' ? (
@@ -138,7 +138,7 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
                     <AdminActionForm action={`/api/admin/application-products/${p.id}`} label="Corrections" payload={{ decision: 'REQUEST_CORRECTIONS' }} modalTitle="Request corrections" fields={[{ kind: 'textarea', name: 'reason', label: 'Note', required: true }]} />
                   </div>
                 ) : (
-                  p.rejectionReason ? <span className="max-w-52 text-right text-[11px] text-danger">{p.rejectionReason}</span> : null
+                  p.rejectionReason ? <span className="max-w-52 text-right text-xs text-danger">{p.rejectionReason}</span> : null
                 )}
               </div>
             ))}
@@ -147,20 +147,20 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
       </section>
 
       {app.reviews.length > 0 && (
-        <section className="mt-6 rounded-card hairline bg-ink-900/70 p-5">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">Decision history</p>
+        <section className="mt-6 rounded-card hairline bg-black/70 p-5">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">Decision history</p>
           <div className="space-y-2">
             {app.reviews.map((r) => (
               <div key={r.id} className="flex items-center justify-between text-sm">
-                <span className="flex items-center gap-2"><StatusPill status={r.action} /> {r.reason && <span className="text-muted">— {r.reason}</span>}</span>
-                <span className="text-xs text-faint">{r.createdAt.toISOString().slice(0, 16).replace('T', ' ')}</span>
+                <span className="flex items-center gap-2"><StatusPill status={r.action} /> {r.reason && <span className="text-white/60">— {r.reason}</span>}</span>
+                <span className="text-xs text-white/40">{r.createdAt.toISOString().slice(0, 16).replace('T', ' ')}</span>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      <p className="mt-6 text-[11px] text-faint">Viewer: {admin.email}. All decisions on this page are audit-logged with your IP.</p>
+      <p className="mt-6 text-xs text-white/40">Viewer: {admin.email}. All decisions on this page are audit-logged with your IP.</p>
     </div>
   );
 }

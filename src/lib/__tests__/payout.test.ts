@@ -115,8 +115,8 @@ describe('payout lifecycle', () => {
     await authorizePayout(admin.id, payout.id);
 
     const results = await racePayoutWrites([
-      () => completePayout(admin.id, payout.id, 'HBL-FIRST-1111'),
-      () => completePayout(admin.id, payout.id, 'HBL-SECOND-2222'),
+      () => completePayout(admin.id, payout.id, 'ACH-FIRST-1111'),
+      () => completePayout(admin.id, payout.id, 'ACH-SECOND-2222'),
     ]);
     expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
     expect(results.filter((result) => result.status === 'rejected')).toMatchObject([
@@ -124,9 +124,9 @@ describe('payout lifecycle', () => {
     ]);
     const completed = await prisma.payoutRequest.findUniqueOrThrow({ where: { id: payout.id } });
     expect(completed.status).toBe(PAYOUT_STATUS.COMPLETED);
-    expect(completed.bankReference).toBe(results[0].status === 'fulfilled' ? 'HBL-FIRST-1111' : 'HBL-SECOND-2222');
+    expect(completed.bankReference).toBe(results[0].status === 'fulfilled' ? 'ACH-FIRST-1111' : 'ACH-SECOND-2222');
 
-    await expect(completePayout(admin.id, payout.id, 'HBL-RETRY-3333')).rejects.toMatchObject({
+    await expect(completePayout(admin.id, payout.id, 'ACH-RETRY-3333')).rejects.toMatchObject({
       status: 422, code: 'ILLEGAL_STATE',
     });
     expect(await prisma.payoutRequest.findUniqueOrThrow({ where: { id: payout.id } })).toEqual(completed);
@@ -147,7 +147,7 @@ describe('payout lifecycle', () => {
     const payout = await requestPayout(user.id, 90_000);
 
     // ordering is enforced
-    await expect(completePayout(admin.id, payout.id, 'HBL-1')).rejects.toMatchObject({ status: 422 });
+    await expect(completePayout(admin.id, payout.id, 'ACH-1')).rejects.toMatchObject({ status: 422 });
 
     // non-admin cannot authorize
     await expect(authorizePayout(user.id, payout.id)).rejects.toMatchObject({ status: 403 });
@@ -166,10 +166,10 @@ describe('payout lifecycle', () => {
     });
     await expect(completePayout(admin.id, payout.id, '   ')).rejects.toMatchObject({ status: 400 });
 
-    await completePayout(admin.id, payout.id, 'HBL-TRX-556677');
+    await completePayout(admin.id, payout.id, 'ACH-TRX-556677');
     const done = await prisma.payoutRequest.findUniqueOrThrow({ where: { id: payout.id } });
     expect(done.status).toBe(PAYOUT_STATUS.COMPLETED);
-    expect(done.bankReference).toBe('HBL-TRX-556677');
+    expect(done.bankReference).toBe('ACH-TRX-556677');
 
     const debit = await prisma.ledgerEntry.findFirstOrThrow({ where: { payoutRequestId: payout.id } });
     expect(debit.entryType).toBe(LEDGER_TYPE.PAYOUT);
@@ -185,7 +185,7 @@ describe('payout lifecycle', () => {
     // vendor is notified with a MASKED reference only
     const note = await prisma.notification.findFirstOrThrow({ where: { userId: user.id, type: 'PAYOUT_COMPLETED' } });
     expect(note.body).toContain('••••6677');
-    expect(note.body).not.toContain('HBL-TRX-556677');
+    expect(note.body).not.toContain('ACH-TRX-556677');
   });
 
   it('rejectPayout closes REQUESTED requests and notifies the vendor', async () => {

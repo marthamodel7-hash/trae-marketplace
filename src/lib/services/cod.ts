@@ -5,7 +5,7 @@ import { ApiError } from '../api';
 import { COD_STATUS, PAYMENT_METHOD, PAYMENT_STATUS, ROLE } from '../enums';
 import { recordAudit } from '../audit';
 import { recordDeliveredSubOrder } from '../finance-engine';
-import { formatPKR } from '../money';
+import { formatUSD } from '../money';
 import { notifyAdmins, requireAdminUser } from './fulfillment';
 
 /**
@@ -45,7 +45,7 @@ export async function recordCollection(
   const net = collectedPaisa - deductionPaisa;
   if (net < 0) throw new ApiError(422, 'Courier deduction exceeds collected amount.', 'VALIDATION');
   if (collectedPaisa > cod.amountDuePaisa) {
-    throw new ApiError(422, `Collected amount exceeds the due ${formatPKR(cod.amountDuePaisa)}.`, 'OVER_COLLECTED');
+    throw new ApiError(422, `Collected amount exceeds the due ${formatUSD(cod.amountDuePaisa)}.`, 'OVER_COLLECTED');
   }
   const short = collectedPaisa < cod.amountDuePaisa;
   const status = short ? COD_STATUS.COLLECTED : COD_STATUS.REMITTED;
@@ -87,7 +87,7 @@ export async function recordCollection(
     await notifyAdmins(prisma, {
       type: 'COD_SHORT',
       title: 'COD short collection',
-      body: `${courierCode} collected ${formatPKR(collectedPaisa)} of ${formatPKR(cod.amountDuePaisa)} due for shipment ${shipment.trackingCode ?? shipment.id} (short ${formatPKR(cod.amountDuePaisa - collectedPaisa)}).`,
+      body: `${courierCode} collected ${formatUSD(collectedPaisa)} of ${formatUSD(cod.amountDuePaisa)} due for shipment ${shipment.trackingCode ?? shipment.id} (short ${formatUSD(cod.amountDuePaisa - collectedPaisa)}).`,
       link: '/admin/cod',
     });
   }
@@ -179,7 +179,7 @@ export async function reconcile(
     await notifyAdmins(prisma, {
       type: 'COD_DISPUTED',
       title: 'COD reconciliation variance',
-      body: `Batch ${result.reconciliation.id} (${[...courierCodes][0]}, ${collections.length} collections): expected ${formatPKR(expectedTotal)}, received ${formatPKR(receivedPaisa)} — variance ${formatPKR(Math.abs(variancePaisa))} ${variancePaisa > 0 ? 'short' : 'over'}. Marked DISPUTED.`,
+      body: `Batch ${result.reconciliation.id} (${[...courierCodes][0]}, ${collections.length} collections): expected ${formatUSD(expectedTotal)}, received ${formatUSD(receivedPaisa)} — variance ${formatUSD(Math.abs(variancePaisa))} ${variancePaisa > 0 ? 'short' : 'over'}. Marked DISPUTED.`,
       link: `/admin/cod/${result.reconciliation.id}`,
     });
   }

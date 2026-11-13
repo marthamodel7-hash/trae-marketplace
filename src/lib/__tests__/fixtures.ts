@@ -153,8 +153,8 @@ export async function makeOrder(opts: MakeOrderOpts) {
         recipient: 'Test Buyer',
         phone: '0300-2222222',
         line1: 'Street 1, Block B',
-        city: opts.city ?? 'Lahore',
-        province: 'Punjab',
+        city: opts.city ?? 'Los Angeles',
+        province: 'California',
       }),
       paymentMethod,
       paymentStatus: paymentMethod === PAYMENT_METHOD.COD ? 'UNPAID' : 'PAID',
@@ -241,7 +241,7 @@ export async function makeOrder(opts: MakeOrderOpts) {
 /** Sandbox courier with seeded zones, mirroring prisma/seed.ts pricing. */
 export async function seedCourier(opts: { rates?: Record<string, number>; noRates?: boolean; extraServices?: { code: string; base: number; perKg: number; eta: number }[] } = {}) {
   const rupees = (r: number) => r * 100;
-  const zones = opts.rates ?? { Karachi: rupees(199), Lahore: rupees(219), Islamabad: rupees(229), ALL: rupees(249) };
+  const zones = opts.rates ?? { 'New York': rupees(199), 'Los Angeles': rupees(219), Houston: rupees(229), ALL: rupees(249) };
   const services = [
     {
       code: 'standard',

@@ -22,13 +22,13 @@ export default async function CouriersPage() {
     <div>
       <PageHeader
         title="Courier Registry"
-        body="Add or toggle courier providers. A provider only functions when its adapter is registered and credentials exist in src/lib/courier.ts — otherwise it stays honestly disabled."
-        actions={<Link href="/admin/shipping" className="rounded-full bg-info/15 px-4 py-2 text-sm text-info hover:bg-info/25">Rates & shipments →</Link>}
+        body="Add or toggle courier provide$A provider only functions when its adapter is registered and credentials exist in src/lib/courier.ts — otherwise it stays honestly disabled."
+        actions={<Link href="/admin/shipping" className="rounded-none bg-white/15 px-4 py-2 text-sm text-white hover:bg-white/25">Rates & shipments →</Link>}
       />
 
-      <div className="mb-6 rounded-card hairline bg-ink-900/70 p-5">
-        <p className="mb-1 text-[11px] uppercase tracking-[0.14em] text-faint">Registered adapters</p>
-        <p className="mb-4 text-sm text-muted">
+      <div className="mb-6 rounded-card hairline bg-black/70 p-5">
+        <p className="mb-1 text-xs font-bold uppercase tracking-widestst text-white/40">Registered adapters</p>
+        <p className="mb-4 text-sm text-white/60">
           Only these codes have a working adapter right now: {registered.map((r) => <Badge key={r} tone={r === 'SANDBOX' ? 'warning' : 'info'} className="mx-1">{r}</Badge>)}
         </p>
         <AdminActionForm
@@ -54,10 +54,10 @@ export default async function CouriersPage() {
             const c = cfg(p.config);
             return (
               <Tr key={p.id}>
-                <Td className="font-mono text-paper">{p.code}</Td>
+                <Td className="font-mono text-white">{p.code}</Td>
                 <Td>{p.name}</Td>
                 <Td>{adapterOk ? <Badge tone="success">registered</Badge> : <Badge tone="danger">not configured</Badge>}</Td>
-                <Td>{c.sandbox ? <Badge tone="warning">sandbox</Badge> : <span className="text-xs text-faint">no</span>}</Td>
+                <Td>{c.sandbox ? <Badge tone="warning">sandbox</Badge> : <span className="text-xs text-white/40">no</span>}</Td>
                 <Td className="tabular-nums">{p._count.services}</Td>
                 <Td className="tabular-nums">{p._count.shipments}</Td>
                 <Td><StatusPill status={p.active ? 'ACTIVE' : 'PENDING'} /></Td>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PRODUCT_STATUS } from '@/lib/enums';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { StatusPill, EmptyState } from '@/components/ui/primitives';
@@ -39,15 +39,15 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
 
   return (
     <div>
-      <PageHeader title="Products" body="Catalog across all vendors. Publish/reject pending items in Product Review; archive live ones here." actions={<Link href="/admin/products/review" className="rounded-full bg-info/15 px-4 py-2 text-sm text-info hover:bg-info/25">Review queue →</Link>} />
+      <PageHeader title="Products" body="Catalog across all vendo$Publish/reject pending items in Product Review; archive live ones here." actions={<Link href="/admin/products/review" className="rounded-none bg-white/15 px-4 py-2 text-sm text-white hover:bg-white/25">Review queue →</Link>} />
       <Toolbar>
         <form className="flex flex-wrap gap-2" method="get">
-          <input name="q" defaultValue={q} placeholder="Search title…" className="w-56 rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper placeholder:text-faint focus:outline-none" />
-          <select name="status" defaultValue={status} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <input name="q" defaultValue={q} placeholder="Search title…" className="w-56 rounded-none bg-black hairline px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none" />
+          <select name="status" defaultValue={status} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">All statuses</option>
             {Object.values(PRODUCT_STATUS).map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
-          <button type="submit" className="rounded-lg bg-info/15 px-4 py-2 text-sm text-info hover:bg-info/25">Filter</button>
+          <button type="submit" className="rounded-none bg-white/15 px-4 py-2 text-sm text-white hover:bg-white/25">Filter</button>
         </form>
       </Toolbar>
 
@@ -57,10 +57,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <Table head={['Title', 'Vendor', 'Category', 'Price', 'Status', 'Variants', 'Actions']}>
           {products.map((p) => (
             <Tr key={p.id}>
-              <Td><Link href={`/products/${p.slug}`} className="text-paper hover:underline">{p.title}</Link></Td>
-              <Td><Link href={`/admin/vendors/${p.vendor.id}`} className="text-muted hover:text-paper hover:underline">{p.vendor.storeName}</Link></Td>
+              <Td><Link href={`/products/${p.slug}`} className="text-white hover:underline">{p.title}</Link></Td>
+              <Td><Link href={`/admin/vendors/${p.vendor.id}`} className="text-white/60 hover:text-white hover:underline">{p.vendor.storeName}</Link></Td>
               <Td className="text-xs">{p.category.name}</Td>
-              <Td className="tabular-nums">{formatPKR(p.basePricePaisa)}</Td>
+              <Td className="tabular-nums">{formatUSD(p.basePricePaisa)}</Td>
               <Td><StatusPill status={p.status} /></Td>
               <Td className="tabular-nums">{p._count.variants}</Td>
               <Td>
@@ -79,10 +79,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       )}
 
       {paged.pages > 1 && (
-        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
+        <div className="mt-4 flex items-center gap-3 text-sm text-white/60">
           <span>Page {paged.page} / {paged.pages} · {total}</span>
-          {paged.page > 1 && <Link href={`/admin/products?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-info hover:underline">← Prev</Link>}
-          {paged.page < paged.pages && <Link href={`/admin/products?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-info hover:underline">Next →</Link>}
+          {paged.page > 1 && <Link href={`/admin/products?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-white hover:underline">← Prev</Link>}
+          {paged.page < paged.pages && <Link href={`/admin/products?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-white hover:underline">Next →</Link>}
         </div>
       )}
     </div>

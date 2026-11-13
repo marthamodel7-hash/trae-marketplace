@@ -139,7 +139,7 @@ export const shipmentBookingSchema = z.object({
 });
 
 export const payoutRequestSchema = z.object({
-  amountPaisa: z.number().int().min(10000, 'Minimum payout is Rs. 100'),
+  amountPaisa: z.number().int().min(10000, 'Minimum payout is $100'),
   note: z.string().trim().max(500).optional(),
 });
 
@@ -156,7 +156,7 @@ export type StoreSettingsInput = z.infer<typeof storeSettingsSchema>;
 export const bankChangeSchema = z.object({
   accountTitle: z.string().trim().min(2).max(100),
   bankName: z.string().trim().min(2).max(80),
-  iban: z.string().trim().regex(/^PK\d{2}[A-Z]{4}\d{16}$/i, 'Enter a valid IBAN'),
+  iban: z.string().trim().regex(/^[0-9A-Za-z][0-9A-Za-z\s-]{7,33}$/, 'Enter a valid bank routing + account number (8–34 characters)'),
 });
 
 export const supportTicketSchema = z.object({

@@ -6,11 +6,11 @@ import { prisma, seedCourier, wipe } from './fixtures';
 describe('shipping.quote', () => {
   beforeEach(async () => {
     await wipe();
-    await seedCourier(); // zones: Karachi 19900, Lahore 21900, Islamabad 22900, ALL 24900; express ALL 34900
+    await seedCourier(); // zones: New York 19900, Los Angeles 21900, Houston 22900, ALL 24900; express ALL 34900
   });
 
   it('uses the exact zone rate for the city', async () => {
-    const q = await quote({ city: 'Lahore', itemsTotalPaisa: 100_000, weightGrams: 400 });
+    const q = await quote({ city: 'Los Angeles', itemsTotalPaisa: 100_000, weightGrams: 400 });
     expect(q).toMatchObject({ serviceCode: 'standard', ratePaisa: 21_900, providerCode: 'SANDBOX', etaDays: 3, sandbox: true });
   });
 
@@ -28,19 +28,19 @@ describe('shipping.quote', () => {
 
   it('returns rate 0 above the platform free-shipping threshold but still reports the service', async () => {
     // default FREE_SHIPPING_OVER_PAISA = 500000 (Rs 5,000)
-    const q = await quote({ city: 'Karachi', itemsTotalPaisa: 600_000, weightGrams: 400 });
+    const q = await quote({ city: 'New York', itemsTotalPaisa: 600_000, weightGrams: 400 });
     expect(q.ratePaisa).toBe(0);
     expect(q.serviceCode).toBe('standard');
     expect(q.etaDays).toBe(3);
   });
 
   it('honors a zone-specific freeOverPaisa override', async () => {
-    const rate = await prisma.shippingRate.findFirstOrThrow({ where: { zone: 'Karachi' } });
+    const rate = await prisma.shippingRate.findFirstOrThrow({ where: { zone: 'New York' } });
     await prisma.shippingRate.update({ where: { id: rate.id }, data: { freeOverPaisa: 200_000 } });
 
-    const karachi = await quote({ city: 'Karachi', itemsTotalPaisa: 250_000, weightGrams: 400 });
+    const karachi = await quote({ city: 'New York', itemsTotalPaisa: 250_000, weightGrams: 400 });
     expect(karachi.ratePaisa).toBe(0); // zone threshold reached
-    const lahore = await quote({ city: 'Lahore', itemsTotalPaisa: 250_000, weightGrams: 400 });
+    const lahore = await quote({ city: 'Los Angeles', itemsTotalPaisa: 250_000, weightGrams: 400 });
     expect(lahore.ratePaisa).toBe(21_900); // platform threshold (500000) not reached
   });
 
@@ -63,20 +63,20 @@ describe('shipping.quote', () => {
 
   it('prefers a non-sandbox provider when one is actually registered', async () => {
     // Only SANDBOX adapter exists → result must honestly report sandbox: true.
-    const q = await quote({ city: 'Islamabad', itemsTotalPaisa: 100_000, weightGrams: 400 });
+    const q = await quote({ city: 'Houston', itemsTotalPaisa: 100_000, weightGrams: 400 });
     expect(q.sandbox).toBe(true);
     expect(q.providerCode).toBe('SANDBOX');
   });
 
   it('rejects with 503 when no active courier is configured', async () => {
     await prisma.courierProvider.updateMany({ data: { active: false } });
-    await expect(quote({ city: 'Lahore', itemsTotalPaisa: 100_000, weightGrams: 400 })).rejects.toMatchObject({
+    await expect(quote({ city: 'Los Angeles', itemsTotalPaisa: 100_000, weightGrams: 400 })).rejects.toMatchObject({
       status: 503,
     } as Partial<ApiError>);
   });
 
   it('validates input', async () => {
     await expect(quote({ city: '  ', itemsTotalPaisa: 100, weightGrams: 1 })).rejects.toBeInstanceOf(ApiError);
-    await expect(quote({ city: 'Lahore', itemsTotalPaisa: 12.5, weightGrams: 1 })).rejects.toBeInstanceOf(ApiError);
+    await expect(quote({ city: 'Los Angeles', itemsTotalPaisa: 12.5, weightGrams: 1 })).rejects.toBeInstanceOf(ApiError);
   });
 });

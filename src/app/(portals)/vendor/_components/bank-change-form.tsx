@@ -40,8 +40,8 @@ export default function BankChangeForm() {
         Request bank account change
       </Button>
       <Modal open={open} onClose={() => setOpen(false)} title="Change payout bank account">
-        <p className="mb-4 text-xs text-faint">
-          Your current account stays active for payouts until an admin verifies the new one. The IBAN is encrypted at rest and only shown masked hereafter.
+        <p className="mb-4 text-xs text-white/40">
+          Your current account stays active for payouts until an admin verifies the new one. The account number is encrypted at rest and only shown masked hereafter.
         </p>
         <form onSubmit={submit} className="space-y-4">
           <Field label="Account title" required error={errors.accountTitle?.[0]}>
@@ -50,7 +50,7 @@ export default function BankChangeForm() {
           <Field label="Bank name" required error={errors.bankName?.[0]}>
             <Input value={bankName} onChange={(e) => setBankName(e.target.value)} />
           </Field>
-          <Field label="IBAN" required error={errors.iban?.[0]} hint="PK00XXXX0000000000000000">
+          <Field label="Bank account (ACH)" required error={errors.iban?.[0]} hint="9-digit routing + account number">
             <Input value={iban} onChange={(e) => setIban(e.target.value.toUpperCase())} />
           </Field>
           <div className="flex justify-end gap-3 pt-2">

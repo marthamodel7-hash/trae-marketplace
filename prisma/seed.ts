@@ -239,9 +239,9 @@ async function main() {
         phone: `+1 323 555 400${vi}`,
         description: `${v.store} — independent streetwear label from ${v.city}. Small batches, heavyweight fabrics. (Dev fixture content)`,
         businessAddress: `Unit 3, ${v.city}, USA`,
-        cnicNumber: encryptSecret(`35${vi}101-${1000000 + vi}-1`),
+        cnicNumber: encryptSecret(`12-345678${10 + vi}`),
         bankAccountTitle: `${v.legal} / ${v.store}`,
-        iban: encryptSecret(`PK36SCBL000000${11111110 + vi}`),
+        iban: encryptSecret(`021000021 1111111${10 + vi}`),
         bankName: 'standard Chartered',
         status: v.status,
         commissionBps: v.commissionBps,
@@ -250,7 +250,7 @@ async function main() {
     });
     if (v.status === 'APPROVED') {
       await prisma.vendorBankAccount.create({
-        data: { vendorId: profile.id, title: `${v.legal} / ${v.store}`, bankName: 'SCB', iban: encryptSecret(`PK36SCBL000000${11111110 + vi}`), isCurrent: true },
+        data: { vendorId: profile.id, title: `${v.legal} / ${v.store}`, bankName: 'Chase Bank', iban: encryptSecret(`021000021 1111111${10 + vi}`), isCurrent: true },
       });
     } else {
       const app = await prisma.vendorApplication.create({

@@ -17,7 +17,7 @@ export default async function VendorLayout({ children }: { children: React.React
   // Unauthenticated: no chrome. Only the application wizard renders here; every other page
   // guards itself and redirects to login.
   if (!user) {
-    return <div className="min-h-screen bg-ink-950">{children}</div>;
+    return <div className="min-h-screen bg-black">{children}</div>;
   }
   if (user.role === ROLE.ADMIN || user.role === ROLE.SUPER_ADMIN) redirect('/admin');
 
@@ -85,7 +85,7 @@ export default async function VendorLayout({ children }: { children: React.React
       accent="signal"
       user={{ name: user.name, email: user.email }}
       actions={
-        <Link href="/" className="rounded-full hairline px-4 py-1.5 text-xs text-muted transition-colors hover:text-paper">
+        <Link href="/" className="rounded-none hairline px-4 py-1.5 text-xs text-white/60 transition-colors hover:text-white">
           Storefront ↗
         </Link>
       }
@@ -100,7 +100,7 @@ function StatusBanner({ status, reviewNote, hasProfile }: { status: string | nul
   if (!hasProfile) return null;
   if (status === VENDOR_STATUS.PENDING) {
     return (
-      <div className="mb-6 rounded-card border border-info/30 bg-info/10 px-5 py-4 text-sm text-info">
+      <div className="mb-6 rounded-card border border-white/30 bg-white/10 px-5 py-4 text-sm text-white">
         Your application is <strong>under review</strong>. The workspace unlocks once an admin approves you.{' '}
         <a className="underline underline-offset-2" href="/vendor/application">
           View application status
@@ -132,13 +132,13 @@ function StatusBanner({ status, reviewNote, hasProfile }: { status: string | nul
 
 function SuspensionNotice({ note }: { note: string | null }) {
   return (
-    <div className="mx-auto max-w-xl rounded-card hairline bg-ink-900/70 p-8 text-center">
-      <p className="font-display text-xl text-paper">Vendor account suspended</p>
-      <p className="mt-3 text-sm text-muted">
+    <div className="mx-auto max-w-xl rounded-card hairline bg-black/70 p-8 text-center">
+      <p className="font-display text-xl uppercase tracking-tight text-white text-white">Vendor account suspended</p>
+      <p className="mt-3 text-sm text-white/60">
         Your store and catalog are hidden from customers while the suspension is active. The workspace is unavailable.
       </p>
-      {note && <p className="mt-4 rounded-lg bg-danger/10 px-4 py-3 text-sm text-danger">Admin note: {note}</p>}
-      <p className="mt-4 text-xs text-faint">Questions? Sign out and contact the marketplace team — replies arrive in your notifications once reinstated.</p>
+      {note && <p className="mt-4 rounded-none bg-danger/10 px-4 py-3 text-sm text-danger">Admin note: {note}</p>}
+      <p className="mt-4 text-xs text-white/40">Questions? Sign out and contact the marketplace team — replies arrive in your notifications once reinstated.</p>
     </div>
   );
 }

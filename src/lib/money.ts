@@ -21,17 +21,7 @@ export function paisaToRupees(paisa: number): number {
   return paisa / PAISA_PER_RUPEE;
 }
 
-/** "Rs. 2,450" or "Rs. 2,450.50" — backoffice (PKR) */
-export function formatPKR(paisa: number): string {
-  const rupees = paisa / PAISA_PER_RUPEE;
-  const hasFraction = paisa % PAISA_PER_RUPEE !== 0;
-  return `Rs. ${rupees.toLocaleString('en-PK', {
-    minimumFractionDigits: hasFraction ? 2 : 0,
-    maximumFractionDigits: hasFraction ? 2 : 0,
-  })}`;
-}
-
-/** "$24.50" or "$24.50" — storefront (USD) */
+/** "$24.50" or "$24.50" — storefront + backoffice (USD) */
 export function formatUSD(cents: number): string {
   const dollars = cents / PAISA_PER_RUPEE;
   const hasFraction = cents % PAISA_PER_RUPEE !== 0;

@@ -21,8 +21,8 @@ export default async function VendorHome() {
     return (
       <div className="mx-auto max-w-3xl">
         <PageHeader title={`Welcome, ${user.name.split(' ')[0]}`} body={profile ? `Store application for “${profile.storeName}”` : 'Sell your streetwear brand on TRAЕ.'} />
-        <div className="rounded-card hairline bg-ink-900/60 p-8">
-          <p className="text-sm leading-relaxed text-muted">
+        <div className="rounded-card hairline bg-white/[0.02] p-8">
+          <p className="text-sm leading-relaxed text-white/60">
             {profile
               ? profile.status === VENDOR_STATUS.REJECTED
                 ? 'Your application was not approved. Review the admin note below the header and open your application for details.'
@@ -42,9 +42,9 @@ export default async function VendorHome() {
             )}
           </div>
         </div>
-        <div className="mt-6 rounded-card hairline bg-ink-900/40 p-6">
-          <p className="text-xs uppercase tracking-[0.14em] text-faint">What happens after approval</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
+        <div className="mt-6 rounded-card hairline bg-black p-6">
+          <p className="text-xs uppercase tracking-widestst text-white/40">What happens after approval</p>
+          <ul className="mt-3 space-y-2 text-sm text-white/60">
             <li>· Your store page goes live once at least one product is published.</li>
             <li>· Manage orders, inventory and product changes from the workspace.</li>
             <li>· Earnings post to an auditable ledger; payouts are requested and settled by the platform.</li>
@@ -79,22 +79,22 @@ export default async function VendorHome() {
       </div>
 
       <section className="mt-8">
-        <p className="mb-3 text-xs uppercase tracking-[0.14em] text-faint">Latest sub-orders</p>
+        <p className="mb-3 text-xs uppercase tracking-widestst text-white/40">Latest sub-orders</p>
         {recentOrders.length === 0 ? (
-          <p className="rounded-card hairline bg-ink-900/60 px-6 py-10 text-center text-sm text-muted">
+          <p className="rounded-card hairline bg-white/[0.02] px-6 py-10 text-center text-sm text-white/60">
             No orders yet — they appear here the moment a customer checks out.
           </p>
         ) : (
-          <ul className="divide-y divide-white/5 rounded-card hairline bg-ink-900/60">
+          <ul className="divide-y divide-white/5 rounded-card hairline bg-white/[0.02]">
             {recentOrders.map((vo) => (
               <li key={vo.id} className="flex items-center justify-between px-5 py-3.5 text-sm">
                 <span>
-                  <Link href={`/vendor/orders/${vo.id}`} className="text-paper hover:text-signal">
+                  <Link href={`/vendor/orders/${vo.id}`} className="text-white hover:text-white">
                     {vo.vendorOrderNo}
                   </Link>
-                  <span className="ml-3 text-xs text-faint">{vo.order.orderNo}</span>
+                  <span className="ml-3 text-xs text-white/40">{vo.order.orderNo}</span>
                 </span>
-                <span className="text-xs uppercase tracking-wide text-muted">{vo.fulfillmentStatus.replace(/_/g, ' ')}</span>
+                <span className="text-xs uppercase tracking-widest text-white/60">{vo.fulfillmentStatus.replace(/_/g, ' ')}</span>
               </li>
             ))}
           </ul>

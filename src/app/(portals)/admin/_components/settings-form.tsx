@@ -10,11 +10,11 @@ type Values = Record<string, Setting>;
 
 function CheckRow({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 rounded-card hairline bg-ink-900/50 px-3 py-2.5">
+    <label className="flex cursor-pointer items-start gap-3 rounded-card hairline bg-white/[0.02] px-3 py-2.5">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[var(--color-info)]" />
       <span className="min-w-0">
-        <span className="block text-sm text-paper">{label}</span>
-        {hint && <span className="block text-xs text-faint">{hint}</span>}
+        <span className="block text-sm text-white">{label}</span>
+        {hint && <span className="block text-xs text-white/40">{hint}</span>}
       </span>
     </label>
   );
@@ -153,7 +153,7 @@ export function SettingsForm({
         onSave={() => save('Shipping', ['shipping.freeOverPaisa', 'shipping.defaultService'])}
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Free shipping over (Rs)" hint="Stored in paisa internally; enter rupees here.">
+          <Field label="Free shipping over ($)" hint="Stored in cents internally; enter dollars here.">
             <Input
               type="number"
               min={0}
@@ -183,8 +183,8 @@ export function SettingsForm({
       >
         <div className="grid gap-3 sm:grid-cols-3">
           {[
-            ['CNIC_FRONT', 'CNIC (front)'],
-            ['CNIC_BACK', 'CNIC (back)'],
+            ['CNIC_FRONT', 'Tax ID (front)'],
+            ['CNIC_BACK', 'Tax ID (back)'],
             ['BUSINESS_REG', 'Business registration'],
             ['BANK_PROOF', 'Bank proof'],
             ['NTN', 'NTN certificate'],
@@ -223,11 +223,11 @@ function Group({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-card hairline bg-ink-900/40 p-5">
+    <section className="rounded-card hairline bg-black p-5">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-display text-base text-paper">{title}</h2>
-          {body && <p className="mt-1 text-xs text-muted">{body}</p>}
+          <h2 className="font-display text-base uppercase tracking-tight text-white text-white">{title}</h2>
+          {body && <p className="mt-1 text-xs text-white/60">{body}</p>}
         </div>
         <Button size="sm" variant="primary" loading={busy} onClick={onSave} type="button">
           Save {title}

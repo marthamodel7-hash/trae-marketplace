@@ -58,30 +58,30 @@ export default async function VendorApplicationPage() {
       />
 
       {showStatus && (
-        <section className="mb-8 rounded-card hairline bg-ink-900/60 p-6">
+        <section className="mb-8 rounded-card hairline bg-white/[0.02] p-6">
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="font-display text-lg text-paper">Application status</h2>
+            <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Application status</h2>
             <StatusPill status={profile!.status} />
             {application && application.status !== profile!.status && <Badge tone="neutral">latest submission: {application.status.replace(/_/g, ' ').toLowerCase()}</Badge>}
           </div>
-          {application && <p className="mt-2 text-xs text-faint">Application ID: <span className="font-mono text-muted">{application.id}</span> · submitted {application.createdAt.toISOString().slice(0, 10)}</p>}
+          {application && <p className="mt-2 text-xs text-white/40">Application ID: <span className="font-mono text-white/60">{application.id}</span> · submitted {application.createdAt.toISOString().slice(0, 10)}</p>}
           {application?.reviewNote && (
-            <p className="mt-4 rounded-lg bg-warning/10 px-4 py-3 text-sm text-warning">
+            <p className="mt-4 rounded-none bg-warning/10 px-4 py-3 text-sm text-warning">
               <strong>Admin note:</strong> {application.reviewNote}
             </p>
           )}
           {profile!.status === VENDOR_STATUS.REJECTED && (
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-sm text-white/60">
               The application was rejected. Corrections resubmission is unavailable — contact support via the overview page if you have questions.
             </p>
           )}
           {profile!.status === VENDOR_STATUS.PENDING && (
-            <p className="mt-3 text-sm text-muted">Under admin review. You will receive an in-app notification when a decision is made.</p>
+            <p className="mt-3 text-sm text-white/60">Under admin review. You will receive an in-app notification when a decision is made.</p>
           )}
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             <StatCard label="Initial products" value={String(productCount)} sub={productCount ? `status: ${PRODUCT_STATUS.PENDING.toLowerCase()}` : 'none submitted'} />
             <StatCard label="Documents on file" value={String(docCount)} sub="stored privately" />
-            <StatCard label="CNIC / IBAN" value="masked" sub="encrypted at rest" />
+            <StatCard label="Tax ID / bank acct" value="masked" sub="encrypted at rest" />
           </div>
         </section>
       )}
@@ -113,8 +113,8 @@ export default async function VendorApplicationPage() {
           />
         )
       ) : (
-        <p className="text-sm text-muted">
-          No form needed — your application has been <span className="text-paper">{profile!.status.toLowerCase().replace(/_/g, ' ')}</span>. Required document types:{' '}
+        <p className="text-sm text-white/60">
+          No form needed — your application has been <span className="text-white">{profile!.status.toLowerCase().replace(/_/g, ' ')}</span>. Required document types:{' '}
           {((Array.isArray(requiredDocs) ? requiredDocs : []) as string[]).map((t) => DOC_LABELS[t] ?? t).join(', ') || 'none'}.
         </p>
       )}

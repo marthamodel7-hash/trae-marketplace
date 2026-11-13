@@ -40,7 +40,7 @@ export const GET = api(async (req: Request) => {
 
   await recordAudit({ actorId: admin.id, actorRole: 'ADMIN', action: 'LEDGER_EXPORTED', entityType: 'LedgerEntry', entityId: null, meta: { filters: { vendorId, type, from, to, minRupees: Number.isFinite(minRupees) ? minRupees : null }, rows: entries.length }, ip: reqIp(req) });
 
-  const header = ['id', 'createdAt', 'vendor', 'storeSlug', 'entryType', 'direction', 'amountPaisa', 'amountRupees', 'settled', 'settleEligibleAt', 'orderId', 'vendorOrderId', 'reference', 'description'];
+  const header = ['id', 'createdAt', 'vendor', 'storeSlug', 'entryType', 'direction', 'amountCents', 'amountUsd', 'settled', 'settleEligibleAt', 'orderId', 'vendorOrderId', 'reference', 'description'];
   const rows = entries.map((e) =>
     [
       e.id,

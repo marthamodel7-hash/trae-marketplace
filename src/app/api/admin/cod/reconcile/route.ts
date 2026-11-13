@@ -21,7 +21,7 @@ export const POST = api(async (req: Request) => {
   const received = rupeesToPaisa(body.receivedRupees);
   const res = await reconcileCollections(admin, body.collectionIds, body.courierCode, expected, received, body.note ?? undefined, reqIp(req));
   return ok({
-    ok: `Reconciliation complete. Variance Rs. ${(res.variance / 100).toLocaleString('en-PK')}. Deferred COD revenue posted for ${res.revenuePosted} sub-order(s).`,
+    ok: `Reconciliation complete. Variance $${(res.variance / 100).toLocaleString('en-US')}. Deferred COD revenue posted for ${res.revenuePosted} sub-order(s).`,
     variancePaisa: res.variance,
     revenuePosted: res.revenuePosted,
     reconciliationId: res.id,

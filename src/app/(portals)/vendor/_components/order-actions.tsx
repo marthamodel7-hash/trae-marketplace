@@ -75,11 +75,11 @@ export default function OrderActions({
         </Button>
       )}
       {hasShipment && (
-        <span className="inline-flex items-center text-xs text-faint">
+        <span className="inline-flex items-center text-xs text-white/40">
           Shipment booked — dispatch/delivery statuses come from the courier tracking flow, not from this portal.
         </span>
       )}
-      {terminal && <span className="inline-flex items-center text-xs text-faint">No further fulfillment actions for this sub-order.</span>}
+      {terminal && <span className="inline-flex items-center text-xs text-white/40">No further fulfillment actions for this sub-order.</span>}
 
       <ConfirmDialog
         open={confirmNext !== null}
@@ -123,7 +123,7 @@ export function PrintSlipButton() {
   return (
     <button
       onClick={() => window.print()}
-      className="inline-flex h-10 items-center gap-2 rounded-full hairline bg-transparent px-5 text-sm text-paper transition-colors hover:bg-glass"
+      className="inline-flex h-10 items-center gap-2 rounded-none hairline bg-transparent px-5 text-sm text-white transition-colors hover:bg-glass"
     >
       🖨 Print packing slip
     </button>
@@ -132,7 +132,7 @@ export function PrintSlipButton() {
 
 export function BackToOrders() {
   return (
-    <Link href="/vendor/orders" className="text-xs text-signal hover:underline">
+    <Link href="/vendor/orders" className="text-xs text-white hover:underline">
       ← All orders
     </Link>
   );

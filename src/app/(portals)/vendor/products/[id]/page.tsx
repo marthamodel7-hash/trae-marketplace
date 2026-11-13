@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PRODUCT_STATUS, VERSION_STATUS } from '@/lib/enums';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { Badge } from '@/components/ui/primitives';
@@ -51,7 +51,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         title={product.title}
         body={`Status ${product.status.toLowerCase()} · SKU catalog entry`}
         actions={
-          <Link href={`/store/${profile.slug}`} className="inline-flex h-10 items-center rounded-full bg-signal/15 px-5 text-sm text-signal hover:bg-signal/25">
+          <Link href={`/store/${profile.slug}`} className="inline-flex h-10 items-center rounded-none bg-white/15 px-5 text-sm text-white hover:bg-white/25">
             Your store page ↗
           </Link>
         }
@@ -67,8 +67,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         <section className="mb-8 rounded-card border border-warning/40 bg-warning/[0.07] p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-lg text-warning">Pending change request</h2>
-              <p className="mt-1 text-xs text-muted">
+              <h2 className="font-display text-lg uppercase tracking-tight text-white text-warning">Pending change request</h2>
+              <p className="mt-1 text-xs text-white/60">
                 Submitted {pendingVersion!.submittedAt.toISOString().slice(0, 16).replace('T', ' ')} — the live listing below stays unchanged until an admin approves.
               </p>
             </div>
@@ -76,22 +76,22 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           </div>
 
           <div className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
-            <div className="rounded-lg bg-ink-900/60 hairline p-4">
-              <p className="mb-2 text-[11px] uppercase tracking-wider text-faint">Published (live)</p>
-              <dl className="space-y-1.5 text-muted">
+            <div className="rounded-none bg-white/[0.02] hairline p-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-widestr text-white/40">Published (live)</p>
+              <dl className="space-y-1.5 text-white/60">
                 <Row k="Title" v={product.title} />
-                <Row k="Price" v={formatPKR(product.basePricePaisa)} />
+                <Row k="Price" v={formatUSD(product.basePricePaisa)} />
                 <Row k="Fabric" v={product.fabric ?? '—'} />
                 <Row k="Sizes" v={product.sizesCsv} />
                 <Row k="Colors" v={product.colorsCsv} />
                 <Row k="Images" v={String(product.images.length)} />
               </dl>
             </div>
-            <div className="rounded-lg bg-ink-900/60 hairline p-4">
-              <p className="mb-2 text-[11px] uppercase tracking-wider text-signal">Proposed (awaiting review)</p>
-              <dl className="space-y-1.5 text-muted">
+            <div className="rounded-none bg-white/[0.02] hairline p-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-widestr text-white">Proposed (awaiting review)</p>
+              <dl className="space-y-1.5 text-white/60">
                 <Row k="Title" v={proposed.title ?? '—'} changed={proposed.title !== undefined && proposed.title !== product.title} />
-                <Row k="Price" v={typeof proposed.pricePaisa === 'number' ? formatPKR(proposed.pricePaisa) : '—'} changed={proposed.pricePaisa !== undefined && proposed.pricePaisa !== product.basePricePaisa} />
+                <Row k="Price" v={typeof proposed.pricePaisa === 'number' ? formatUSD(proposed.pricePaisa) : '—'} changed={proposed.pricePaisa !== undefined && proposed.pricePaisa !== product.basePricePaisa} />
                 <Row k="Fabric" v={proposed.fabric ?? '—'} changed={proposed.fabric !== undefined && proposed.fabric !== product.fabric} />
                 <Row k="Sizes" v={(proposed.sizes ?? []).join(', ')} changed={(proposed.sizes ?? []).join(',') !== product.sizesCsv} />
                 <Row k="Colors" v={(proposed.colors ?? []).join(', ')} changed={(proposed.colors ?? []).join(',') !== product.colorsCsv} />
@@ -101,10 +101,10 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           </div>
 
           {proposed.variants && proposed.variants.length > 0 && (
-            <div className="mt-4 overflow-x-auto rounded-lg bg-ink-900/60 hairline">
+            <div className="mt-4 overflow-x-auto rounded-none bg-white/[0.02] hairline">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-faint">
+                  <tr className="border-b border-hairline text-xs font-bold uppercase tracking-widestr text-white/40">
                     <th className="px-4 py-2 font-medium">Variant</th>
                     <th className="px-4 py-2 font-medium">Live stock</th>
                     <th className="px-4 py-2 font-medium">Proposed</th>
@@ -117,12 +117,12 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
                     const delta = cur ? v.stock - cur.stock : null;
                     return (
                       <tr key={`${v.size}|${v.color}`}>
-                        <td className="px-4 py-2 text-paper">
+                        <td className="px-4 py-2 text-white">
                           {v.size} / {v.color} {!cur && <Badge tone="info">new SKU</Badge>}
                         </td>
-                        <td className="px-4 py-2 tabular-nums text-muted">{cur?.stock ?? '—'}</td>
-                        <td className="px-4 py-2 tabular-nums text-paper">{v.stock}</td>
-                        <td className={`px-4 py-2 tabular-nums ${delta === null ? 'text-info' : delta > 0 ? 'text-success' : delta < 0 ? 'text-danger' : 'text-faint'}`}>
+                        <td className="px-4 py-2 tabular-nums text-white/60">{cur?.stock ?? '—'}</td>
+                        <td className="px-4 py-2 tabular-nums text-white">{v.stock}</td>
+                        <td className={`px-4 py-2 tabular-nums ${delta === null ? 'text-white' : delta > 0 ? 'text-success' : delta < 0 ? 'text-danger' : 'text-white/40'}`}>
                           {delta === null ? 'new' : delta > 0 ? `+${delta}` : delta < 0 ? `${delta}` : '0'}
                         </td>
                       </tr>
@@ -161,8 +161,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 function Row({ k, v, changed }: { k: string; v: string; changed?: boolean }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-faint">{k}</dt>
-      <dd className={`truncate text-right ${changed ? 'text-warning' : 'text-paper'}`}>{v}</dd>
+      <dt className="text-white/40">{k}</dt>
+      <dd className={`truncate text-right ${changed ? 'text-warning' : 'text-white'}`}>{v}</dd>
     </div>
   );
 }

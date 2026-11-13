@@ -70,14 +70,14 @@ export default function StoreSettingsForm({
 
   return (
     <form onSubmit={save} className="space-y-6">
-      <section className="rounded-card hairline bg-ink-900/60 p-6">
+      <section className="rounded-card hairline bg-white/[0.02] p-6">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-display text-lg text-paper">Public store page</h2>
-          <a href={storeUrl} target="_blank" rel="noreferrer" className="text-xs text-signal hover:underline">
+          <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Public store page</h2>
+          <a href={storeUrl} target="_blank" rel="noreferrer" className="text-xs text-white hover:underline">
             {storeUrl} ↗
           </a>
         </div>
-        <p className="mt-1 text-xs text-faint">These fields are cosmetic and save instantly. Anything that changes product data goes through the review workflow instead.</p>
+        <p className="mt-1 text-xs text-white/40">These fields are cosmetic and save instantly. Anything that changes product data goes through the review workflow instead.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field label="Store name" required>
             <Input value={storeName} onChange={(e) => setStoreName(e.target.value)} />
@@ -85,7 +85,7 @@ export default function StoreSettingsForm({
           <Field label="Brand color (hex)" error={hexValid ? undefined : 'Use #RRGGBB'} hint="Applied server-side to your store page accent">
             <div className="flex gap-2">
               <Input value={brandColor} onChange={(e) => setBrandColor(e.target.value)} placeholder="#D9B45B" />
-              <span className="mt-0.5 size-10 shrink-0 rounded-lg hairline" style={{ background: hexValid && brandColor ? brandColor : 'transparent' }} aria-hidden />
+              <span className="mt-0.5 size-10 shrink-0 rounded-none hairline" style={{ background: hexValid && brandColor ? brandColor : 'transparent' }} aria-hidden />
             </div>
           </Field>
           <div className="sm:col-span-2">
@@ -103,20 +103,20 @@ export default function StoreSettingsForm({
             { kind: 'banner' as const, label: 'Banner (wide)', value: banner, setter: setBanner },
           ]
         ).map(({ kind, label, value, setter }) => (
-          <div key={kind} className="rounded-card hairline bg-ink-900/60 p-6">
-            <p className="text-sm text-paper">{label}</p>
-            <div className="mt-3 aspect-video overflow-hidden rounded-lg bg-ink-800 hairline">
+          <div key={kind} className="rounded-card hairline bg-white/[0.02] p-6">
+            <p className="text-sm text-white">{label}</p>
+            <div className="mt-3 aspect-video overflow-hidden rounded-none bg-black hairline">
               {value ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={value} alt={`${kind} preview`} className="size-full object-cover" />
               ) : (
-                <div className="flex size-full items-center justify-center text-xs text-faint">No {kind} yet</div>
+                <div className="flex size-full items-center justify-center text-xs text-white/40">No {kind} yet</div>
               )}
             </div>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              className="mt-3 block w-full text-xs text-muted file:mr-3 file:rounded-full file:hairline file:bg-ink-800 file:px-3 file:py-1.5 file:text-xs file:text-paper"
+              className="mt-3 block w-full text-xs text-white/60 file:mr-3 file:rounded-none file:hairline file:bg-black file:px-3 file:py-1.5 file:text-xs file:text-white"
               disabled={uploadingKind === kind}
               onChange={(e) => pick(kind, setter, e.target.files?.[0])}
             />
@@ -129,13 +129,13 @@ export default function StoreSettingsForm({
         ))}
       </section>
 
-      <section className="rounded-card hairline bg-ink-900/60 p-6">
-        <h2 className="font-display text-lg text-paper">
+      <section className="rounded-card hairline bg-white/[0.02] p-6">
+        <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">
           Featured products <Badge tone="signal">{featured.length}/4</Badge>
         </h2>
-        <p className="mt-1 text-xs text-faint">Pinned to the top of your store page. Only your own published products can be featured.</p>
+        <p className="mt-1 text-xs text-white/40">Pinned to the top of your store page. Only your own published products can be featured.</p>
         {publishedProducts.length === 0 ? (
-          <p className="mt-4 rounded-lg bg-ink-800/70 px-4 py-6 text-center text-sm text-muted">No published products yet — featured picks unlock after your first approval.</p>
+          <p className="mt-4 rounded-none bg-black px-4 py-6 text-center text-sm text-white/60">No published products yet — featured picks unlock after your first approval.</p>
         ) : (
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {publishedProducts.map((p) => {
@@ -145,9 +145,9 @@ export default function StoreSettingsForm({
                   <button
                     type="button"
                     onClick={() => toggleFeatured(p.id)}
-                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hairline transition-colors ${on ? 'bg-signal/10 text-paper' : 'bg-ink-800/50 text-muted hover:text-paper'}`}
+                    className={`flex w-full items-center gap-3 rounded-none px-3 py-2 text-left text-sm hairline transition-colors ${on ? 'bg-white/10 text-white' : 'bg-black text-white/60 hover:text-white'}`}
                   >
-                    <span className={`flex size-4 items-center justify-center rounded-full border text-[10px] ${on ? 'border-signal bg-signal text-ink-950' : 'border-faint'}`}>{on ? '✓' : ''}</span>
+                    <span className={`flex size-4 items-center justify-center rounded-none border text-[10px] ${on ? 'border-white bg-white text-white' : 'border-faint'}`}>{on ? '✓' : ''}</span>
                     <span className="truncate">{p.title}</span>
                   </button>
                 </li>

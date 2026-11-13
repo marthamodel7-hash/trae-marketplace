@@ -18,13 +18,13 @@ export default async function VendorSupportPage() {
         title="Support"
         body="Questions about orders, payouts, moderation decisions or your store page."
         actions={
-          <Link href="/vendor/profile" className="text-xs text-signal hover:underline">
+          <Link href="/vendor/profile" className="text-xs text-white hover:underline">
             Notifications →
           </Link>
         }
       />
 
-      <div className="mb-8 rounded-card border border-info/30 bg-info/[0.07] px-5 py-4 text-sm text-info">
+      <div className="mb-8 rounded-card border border-white/30 bg-white/[0.07] px-5 py-4 text-sm text-white">
         How this works: there is no ticket board. Each message notifies the admin team in-app and is logged; when an admin responds you receive a notification here —
         replies appear under <Link href="/vendor/profile" className="underline">Profile → Notifications</Link>.
       </div>
@@ -32,7 +32,7 @@ export default async function VendorSupportPage() {
       <SupportTicketForm />
 
       <section className="mt-10">
-        <h2 className="mb-4 font-display text-lg text-paper">Messages sent</h2>
+        <h2 className="mb-4 font-display text-lg uppercase tracking-tight text-white text-white">Messages sent</h2>
         {tickets.length === 0 ? (
           <EmptyState title="No messages yet" body="Anything you send appears in this list with its timestamp." />
         ) : (
@@ -42,8 +42,8 @@ export default async function VendorSupportPage() {
               return (
                 <Tr key={t.id}>
                   <Td className="whitespace-nowrap text-xs">{t.createdAt.toISOString().slice(0, 16).replace('T', ' ')}</Td>
-                  <Td className="text-paper">{meta.subject ?? '—'}</Td>
-                  <Td className="max-w-md truncate text-xs text-muted">{meta.message ?? ''}</Td>
+                  <Td className="text-white">{meta.subject ?? '—'}</Td>
+                  <Td className="max-w-md truncate text-xs text-white/60">{meta.message ?? ''}</Td>
                 </Tr>
               );
             })}

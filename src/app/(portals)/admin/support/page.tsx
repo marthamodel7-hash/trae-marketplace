@@ -18,7 +18,7 @@ export default async function SupportInboxPage({ searchParams }: { searchParams:
   return (
     <div>
       <PageHeader title="Vendor support" body="Messages submitted through vendor support. Open a ticket to reply through the sender’s in-app notifications; no email is sent." />
-      <p className="mb-4 text-xs text-faint">{inbox.total.toLocaleString()} ticket{inbox.total === 1 ? '' : 's'} · newest first</p>
+      <p className="mb-4 text-xs text-white/40">{inbox.total.toLocaleString()} ticket{inbox.total === 1 ? '' : 's'} · newest first</p>
       {inbox.tickets.length === 0 ? (
         <EmptyState title="No support tickets" body="Vendor support requests will appear here when submitted." />
       ) : (
@@ -27,10 +27,10 @@ export default async function SupportInboxPage({ searchParams }: { searchParams:
         </Table>
       )}
       {inbox.pages > 1 && (
-        <nav aria-label="Support inbox pages" className="mt-5 flex flex-wrap items-center gap-4 text-sm text-muted">
-          {inbox.page > 1 && <Link href={`/admin/support?page=${inbox.page - 1}`} className="text-info hover:underline">Previous</Link>}
+        <nav aria-label="Support inbox pages" className="mt-5 flex flex-wrap items-center gap-4 text-sm text-white/60">
+          {inbox.page > 1 && <Link href={`/admin/support?page=${inbox.page - 1}`} className="text-white hover:underline">Previous</Link>}
           <span>Page {inbox.page} of {inbox.pages}</span>
-          {inbox.page < inbox.pages && <Link href={`/admin/support?page=${inbox.page + 1}`} className="text-info hover:underline">Next</Link>}
+          {inbox.page < inbox.pages && <Link href={`/admin/support?page=${inbox.page + 1}`} className="text-white hover:underline">Next</Link>}
         </nav>
       )}
     </div>
@@ -41,17 +41,17 @@ function TicketRow({ ticket }: { ticket: SupportTicket }) {
   return (
     <Tr>
       <Td>
-        <Link href={`/admin/support/${ticket.id}`} className="break-words font-medium text-paper hover:underline">{ticket.subject}</Link>
-        <p className="mt-1 max-w-lg line-clamp-2 whitespace-pre-wrap break-words text-xs text-muted">{ticket.message}</p>
+        <Link href={`/admin/support/${ticket.id}`} className="break-words font-medium text-white hover:underline">{ticket.subject}</Link>
+        <p className="mt-1 max-w-lg line-clamp-2 whitespace-pre-wrap break-words text-xs text-white/60">{ticket.message}</p>
         {!ticket.metadataValid && <span className="text-xs text-warning">Saved content needs review</span>}
       </Td>
       <Td>
-        <p className="break-words text-paper">{ticket.storeName}</p>
-        <p className="mt-1 break-words text-xs text-faint">{ticket.actor?.email ?? 'Original sender unavailable'}</p>
+        <p className="break-words text-white">{ticket.storeName}</p>
+        <p className="mt-1 break-words text-xs text-white/40">{ticket.actor?.email ?? 'Original sender unavailable'}</p>
       </Td>
       <Td><Badge tone={ticket.replyCount ? 'info' : 'warning'}>{ticket.replyCount ? `${ticket.replyCount} sent` : 'Awaiting reply'}</Badge></Td>
       <Td className="whitespace-nowrap text-xs tabular-nums"><time dateTime={ticket.createdAt.toISOString()}>{ticket.createdAt.toISOString().slice(0, 16).replace('T', ' ')} UTC</time></Td>
-      <Td><Link href={`/admin/support/${ticket.id}`} className="whitespace-nowrap text-info hover:underline">View & reply</Link></Td>
+      <Td><Link href={`/admin/support/${ticket.id}`} className="whitespace-nowrap text-white hover:underline">View & reply</Link></Td>
     </Tr>
   );
 }

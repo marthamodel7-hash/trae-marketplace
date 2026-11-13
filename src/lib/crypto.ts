@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 
-/** AES-256-GCM encryption for CNIC/IBAN at application layer. Key: 64-hex env. */
+/** AES-256-GCM encryption for tax IDs / bank details at application layer. Key: 64-hex env. */
 const KEY = Buffer.from(process.env.DATA_ENCRYPTION_KEY ?? '0'.repeat(64), 'hex');
 
 export function encryptSecret(plain: string): string {
@@ -18,7 +18,7 @@ export function decryptSecret(payload: string): string {
   return Buffer.concat([decipher.update(Buffer.from(data, 'base64')), decipher.final()]).toString('utf8');
 }
 
-/** Mask for API responses: keep last 4 of IBAN/CNIC only. */
+/** Mask for API responses: keep last 4 of bank/tax IDs only. */
 export function maskSecret(value: string | null | undefined): string | null {
   if (!value) return null;
   if (value.length <= 4) return '••••';

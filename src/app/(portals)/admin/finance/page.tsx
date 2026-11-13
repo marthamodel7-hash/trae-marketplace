@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Prisma } from '@prisma/client';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { LEDGER_TYPE } from '@/lib/enums';
 import { PageHeader, StatCard } from '@/components/layout/portal-shell';
 import { StatusPill, EmptyState } from '@/components/ui/primitives';
@@ -62,35 +62,35 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
       <PageHeader title="Finance" body="Platform P&L (revenue = net commission; shipping margin n/a) and the full immutable ledger." />
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Gross merchandise value" value={formatPKR(gmv)} sub="order totals (confirmed+)" />
-        <StatCard label="Gross sales posted" value={formatPKR(grossSales)} sub={`${sums.find((s) => s.entryType === LEDGER_TYPE.SALE)?._count ?? 0} entries`} />
-        <StatCard label="Platform revenue (net commission)" value={formatPKR(commissionNet)} tone="up" />
-        <StatCard label="Refunds / returns" value={`− ${formatPKR(refundsNet)}`} tone="down" />
+        <StatCard label="Gross merchandise value" value={formatUSD(gmv)} sub="order totals (confirmed+)" />
+        <StatCard label="Gross sales posted" value={formatUSD(grossSales)} sub={`${sums.find((s) => s.entryType === LEDGER_TYPE.SALE)?._count ?? 0} entries`} />
+        <StatCard label="Platform revenue (net commission)" value={formatUSD(commissionNet)} tone="up" />
+        <StatCard label="Refunds / returns" value={`− ${formatUSD(refundsNet)}`} tone="down" />
       </div>
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
-        <StatCard label="Paid out to vendors" value={formatPKR(paidOut)} />
-        <StatCard label="Adjustments / cancellations" value={formatPKR(sumOf(LEDGER_TYPE.ADJUSTMENT) + sumOf(LEDGER_TYPE.CANCELLATION) + sumOf(LEDGER_TYPE.SHIPPING_ADJUSTMENT))} />
-        <StatCard label="COD reconciliation effects" value={formatPKR(sumOf(LEDGER_TYPE.COD_RECONCILIATION))} />
+        <StatCard label="Paid out to vendors" value={formatUSD(paidOut)} />
+        <StatCard label="Adjustments / cancellations" value={formatUSD(sumOf(LEDGER_TYPE.ADJUSTMENT) + sumOf(LEDGER_TYPE.CANCELLATION) + sumOf(LEDGER_TYPE.SHIPPING_ADJUSTMENT))} />
+        <StatCard label="COD reconciliation effects" value={formatUSD(sumOf(LEDGER_TYPE.COD_RECONCILIATION))} />
       </div>
 
       <Toolbar>
         <form className="flex flex-wrap items-center gap-2" method="get">
-          <select name="vendorId" defaultValue={vendorId} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <select name="vendorId" defaultValue={vendorId} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">All vendors</option>
             {vendors.map((v) => <option key={v.id} value={v.id}>{v.storeName}</option>)}
           </select>
-          <select name="type" defaultValue={type} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <select name="type" defaultValue={type} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">All entry types</option>
             {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
-          <input name="from" type="date" defaultValue={from} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none" />
-          <input name="to" type="date" defaultValue={to} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none" />
-          <input name="minRupees" defaultValue={minRupees} placeholder="Min Rs (amount)" className="w-36 rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper placeholder:text-faint focus:outline-none" />
-          <button type="submit" className="rounded-lg bg-info/15 px-4 py-2 text-sm text-info hover:bg-info/25">Filter</button>
+          <input name="from" type="date" defaultValue={from} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none" />
+          <input name="to" type="date" defaultValue={to} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none" />
+          <input name="minRupees" defaultValue={minRupees} placeholder="Min $ (amount)" className="w-36 rounded-none bg-black hairline px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none" />
+          <button type="submit" className="rounded-none bg-white/15 px-4 py-2 text-sm text-white hover:bg-white/25">Filter</button>
           {/* CSV export mirrors the same filters, escaping handled server-side */}
           <a
             href={`/api/admin/finance/ledger/export?${new URLSearchParams({ ...(vendorId && { vendorId }), ...(type && { type }), ...(from && { from }), ...(to && { to }), ...(minRupees && { minRupees }) }).toString()}`}
-            className="rounded-full bg-signal/15 px-4 py-2 text-sm text-signal hover:bg-signal/25"
+            className="rounded-none bg-white/15 px-4 py-2 text-sm text-white hover:bg-white/25"
           >
             Export CSV ↓
           </a>
@@ -104,15 +104,15 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
           {entries.map((e) => (
             <Tr key={e.id}>
               <Td className="whitespace-nowrap text-xs tabular-nums">{e.createdAt.toISOString().slice(0, 16).replace('T', ' ')}</Td>
-              <Td><Link href={`/admin/finance?vendorId=${e.vendorId}`} className="text-paper hover:underline">{e.vendor.storeName}</Link></Td>
+              <Td><Link href={`/admin/finance?vendorId=${e.vendorId}`} className="text-white hover:underline">{e.vendor.storeName}</Link></Td>
               <Td><StatusPill status={e.entryType} /></Td>
-              <Td className={`tabular-nums ${e.amountPaisa >= 0 ? 'text-success' : 'text-danger'}`}>{formatPKR(e.amountPaisa)}</Td>
+              <Td className={`tabular-nums ${e.amountPaisa >= 0 ? 'text-success' : 'text-danger'}`}>{formatUSD(e.amountPaisa)}</Td>
               <Td className="text-xs">{e.direction}</Td>
               <Td className="text-xs">{e.settled ? 'yes' : e.settleEligibleAt ? `from ${e.settleEligibleAt.toISOString().slice(0, 10)}` : '—'}</Td>
               <Td className="max-w-64 truncate text-xs">{e.description}</Td>
               <Td className="space-x-2 text-xs">
-                {e.orderId && <Link href={`/admin/orders/${e.orderId}`} className="text-info hover:underline">order</Link>}
-                {e.vendorOrderId && <Link href={`/admin/orders?vendorOrderId=${e.vendorOrderId}`} className="text-info hover:underline">sub</Link>}
+                {e.orderId && <Link href={`/admin/orders/${e.orderId}`} className="text-white hover:underline">order</Link>}
+                {e.vendorOrderId && <Link href={`/admin/orders?vendorOrderId=${e.vendorOrderId}`} className="text-white hover:underline">sub</Link>}
               </Td>
             </Tr>
           ))}
@@ -120,10 +120,10 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
       )}
 
       {paged.pages > 1 && (
-        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
+        <div className="mt-4 flex items-center gap-3 text-sm text-white/60">
           <span>Page {paged.page} / {paged.pages} · {total.toLocaleString()} entries (export capped at 5,000)</span>
-          {paged.page > 1 && <Link href={`/admin/finance?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-info hover:underline">← Prev</Link>}
-          {paged.page < paged.pages && <Link href={`/admin/finance?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-info hover:underline">Next →</Link>}
+          {paged.page > 1 && <Link href={`/admin/finance?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-white hover:underline">← Prev</Link>}
+          {paged.page < paged.pages && <Link href={`/admin/finance?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-white hover:underline">Next →</Link>}
         </div>
       )}
     </div>

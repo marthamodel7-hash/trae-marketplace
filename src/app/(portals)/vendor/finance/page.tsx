@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { LEDGER_TYPE } from '@/lib/enums';
 import { PageHeader, StatCard } from '@/components/layout/portal-shell';
 import { Badge, EmptyState, Price, StatusPill } from '@/components/ui/primitives';
@@ -48,36 +48,36 @@ export default async function VendorFinancePage({
         title="Finance"
         body="Read-only ledger. Every figure is derived from immutable LedgerEntry rows — balances are never edited directly."
         actions={
-          <a href={`/api/vendor/finance/export.csv?${csvQuery}`} className="inline-flex h-10 items-center rounded-full bg-signal/15 px-5 text-sm text-signal hover:bg-signal/25">
+          <a href={`/api/vendor/finance/export.csv?${csvQuery}`} className="inline-flex h-10 items-center rounded-none bg-white/15 px-5 text-sm text-white hover:bg-white/25">
             Export CSV ↓
           </a>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Gross sales" value={formatPKR(summary.grossSalesPaisa)} sub="delivered & reconciled sales" />
-        <StatCard label="Commission" value={formatPKR(summary.commissionPaisa)} sub="platform fee (debit)" tone="down" />
-        <StatCard label="Refunds & returns" value={formatPKR(summary.refundsPaisa)} sub="debited from your balance" tone={summary.refundsPaisa ? 'down' : 'neutral'} />
-        <StatCard label="Net balance" value={formatPKR(summary.netPaisa)} sub={`${formatPKR(summary.adjustmentsPaisa)} adjustments included`} />
-        <StatCard label="Pending settlement" value={formatPKR(pending)} sub="return window not elapsed yet" />
-        <StatCard label="Eligible now" value={formatPKR(summary.eligiblePaisa)} sub="withdrawable via payouts" tone="up" />
-        <StatCard label="Payouts requested" value={formatPKR(summary.pendingPayoutRequestedPaisa)} sub="REQUESTED/APPROVED, not yet paid" />
-        <StatCard label="Paid out" value={formatPKR(summary.paidOutPaisa)} sub="settled to your bank" />
+        <StatCard label="Gross sales" value={formatUSD(summary.grossSalesPaisa)} sub="delivered & reconciled sales" />
+        <StatCard label="Commission" value={formatUSD(summary.commissionPaisa)} sub="platform fee (debit)" tone="down" />
+        <StatCard label="Refunds & returns" value={formatUSD(summary.refundsPaisa)} sub="debited from your balance" tone={summary.refundsPaisa ? 'down' : 'neutral'} />
+        <StatCard label="Net balance" value={formatUSD(summary.netPaisa)} sub={`${formatUSD(summary.adjustmentsPaisa)} adjustments included`} />
+        <StatCard label="Pending settlement" value={formatUSD(pending)} sub="return window not elapsed yet" />
+        <StatCard label="Eligible now" value={formatUSD(summary.eligiblePaisa)} sub="withdrawable via payouts" tone="up" />
+        <StatCard label="Payouts requested" value={formatUSD(summary.pendingPayoutRequestedPaisa)} sub="REQUESTED/APPROVED, not yet paid" />
+        <StatCard label="Paid out" value={formatUSD(summary.paidOutPaisa)} sub="settled to your bank" />
       </div>
 
       <section className="mt-10">
         <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="font-display text-lg text-paper">Order-wise earnings</h2>
-          <span className="text-xs text-faint">from the filtered ledger window below</span>
+          <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Order-wise earnings</h2>
+          <span className="text-xs text-white/40">from the filtered ledger window below</span>
         </div>
         {orderRows.length === 0 ? (
           <EmptyState title="No order-linked entries" body="Sales post here once sub-orders are delivered (COD: once reconciled)." />
         ) : (
-          <ul className="divide-y divide-white/5 rounded-card hairline bg-ink-900/60">
+          <ul className="divide-y divide-white/5 rounded-card hairline bg-white/[0.02]">
             {orderRows.map((o) => (
               <li key={o.label} className="flex items-center justify-between px-5 py-3 text-sm">
-                <span className="text-paper">{o.label}</span>
-                <span className="tabular-nums text-muted">
+                <span className="text-white">{o.label}</span>
+                <span className="tabular-nums text-white/60">
                   {o.entries} entries · net <Price paisa={o.netPaisa} />
                 </span>
               </li>
@@ -87,13 +87,13 @@ export default async function VendorFinancePage({
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-4 font-display text-lg text-paper">Ledger</h2>
+        <h2 className="mb-4 font-display text-lg uppercase tracking-tight text-white text-white">Ledger</h2>
         <Toolbar>
           <form method="GET" action="/vendor/finance" className="flex flex-wrap items-center gap-3">
             <select
               name="type"
               defaultValue={typeFilter}
-              className="h-9 rounded-lg bg-ink-800/70 hairline px-3 text-sm text-paper focus:outline-none focus:border-signal/50"
+              className="h-9 rounded-none bg-black hairline px-3 text-sm text-white focus:outline-none focus:border-white/50"
             >
               <option value="">All types</option>
               {Object.values(LEDGER_TYPE).map((t) => (
@@ -102,13 +102,13 @@ export default async function VendorFinancePage({
                 </option>
               ))}
             </select>
-            <input type="date" name="from" defaultValue={from ? sp.from as string : ''} className="h-9 rounded-lg bg-ink-800/70 hairline px-3 text-sm text-paper" />
-            <input type="date" name="to" defaultValue={to ? sp.to as string : ''} className="h-9 rounded-lg bg-ink-800/70 hairline px-3 text-sm text-paper" />
-            <button type="submit" className="h-9 rounded-full bg-signal/15 px-4 text-sm text-signal hover:bg-signal/25">
+            <input type="date" name="from" defaultValue={from ? sp.from as string : ''} className="h-9 rounded-none bg-black hairline px-3 text-sm text-white" />
+            <input type="date" name="to" defaultValue={to ? sp.to as string : ''} className="h-9 rounded-none bg-black hairline px-3 text-sm text-white" />
+            <button type="submit" className="h-9 rounded-none bg-white/15 px-4 text-sm text-white hover:bg-white/25">
               Apply
             </button>
             {(typeFilter || from || to) && (
-              <Link href="/vendor/finance" className="text-xs text-faint hover:text-paper">
+              <Link href="/vendor/finance" className="text-xs text-white/40 hover:text-white">
                 reset
               </Link>
             )}
@@ -127,12 +127,12 @@ export default async function VendorFinancePage({
                 </Td>
                 <Td className={`tabular-nums ${e.amountPaisa >= 0 ? 'text-success' : 'text-danger'}`}>
                   {e.amountPaisa >= 0 ? '+' : '−'}
-                  {formatPKR(Math.abs(e.amountPaisa))}
+                  {formatUSD(Math.abs(e.amountPaisa))}
                 </Td>
                 <Td className="max-w-md">{e.description}</Td>
                 <Td className="text-xs">
                   {e.vendorOrder?.vendorOrderNo ?? ''}
-                  {e.vendorOrder?.order?.orderNo ? <span className="text-faint"> · {e.vendorOrder.order.orderNo}</span> : ''}
+                  {e.vendorOrder?.order?.orderNo ? <span className="text-white/40"> · {e.vendorOrder.order.orderNo}</span> : ''}
                 </Td>
                 <Td className="text-xs">
                   {e.settled ? (
@@ -144,21 +144,21 @@ export default async function VendorFinancePage({
                       <span className="text-success">eligible</span>
                     )
                   ) : (
-                    <span className="text-faint">—</span>
+                    <span className="text-white/40">—</span>
                   )}
                 </Td>
               </Tr>
             ))}
           </Table>
         )}
-        <p className="mt-3 text-xs text-faint">Showing latest {entries.length} entries (CSV export covers up to 5,000).</p>
+        <p className="mt-3 text-xs text-white/40">Showing latest {entries.length} entries (CSV export covers up to 5,000).</p>
       </section>
 
-      <section className="mt-10 rounded-card hairline bg-ink-900/60 p-6">
+      <section className="mt-10 rounded-card hairline bg-white/[0.02] p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg text-paper">Payout bank account</h2>
-            <p className="mt-1 text-xs text-faint">IBANs are encrypted at rest and displayed masked only.</p>
+            <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Payout bank account</h2>
+            <p className="mt-1 text-xs text-white/40">Bank details are encrypted at rest and displayed masked only.</p>
           </div>
           <BankChangeForm />
         </div>
@@ -166,17 +166,17 @@ export default async function VendorFinancePage({
           {bankAccounts.map((acc) => (
             <li key={acc.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
               <span>
-                <span className="text-paper">{acc.title}</span>
-                <span className="ml-3 text-muted">{acc.bankName}</span>
-                <span className="ml-3 font-mono text-xs text-faint">{maskedFromStored(acc.iban) ?? '••••'}</span>
+                <span className="text-white">{acc.title}</span>
+                <span className="ml-3 text-white/60">{acc.bankName}</span>
+                <span className="ml-3 font-mono text-xs text-white/40">{maskedFromStored(acc.iban) ?? '••••'}</span>
               </span>
               <span className="flex items-center gap-2">
                 {acc.isCurrent ? <Badge tone="success">current</Badge> : <Badge tone="warning">pending verification</Badge>}
-                <span className="text-[11px] text-faint">added {acc.addedAt.toISOString().slice(0, 10)}</span>
+                <span className="text-xs text-white/40">added {acc.addedAt.toISOString().slice(0, 10)}</span>
               </span>
             </li>
           ))}
-          {bankAccounts.length === 0 && <li className="py-4 text-sm text-muted">No bank rows yet — your application snapshot is used until verified separately.</li>}
+          {bankAccounts.length === 0 && <li className="py-4 text-sm text-white/60">No bank rows yet — your application snapshot is used until verified separately.</li>}
         </ul>
       </section>
     </div>

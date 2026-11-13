@@ -25,7 +25,7 @@ vi.mock('@/lib/courier', () => import('../courier'));
 
 const SEEDED_IMAGE = '/products/mazar-light-oversized-tee-black-neon.svg';
 const UPLOADED_IMAGE = '/uploads/0123456789abcdef.webp';
-// A price increase from Rs. 500 to Rs. 650 must await approval on live products.
+// A price increase from $5.00 to $6.50 must await approval on live products.
 const LIVE_PRICE_PAISA = 50_000;
 const CHANGED_PRICE_PAISA = 65_000;
 const STOCK_INCREASE = 5;

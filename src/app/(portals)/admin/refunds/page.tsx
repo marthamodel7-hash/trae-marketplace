@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Prisma } from '@prisma/client';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { StatusPill, EmptyState } from '@/components/ui/primitives';
 import { Table, Td, Tr, Toolbar } from '@/components/ui/table';
@@ -26,11 +26,11 @@ export default async function RefundsPage({ searchParams }: { searchParams: Prom
 
   return (
     <div>
-      <PageHeader title="Refunds" body="Money coming back to customers. Completion requires the actual bank/gateway reference; the order payment status updates automatically." />
+      <PageHeader title="Refunds" body="Money coming back to custome$Completion requires the actual bank/gateway reference; the order payment status updates automatically." />
       <Toolbar>
         <div className="flex gap-2 text-xs">
           {['', 'REQUESTED', 'APPROVED', 'PROCESSING', 'COMPLETED', 'REJECTED'].map((s) => (
-            <Link key={s || 'all'} href={`/admin/refunds${s ? `?status=${s}` : ''}`} className={`rounded-full px-3 py-1 hairline transition-colors ${status === s ? 'bg-info/15 text-info' : 'text-muted hover:text-paper'}`}>
+            <Link key={s || 'all'} href={`/admin/refunds${s ? `?status=${s}` : ''}`} className={`rounded-none px-3 py-1 hairline transition-colors ${status === s ? 'bg-white/15 text-white' : 'text-white/60 hover:text-white'}`}>
               {s ? s.toLowerCase() : 'all'}
             </Link>
           ))}
@@ -43,9 +43,9 @@ export default async function RefundsPage({ searchParams }: { searchParams: Prom
         <Table head={['Order', 'Customer', 'Amount', 'Reason', 'Method', 'Status', 'Bank ref', 'Created', 'Action']}>
           {refunds.map((r) => (
             <Tr key={r.id}>
-              <Td><Link href={`/admin/orders/${r.order.id}`} className="font-mono text-sm text-paper hover:underline">{r.order.orderNo}</Link></Td>
+              <Td><Link href={`/admin/orders/${r.order.id}`} className="font-mono text-sm text-white hover:underline">{r.order.orderNo}</Link></Td>
               <Td>{r.order.user.name}</Td>
-              <Td className="tabular-nums">{formatPKR(r.amountPaisa)}</Td>
+              <Td className="tabular-nums">{formatUSD(r.amountPaisa)}</Td>
               <Td className="max-w-56 truncate text-xs">{r.reason}</Td>
               <Td className="text-xs">{r.method ?? '—'}</Td>
               <Td><StatusPill status={r.status} /></Td>

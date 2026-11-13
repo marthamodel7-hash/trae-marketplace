@@ -6,8 +6,8 @@ import { toast } from '@/components/ui/overlay';
 import { apiFetch, uploadForm, fieldErrors, ClientApiError } from './api-client';
 
 export const DOC_LABELS: Record<string, string> = {
-  CNIC_FRONT: 'CNIC (front)',
-  CNIC_BACK: 'CNIC (back)',
+  CNIC_FRONT: 'Tax ID (front)',
+  CNIC_BACK: 'Tax ID (back)',
   BUSINESS_REG: 'Business registration',
   BANK_PROOF: 'Bank statement / proof',
   NTN: 'NTN certificate',
@@ -181,18 +181,18 @@ export default function ApplicationForm({
 
   if (confirmation) {
     return (
-      <div className="mx-auto max-w-xl rounded-card hairline bg-ink-900/70 p-8 text-center animate-fade-up">
-        <p className="font-display text-xl text-paper">{mode === 'resubmit' ? 'Corrections resubmitted' : 'Application submitted'}</p>
-        <p className="mt-3 text-sm text-muted">
+      <div className="mx-auto max-w-xl rounded-card hairline bg-black/70 p-8 text-center animate-fade-up">
+        <p className="font-display text-xl uppercase tracking-tight text-white text-white">{mode === 'resubmit' ? 'Corrections resubmitted' : 'Application submitted'}</p>
+        <p className="mt-3 text-sm text-white/60">
           {mode === 'resubmit'
             ? 'Your updated application is back in the admin review queue.'
             : 'Your application is now in the admin review queue. The workspace unlocks after approval.'}
         </p>
-        <p className="mt-6 rounded-lg bg-ink-800 px-4 py-3 font-mono text-sm text-signal">Application ID: {confirmation.applicationId}</p>
+        <p className="mt-6 rounded-none bg-black px-4 py-3 font-mono text-sm text-white">Application ID: {confirmation.applicationId}</p>
         {mode === 'anonymous' ? (
-          <div className="mt-6 space-y-3 text-sm text-muted">
+          <div className="mt-6 space-y-3 text-sm text-white/60">
             <p>
-              Sign in any time with <span className="text-paper">{s1.email}</span> and the password you chose to check the status here.
+              Sign in any time with <span className="text-white">{s1.email}</span> and the password you chose to check the status here.
             </p>
             <a href="/auth/login?next=/vendor/application">
               <Button>Go to sign in</Button>
@@ -214,9 +214,9 @@ export default function ApplicationForm({
   return (
     <form onSubmit={onSubmit} className="space-y-8">
       {/* Section 1 — vendor identity & banking */}
-      <section className="rounded-card hairline bg-ink-900/60 p-6">
-        <h2 className="font-display text-lg text-paper">1 · Vendor information</h2>
-        <p className="mt-1 text-xs text-faint">CNIC and IBAN are encrypted at rest and only ever shown masked. Documents are stored privately — never served on the site.</p>
+      <section className="rounded-card hairline bg-white/[0.02] p-6">
+        <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">1 · Vendor information</h2>
+        <p className="mt-1 text-xs text-white/40">Tax ID and bank account are encrypted at rest and only ever shown masked. Documents are stored privately — never served on the site.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field label="Legal name" required error={err('legalName')}>
             <Input value={s1.legalName} onChange={(e) => setField('legalName', e.target.value)} placeholder="Owner / registered entity" />
@@ -224,14 +224,14 @@ export default function ApplicationForm({
           <Field label="Business email" required error={err('email')} hint={mode === 'anonymous' ? 'Also your sign-in email' : undefined}>
             <Input type="email" value={mode === 'anonymous' ? s1.email : accountEmail ?? s1.email} onChange={(e) => setField('email', e.target.value)} disabled={mode !== 'anonymous' && !!accountEmail} />
           </Field>
-          <Field label="Phone" required error={err('phone')} hint="e.g. +92 300 1234567">
-            <Input value={s1.phone} onChange={(e) => setField('phone', e.target.value)} placeholder="+92 3XX XXXXXXX" />
+          <Field label="Phone" required error={err('phone')} hint="e.g. +1 213 555 0147">
+            <Input value={s1.phone} onChange={(e) => setField('phone', e.target.value)} placeholder="+1 (XXX) XXX-XXXX" />
           </Field>
           <Field label="Store name" required error={err('storeName')} hint="Shown to customers on your store page">
             <Input value={s1.storeName} onChange={(e) => setField('storeName', e.target.value)} />
           </Field>
-          <Field label="CNIC number" required error={err('cnicNumber')} hint="Format 12345-1234567-1">
-            <Input value={s1.cnicNumber} onChange={(e) => setField('cnicNumber', e.target.value)} placeholder="•••••-•••••••-•" />
+          <Field label="Tax ID (SSN / EIN)" required error={err('cnicNumber')} hint="SSN 123-45-6789 or EIN 12-3456789">
+            <Input value={s1.cnicNumber} onChange={(e) => setField('cnicNumber', e.target.value)} placeholder="12-3456789" />
           </Field>
           <Field label="Business address" required error={err('businessAddress')}>
             <Input value={s1.businessAddress} onChange={(e) => setField('businessAddress', e.target.value)} placeholder="Street, city" />
@@ -245,10 +245,10 @@ export default function ApplicationForm({
             <Input value={s1.bankAccountTitle} onChange={(e) => setField('bankAccountTitle', e.target.value)} />
           </Field>
           <Field label="Bank name" required error={err('bankName')}>
-            <Input value={s1.bankName} onChange={(e) => setField('bankName', e.target.value)} placeholder="HBL, Meezan, UBL…" />
+            <Input value={s1.bankName} onChange={(e) => setField('bankName', e.target.value)} placeholder="Chase, Bank of America, Wells Fargo…" />
           </Field>
-          <Field label="IBAN" required error={err('iban')} hint="PK00XXXX0000000000000000">
-            <Input value={s1.iban} onChange={(e) => setField('iban', e.target.value)} placeholder="PK…" />
+          <Field label="Bank account (ACH)" required error={err('iban')} hint="9-digit routing + account number">
+            <Input value={s1.iban} onChange={(e) => setField('iban', e.target.value)} placeholder="Routing + account no." />
           </Field>
         </div>
 
@@ -260,17 +260,17 @@ export default function ApplicationForm({
             <Field label="Choose a sign-in password" required hint="At least 10 characters">
               <Input type="password" value={accountPassword} onChange={(e) => setAccountPassword(e.target.value)} />
             </Field>
-            <p className="sm:col-span-2 text-xs text-faint">
-              An account is created for you in <span className="text-paper">pending</span> state — sign in later with this email and password to check the application status.
+            <p className="sm:col-span-2 text-xs text-white/40">
+              An account is created for you in <span className="text-white">pending</span> state — sign in later with this email and password to check the application status.
             </p>
           </div>
         )}
       </section>
 
       {/* Documents */}
-      <section className="rounded-card hairline bg-ink-900/60 p-6">
-        <h2 className="font-display text-lg text-paper">Required & optional documents</h2>
-        <p className="mt-1 text-xs text-faint">
+      <section className="rounded-card hairline bg-white/[0.02] p-6">
+        <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Required & optional documents</h2>
+        <p className="mt-1 text-xs text-white/40">
           Required by platform policy: {requiredDocs.map((t) => DOC_LABELS[t] ?? t).join(', ') || 'none'}. Files are stored outside the public web root.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -278,19 +278,19 @@ export default function ApplicationForm({
             const uploaded = docs.filter((d) => d.type === type);
             const isRequired = requiredDocs.includes(type);
             return (
-              <div key={type} className="rounded-lg bg-ink-800/60 hairline p-4">
+              <div key={type} className="rounded-none bg-black hairline p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm text-paper">
+                  <p className="text-sm text-white">
                     {DOC_LABELS[type]} {isRequired && <span className="text-danger">*</span>}
                   </p>
                   {isRequired && <Badge tone="warning">Required</Badge>}
                 </div>
-                <label className="mt-3 block cursor-pointer text-xs text-signal underline underline-offset-2">
+                <label className="mt-3 block cursor-pointer text-xs text-white underline underline-offset-2">
                   {uploadingDoc === type ? 'Uploading…' : '+ Upload file'}
                   <input type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" className="hidden" disabled={uploadingDoc === type} onChange={(e) => onDocPick(type, e.target.files?.[0])} />
                 </label>
                 {uploaded.map((d) => (
-                  <p key={d.storageKey} className="mt-2 truncate text-[11px] text-success">
+                  <p key={d.storageKey} className="mt-2 truncate text-xs text-success">
                     ✓ {d.fileName} ({Math.round(d.sizeBytes / 1024)} KB)
                   </p>
                 ))}
@@ -303,13 +303,13 @@ export default function ApplicationForm({
       {/* Section 2 — initial products */}
       <section className="space-y-4">
         <div>
-          <h2 className="font-display text-lg text-paper">2 · Initial products</h2>
-          <p className="mt-1 text-xs text-faint">Submit at least one. These enter the catalog as pending items and go live only after admin approval of your application.</p>
+          <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">2 · Initial products</h2>
+          <p className="mt-1 text-xs text-white/40">Submit at least one. These enter the catalog as pending items and go live only after admin approval of your application.</p>
         </div>
         {products.map((p, idx) => (
-          <div key={p.key} className="rounded-card hairline bg-ink-900/60 p-6">
+          <div key={p.key} className="rounded-card hairline bg-white/[0.02] p-6">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-paper">Product {idx + 1}</p>
+              <p className="text-sm font-medium text-white">Product {idx + 1}</p>
               {products.length > 1 && (
                 <Button type="button" variant="ghost" size="sm" onClick={() => setProducts((prev) => prev.filter((x) => x.key !== p.key))}>
                   Remove
@@ -329,7 +329,7 @@ export default function ApplicationForm({
                   ))}
                 </Select>
               </Field>
-              <Field label="Price (Rs.)" required error={err(`products.${idx}.pricePaisa`)} hint="e.g. 3500">
+              <Field label="Price ($.)" required error={err(`products.${idx}.pricePaisa`)} hint="e.g. 3500">
                 <Input inputMode="numeric" value={p.priceRupees} onChange={(e) => setProduct(p.key, { priceRupees: e.target.value })} />
               </Field>
               <Field label="Fabric" required error={err(`products.${idx}.fabric`)} hint="e.g. 240 GSM cotton">
@@ -354,16 +354,16 @@ export default function ApplicationForm({
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   multiple
-                  className="block w-full text-xs text-muted file:mr-3 file:rounded-full file:hairline file:bg-ink-800 file:px-3 file:py-1.5 file:text-xs file:text-paper"
+                  className="block w-full text-xs text-white/60 file:mr-3 file:rounded-none file:hairline file:bg-black file:px-3 file:py-1.5 file:text-xs file:text-white"
                   onChange={(e) => onProductImagePick(p.key, e.target.files)}
                 />
               </Field>
               {p.images.length > 0 && (
                 <div className="sm:col-span-2 flex flex-wrap gap-2">
                   {p.images.map((url) => (
-                    <span key={url} className="inline-flex items-center gap-2 rounded-full bg-success/10 px-3 py-1 text-[11px] text-success">
+                    <span key={url} className="inline-flex items-center gap-2 rounded-none bg-success/10 px-3 py-1 text-xs text-success">
                       ✓ uploaded
-                      <button type="button" className="text-faint hover:text-danger" onClick={() => setProduct(p.key, { images: p.images.filter((i) => i !== url) })} aria-label="Remove image">
+                      <button type="button" className="text-white/40 hover:text-danger" onClick={() => setProduct(p.key, { images: p.images.filter((i) => i !== url) })} aria-label="Remove image">
                         ✕
                       </button>
                     </span>

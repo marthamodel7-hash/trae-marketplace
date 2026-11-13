@@ -102,8 +102,8 @@ export function AdminActionForm({
 
       {useModal && (
         <Modal open={open} onClose={() => !busy && setOpen(false)} title={modalTitle ?? (typeof label === 'string' ? label : 'Confirm action')} wide={wide ?? Boolean(fields && fields.length > 3)}>
-          {confirmBody && <p className="mb-4 text-sm text-muted">{confirmBody}</p>}
-          {hint && <p className={confirmBody ? 'mb-4 -mt-2 text-xs text-faint' : 'mb-4 text-xs text-faint'}>{hint}</p>}
+          {confirmBody && <p className="mb-4 text-sm text-white/60">{confirmBody}</p>}
+          {hint && <p className={confirmBody ? 'mb-4 -mt-2 text-xs text-white/40' : 'mb-4 text-xs text-white/40'}>{hint}</p>}
           {fields && fields.length > 0 && (
             <div className="space-y-4">
               {fields.map((f) => (
@@ -120,7 +120,7 @@ export function AdminActionForm({
                       ))}
                     </Select>
                   ) : f.kind === 'checkbox' ? (
-                    <span className="flex items-center gap-2 text-sm text-paper">
+                    <span className="flex items-center gap-2 text-sm text-white">
                       <input type="checkbox" checked={Boolean(values[f.name])} onChange={(e) => setV(f.name, e.target.checked)} className="size-4 accent-[var(--color-signal)]" />
                       {f.label}
                     </span>

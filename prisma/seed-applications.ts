@@ -32,7 +32,7 @@ const applicants: {
 }[] = [
   {
     store: 'Chenille Cartel', slug: 'chenille-cartel', legal: 'Ayesha Noor', city: 'New York',
-    email: 'ayesha@chenillecartel.pk', cnic: '35202-1234567-1', iban: 'PK36SCBL0000001111111201',
+    email: 'ayesha@chenillecartel.com', cnic: '12-3456789', iban: '021000021 111222333',
     note: 'Women-led small-batch label; first collection ready for review.',
     products: [
       { title: 'Cartel Logo Boxy Hoodie — Sand', cat: 'hoodies', priceUsd: 89, fabric: '450gsm loopback cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Sand', 'Jet'], stock: 20, desc: 'Heavyweight loopback hoodie with puff-print chest logo. Sample batch of 20.' },
@@ -41,8 +41,8 @@ const applicants: {
   },
   {
     store: 'Tuck & Tension', slug: 'tuck-tension', legal: 'Faisal Karim', city: 'Los Angeles',
-    email: 'faisal@tucktension.pk', cnic: '35102-7654321-4', iban: 'PK02BAHL0000003333001',
-    note: 'Tailoring-trained founder pivoting to streetwear; NTN registration attached.',
+    email: 'faisal@tucktension.com', cnic: '98-7654321', iban: '121042882 444555666',
+    note: 'Tailoring-trained founder pivoting to streetwear; EIN registration attached.',
     products: [
       { title: 'Deconstructed Overshirt — Charcoal', cat: 'jackets', priceUsd: 110, fabric: 'Wool-blend flannel', sizes: ['M', 'L', 'XL'], colors: ['Charcoal', 'Ink'], stock: 12, desc: 'Raw-edge overshirt with exposed placket stitching.' },
       { title: 'Seam Line Tee — Ecru', cat: 'graphic-tees', priceUsd: 35, fabric: '220gsm cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Ecru'], stock: 40, desc: 'Minimal side-seam graphic print on a structured ecru body.' },
@@ -50,7 +50,7 @@ const applicants: {
   },
   {
     store: 'Neon Mazar', slug: 'neon-mazar', legal: 'Hina Sahib', city: 'Austin',
-    email: 'hina@neonmazar.pk', cnic: '31202-5551234-8', iban: 'PK18MEBL0000007777002',
+    email: 'hina@neonmazar.com', cnic: '74-5551234', iban: '111000614 777888999',
     note: 'Shrine-inspired prints in neon palettes; applying with a single hero product.',
     products: [
       { title: 'Mazar Light Oversized Tee — Black/Neon', cat: 'oversized-tees', priceUsd: 38, fabric: '240gsm combed cotton', sizes: ['M', 'L', 'XL'], colors: ['Black'], stock: 30, desc: 'Drop-shoulder tee with neon shrine-lights back print.' },
@@ -81,7 +81,7 @@ async function main() {
         phone: user.phone ?? '', description: `${a.store} — ${a.note} (Dev fixture content)`,
         businessAddress: `Studio 7, ${a.city}, USA`,
         cnicNumber: encryptSecret(a.cnic), bankAccountTitle: `${a.legal} / ${a.store}`,
-        iban: encryptSecret(a.iban), bankName: 'Bank of Punjab', status: 'PENDING', commissionBps: null,
+        iban: encryptSecret(a.iban), bankName: 'Chase Bank', status: 'PENDING', commissionBps: null,
       },
     });
     const app = await prisma.vendorApplication.create({

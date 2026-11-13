@@ -4,11 +4,11 @@ import { requireUser } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
 import { verifyPassword, hashPassword } from '@/lib/auth';
 import { ApiError } from '@/lib/api';
-import { pkPhone, password as passwordSchema } from '@/lib/validation';
+import { usPhone, password as passwordSchema } from '@/lib/validation';
 
 const profileSchema = z.object({
   name: z.string().trim().min(2).max(80),
-  phone: pkPhone.optional().or(z.literal('')),
+  phone: usPhone.optional().or(z.literal('')),
 });
 
 export const PATCH = api(async (req: Request) => {

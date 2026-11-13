@@ -2,7 +2,7 @@ import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
 import { PageHeader, StatCard } from '@/components/layout/portal-shell';
 import { EmptyState } from '@/components/ui/primitives';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { COD_STATUS, LEDGER_TYPE, ORDER_STATUS, PAYMENT_STATUS, PRODUCT_STATUS, RETURN_STATUS, VENDOR_STATUS, VERSION_STATUS } from '@/lib/enums';
 import { getSetting } from '@/lib/settings';
 import { SETTINGS_KEYS } from '@/lib/enums';
@@ -124,25 +124,25 @@ export default async function AdminDashboardPage() {
       <PageHeader title="Operations Dashboard" body={`Signed in as ${admin.name}. Live platform metrics — all figures aggregated from the database, nothing mocked.`} />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="GMV (confirmed+)" value={formatPKR(gmv)} sub={`${totalOrders.toLocaleString()} orders total`} />
-        <StatCard label="Commission earned" value={formatPKR(commissionEarned)} sub={`default ${(defaultBps / 100).toFixed(1)}%`} tone="up" />
+        <StatCard label="GMV (confirmed+)" value={formatUSD(gmv)} sub={`${totalOrders.toLocaleString()} orders total`} />
+        <StatCard label="Commission earned" value={formatUSD(commissionEarned)} sub={`default ${(defaultBps / 100).toFixed(1)}%`} tone="up" />
         <StatCard label="Customers" value={totalCustomers.toLocaleString()} />
         <StatCard label="Approved vendors" value={totalVendors.toLocaleString()} sub={pendingVendors ? `${pendingVendors} pending` : undefined} />
-        <StatCard label="Pending payouts" value={formatPKR(payoutsPendingAmt)} />
+        <StatCard label="Pending payouts" value={formatUSD(payoutsPendingAmt)} />
         <StatCard label="Shipments delivered" value={shipmentsDelivered.toLocaleString()} sub={`${shipmentsOpen} open`} />
         <StatCard label="Open returns" value={openReturns.toLocaleString()} />
-        <StatCard label="Refunds issued" value={formatPKR(refundsIssued._sum.amountPaisa ?? 0)} sub={`${refundsIssued._count} refunds`} />
+        <StatCard label="Refunds issued" value={formatUSD(refundsIssued._sum.amountPaisa ?? 0)} sub={`${refundsIssued._count} refunds`} />
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-card hairline bg-ink-900/70 p-5">
-          <p className="mb-1 font-display text-base text-paper">Orders per day (30d)</p>
-          <p className="mb-4 text-xs text-faint">Confirmed + all-status orders placed daily</p>
+        <div className="rounded-card hairline bg-black/70 p-5">
+          <p className="mb-1 font-display text-base uppercase tracking-tight text-white text-white">Orders per day (30d)</p>
+          <p className="mb-4 text-xs text-white/40">Confirmed + all-status orders placed daily</p>
           <OrdersTrendChart data={trend} />
         </div>
-        <div className="rounded-card hairline bg-ink-900/70 p-5">
-          <p className="mb-1 font-display text-base text-paper">Net revenue by top 5 vendors</p>
-          <p className="mb-4 text-xs text-faint">Posted SALE minus COMMISSION from the ledger</p>
+        <div className="rounded-card hairline bg-black/70 p-5">
+          <p className="mb-1 font-display text-base uppercase tracking-tight text-white text-white">Net revenue by top 5 vendors</p>
+          <p className="mb-4 text-xs text-white/40">Posted SALE minus COMMISSION from the ledger</p>
           {topVendors.length === 0 ? (
             <EmptyState title="No sales posted yet" />
           ) : (
@@ -152,35 +152,35 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="rounded-card hairline bg-ink-900/70 p-5">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">Pending work</p>
+        <div className="rounded-card hairline bg-black/70 p-5">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">Pending work</p>
           <div className="space-y-1.5">
             {pendingWork.map((p) => (
-              <Link key={p.href} href={p.href} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-white/[0.04] hover:text-paper">
+              <Link key={p.href} href={p.href} className="flex items-center justify-between rounded-none px-3 py-2 text-sm text-white/60 transition-colors hover:bg-white/[0.04] hover:text-white">
                 <span>{p.label}</span>
-                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${p.count > 0 ? 'bg-info/15 text-info' : 'bg-ink-700 text-faint'}`}>{p.count}</span>
+                <span className={`rounded-none px-2 py-0.5 text-xs font-semibold tabular-nums ${p.count > 0 ? 'bg-white/15 text-white' : 'bg-black text-white/40'}`}>{p.count}</span>
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="rounded-card hairline bg-ink-900/70 p-5 lg:col-span-2">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">COD reconciliation status</p>
+        <div className="rounded-card hairline bg-black/70 p-5 lg:col-span-2">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">COD reconciliation status</p>
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-lg bg-ink-800/60 p-4">
-              <p className="text-xs text-faint">Outstanding (awaiting → remitted)</p>
-              <p className="mt-1 font-display text-xl text-paper">{formatPKR(codAwaiting)}</p>
+            <div className="rounded-none bg-black p-4">
+              <p className="text-xs text-white/40">Outstanding (awaiting → remitted)</p>
+              <p className="mt-1 font-display text-xl uppercase tracking-tight text-white text-white">{formatUSD(codAwaiting)}</p>
               <p className="mt-1 text-xs text-warning">Not counted as revenue until reconciled</p>
             </div>
-            <div className="rounded-lg bg-ink-800/60 p-4">
-              <p className="text-xs text-faint">Reconciled (net remitted)</p>
-              <p className="mt-1 font-display text-xl text-success">{formatPKR(codReconciled)}</p>
-              <p className="mt-1 text-xs text-faint">Deferred SALE/COMMISSION posted on reconcile</p>
+            <div className="rounded-none bg-black p-4">
+              <p className="text-xs text-white/40">Reconciled (net remitted)</p>
+              <p className="mt-1 font-display text-xl uppercase tracking-tight text-white text-success">{formatUSD(codReconciled)}</p>
+              <p className="mt-1 text-xs text-white/40">Deferred SALE/COMMISSION posted on reconcile</p>
             </div>
           </div>
           <div className="mt-4 flex gap-2 text-xs">
-            <Link href="/admin/cod-reconciliation" className="text-info hover:underline">Open reconciliation desk →</Link>
-            <Link href="/admin/finance" className="text-info hover:underline">Full ledger →</Link>
+            <Link href="/admin/cod-reconciliation" className="text-white hover:underline">Open reconciliation desk →</Link>
+            <Link href="/admin/finance" className="text-white hover:underline">Full ledger →</Link>
           </div>
         </div>
       </div>

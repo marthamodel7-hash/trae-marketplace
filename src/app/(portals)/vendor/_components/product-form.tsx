@@ -146,10 +146,10 @@ export default function ProductForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
-      <section className="rounded-card hairline bg-ink-900/60 p-6">
-        <h2 className="font-display text-lg text-paper">Product details</h2>
+      <section className="rounded-card hairline bg-white/[0.02] p-6">
+        <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Product details</h2>
         {published && (
-          <p className="mt-2 rounded-lg bg-warning/10 px-4 py-2.5 text-xs text-warning">
+          <p className="mt-2 rounded-none bg-warning/10 px-4 py-2.5 text-xs text-warning">
             This product is live. Any change you submit here goes through admin review — the published listing stays untouched until approved.
           </p>
         )}
@@ -177,39 +177,39 @@ export default function ProductForm({
           <Field label="Brand label (optional)" error={err('brandLabel')}>
             <Input value={brandLabel} onChange={(e) => setBrandLabel(e.target.value)} placeholder="Shown on the storefront" />
           </Field>
-          <Field label="Base price (Rs.)" required error={err('pricePaisa')} hint="e.g. 3,500 — paisa rounding handled automatically">
+          <Field label="Base price ($.)" required error={err('pricePaisa')} hint="e.g. 3,500 — paisa rounding handled automatically">
             <Input inputMode="numeric" value={priceRupees} onChange={(e) => setPriceRupees(e.target.value)} />
           </Field>
-          <Field label="Compare-at price (Rs., optional)" error={err('compareAtPaisa')} hint="Only for a genuine discount">
+          <Field label="Compare-at price ($., optional)" error={err('compareAtPaisa')} hint="Only for a genuine discount">
             <Input inputMode="numeric" value={compareAtRupees} onChange={(e) => setCompareAtRupees(e.target.value)} />
           </Field>
         </div>
       </section>
 
-      <section className="rounded-card hairline bg-ink-900/60 p-6">
-        <h2 className="font-display text-lg text-paper">Images</h2>
-        <p className="mt-1 text-xs text-faint">jpg / png / webp · up to 4 MB · first image is the cover. 4:5 vertical shots work best.</p>
+      <section className="rounded-card hairline bg-white/[0.02] p-6">
+        <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Images</h2>
+        <p className="mt-1 text-xs text-white/40">jpg / png / webp · up to 4 MB · first image is the cover. 4:5 vertical shots work best.</p>
         <div className="mt-4">
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
             multiple
             disabled={uploading}
-            className="block w-full text-sm text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-signal/15 file:px-4 file:py-2 file:text-sm file:text-signal"
+            className="block w-full text-sm text-white/60 file:mr-4 file:cursor-pointer file:rounded-none file:border-0 file:bg-white/15 file:px-4 file:py-2 file:text-sm file:text-white"
             onChange={(e) => onPickImages(e.target.files)}
           />
         </div>
         {images.length > 0 && (
           <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
             {images.map((url, i) => (
-              <div key={url} className="group relative aspect-[4/5] overflow-hidden rounded-lg hairline bg-ink-800">
+              <div key={url} className="group relative aspect-[4/5] overflow-hidden rounded-none hairline bg-black">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={url} alt={`Product image ${i + 1}`} className="size-full object-cover" />
                 {i === 0 && <span className="absolute left-1.5 top-1.5"><Badge tone="signal">cover</Badge></span>}
                 <button
                   type="button"
                   onClick={() => setImages((prev) => prev.filter((u) => u !== url))}
-                  className="absolute right-1.5 top-1.5 hidden size-6 items-center justify-center rounded-full bg-ink-950/80 text-xs text-danger group-hover:flex"
+                  className="absolute right-1.5 top-1.5 hidden size-6 items-center justify-center rounded-none bg-black text-xs text-danger group-hover:flex"
                   aria-label="Remove image"
                 >
                   ✕
@@ -220,8 +220,8 @@ export default function ProductForm({
         )}
       </section>
 
-      <section className="rounded-card hairline bg-ink-900/60 p-6">
-        <h2 className="font-display text-lg text-paper">Variants</h2>
+      <section className="rounded-card hairline bg-white/[0.02] p-6">
+        <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Variants</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="Sizes" required hint="comma-separated">
             <Input value={sizesText} onChange={(e) => setSizesText(e.target.value)} placeholder="S,M,L,XL" />
@@ -230,18 +230,18 @@ export default function ProductForm({
             <Input value={colorsText} onChange={(e) => setColorsText(e.target.value)} placeholder="Black,Off-white" />
           </Field>
         </div>
-        <p className="mt-4 text-xs text-faint">
+        <p className="mt-4 text-xs text-white/40">
           {sizes.length * colors.length} combinations · stock{published ? ' changes are queued for review (increases only via this form)' : ' per variant'}
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-faint">
+              <tr className="border-b border-hairline text-xs font-bold uppercase tracking-widestr text-white/40">
                 <th className="py-2 pr-4 font-medium">Size</th>
                 <th className="py-2 pr-4 font-medium">Color</th>
                 <th className="py-2 pr-4 font-medium">Stock</th>
                 {published && <th className="py-2 pr-4 font-medium">Current</th>}
-                <th className="py-2 font-medium">Price Δ (Rs.)</th>
+                <th className="py-2 font-medium">Price Δ ($.)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -252,8 +252,8 @@ export default function ProductForm({
                   const cur = currentStock[k];
                   return (
                     <tr key={k} className="hover:bg-white/[0.02]">
-                      <td className="py-2 pr-4 text-paper">{size}</td>
-                      <td className="py-2 pr-4 text-muted">{color}</td>
+                      <td className="py-2 pr-4 text-white">{size}</td>
+                      <td className="py-2 pr-4 text-white/60">{color}</td>
                       <td className="py-2 pr-3">
                         <Input
                           inputMode="numeric"
@@ -262,7 +262,7 @@ export default function ProductForm({
                           onChange={(e) => setVariant(k, { stock: Math.max(0, Math.floor(Number(e.target.value || 0))) })}
                         />
                       </td>
-                      {published && <td className="py-2 pr-4 tabular-nums text-faint">{cur ?? 'new'}</td>}
+                      {published && <td className="py-2 pr-4 tabular-nums text-white/40">{cur ?? 'new'}</td>}
                       <td className="py-2">
                         <Input
                           inputMode="numeric"

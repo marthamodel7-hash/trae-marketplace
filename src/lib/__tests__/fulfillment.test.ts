@@ -149,9 +149,9 @@ describe('advanceShipment — courier flow drives delivery + ledger', () => {
     const order = await makeOrder({ lines: [{ qty: 2, unitPaisa: 40_000, vendorProfileId: profile.id }] });
     const shipment = await bookDeliverable(order, user, order.vendorOrder.id);
 
-    await advanceShipment(shipment.id, 'PICKED_UP', 'Lahore hub');
+    await advanceShipment(shipment.id, 'PICKED_UP', 'Los Angeles hub');
     await advanceShipment(shipment.id, 'IN_TRANSIT', 'Multan');
-    await advanceShipment(shipment.id, 'OUT_FOR_DELIVERY', 'Lahore');
+    await advanceShipment(shipment.id, 'OUT_FOR_DELIVERY', 'Los Angeles');
     await expect(ledgerFor(order.vendorOrder.id)).resolves.toHaveLength(0); // nothing before delivery
 
     await advanceShipment(shipment.id, 'DELIVERED', 'Doorstep');

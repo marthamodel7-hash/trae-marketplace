@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PRODUCT_STATUS, VERSION_STATUS } from '@/lib/enums';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { Badge, EmptyState, StatusPill } from '@/components/ui/primitives';
@@ -74,12 +74,12 @@ export default async function VendorProductsPage({
             name="q"
             defaultValue={q}
             placeholder="Search title…"
-            className="h-9 w-52 rounded-lg bg-ink-800/70 hairline px-3 text-sm text-paper placeholder:text-faint focus:outline-none focus:border-signal/50"
+            className="h-9 w-52 rounded-none bg-black hairline px-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/50"
           />
           <select
             name="status"
             defaultValue={status}
-            className="h-9 rounded-lg bg-ink-800/70 hairline px-3 text-sm text-paper focus:outline-none focus:border-signal/50"
+            className="h-9 rounded-none bg-black hairline px-3 text-sm text-white focus:outline-none focus:border-white/50"
           >
             <option value="">All statuses</option>
             {STATUSES.map((s) => (
@@ -88,11 +88,11 @@ export default async function VendorProductsPage({
               </option>
             ))}
           </select>
-          <button type="submit" className="h-9 rounded-full bg-signal/15 px-4 text-sm text-signal hover:bg-signal/25">
+          <button type="submit" className="h-9 rounded-none bg-white/15 px-4 text-sm text-white hover:bg-white/25">
             Filter
           </button>
           {(q || status) && (
-            <Link href="/vendor/products" className="text-xs text-faint hover:text-paper">
+            <Link href="/vendor/products" className="text-xs text-white/40 hover:text-white">
               reset
             </Link>
           )}
@@ -112,23 +112,23 @@ export default async function VendorProductsPage({
             return (
               <Tr key={p.id}>
                 <Td>
-                  <Link href={`/vendor/products/${p.id}`} className="text-paper hover:text-signal">
+                  <Link href={`/vendor/products/${p.id}`} className="text-white hover:text-white">
                     {p.title}
                   </Link>
-                  <p className="mt-0.5 text-xs text-faint">{p.category.name}</p>
+                  <p className="mt-0.5 text-xs text-white/40">{p.category.name}</p>
                 </Td>
                 <Td>
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusPill status={p.status} />
                     {pendingVersionIds.has(p.id) && <Badge tone="warning">change pending</Badge>}
-                    {p.status === PRODUCT_STATUS.REJECTED && p.rejectionReason && <span className="text-[11px] text-danger">{p.rejectionReason}</span>}
+                    {p.status === PRODUCT_STATUS.REJECTED && p.rejectionReason && <span className="text-xs text-danger">{p.rejectionReason}</span>}
                   </div>
                 </Td>
-                <Td className="tabular-nums text-paper">{formatPKR(p.basePricePaisa)}</Td>
+                <Td className="tabular-nums text-white">{formatUSD(p.basePricePaisa)}</Td>
                 <Td className={stock <= 5 ? 'text-warning' : ''}>{stock}</Td>
                 <Td className="text-xs">{p.updatedAt.toISOString().slice(0, 10)}</Td>
                 <Td>
-                  <Link href={`/vendor/products/${p.id}`} className="text-xs text-signal hover:underline">
+                  <Link href={`/vendor/products/${p.id}`} className="text-xs text-white hover:underline">
                     Edit →
                   </Link>
                 </Td>
@@ -140,9 +140,9 @@ export default async function VendorProductsPage({
 
       {pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm">
-          {page > 1 ? <Link className="text-signal hover:underline" href={href(page - 1)}>← Previous</Link> : <span />}
-          <span className="text-xs text-faint">page {page} of {pages}</span>
-          {page < pages ? <Link className="text-signal hover:underline" href={href(page + 1)}>Next →</Link> : <span />}
+          {page > 1 ? <Link className="text-white hover:underline" href={href(page - 1)}>← Previous</Link> : <span />}
+          <span className="text-xs text-white/40">page {page} of {pages}</span>
+          {page < pages ? <Link className="text-white hover:underline" href={href(page + 1)}>Next →</Link> : <span />}
         </div>
       )}
     </div>

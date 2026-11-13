@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-export const pkPhone = z
-  .string()
-  .trim()
-  .regex(/^(\+92|0)(3\d{2}|[2-9]\d{2,3})-?\d{6,8}$/, 'Enter a valid Pakistani phone number (e.g. +92 300 1234567)');
-
 /** US phone: 10 digits, optional +1 country code and separators — e.g. +1 213 555 0147 */
 export const usPhone = z
   .string()
@@ -20,15 +15,17 @@ export const US_STATES = [
   'West Virginia', 'Wisconsin', 'Wyoming',
 ] as const;
 
+/** US tax ID: SSN 123-45-6789 or EIN 12-3456789 (dashes optional) */
 export const cnic = z
   .string()
   .trim()
-  .regex(/^\d{5}-?\d{7}-?\d$/, 'Enter a valid CNIC (format: 12345-1234567-1)');
+  .regex(/^(\d{3}-?\d{2}-?\d{4}|\d{2}-?\d{7})$/, 'Enter a valid SSN (123-45-6789) or EIN (12-3456789)');
 
+/** US bank account for ACH payouts: 9-digit routing + account number, or plain account digits */
 export const iban = z
   .string()
   .trim()
-  .regex(/^PK\d{2}[A-Z]{4}\d{16}$/i, 'Enter a valid IBAN (PK + 2 check digits + 4-letter bank code + 16 digits)');
+  .regex(/^[0-9A-Za-z][0-9A-Za-z\s-]{7,33}$/, 'Enter a valid bank routing + account number (8–34 characters)');
 
 export const password = z.string().min(10, 'Password must be at least 10 characters').max(128);
 
@@ -59,7 +56,7 @@ export const addressSchema = z.object({
 export const vendorApplicationSchema = z.object({
   legalName: z.string().trim().min(2).max(100),
   email: z.string().trim().toLowerCase().email(),
-  phone: pkPhone,
+  phone: usPhone,
   storeName: z.string().trim().min(2).max(80),
   description: z.string().trim().min(20, 'Tell customers about your brand (20+ characters)').max(2000),
   cnicNumber: cnic,

@@ -52,13 +52,13 @@ export default function InventoryTable({ rows }: { rows: InventoryRow[] }) {
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Input className="h-9 w-64" placeholder="Search product, SKU, size, color…" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <span className="text-xs text-faint">{filtered.length} of {rows.length} variants · {totalLow} low-stock</span>
+        <span className="text-xs text-white/40">{filtered.length} of {rows.length} variants · {totalLow} low-stock</span>
       </div>
 
-      <div className="overflow-x-auto rounded-card hairline bg-ink-900/60">
+      <div className="overflow-x-auto rounded-card hairline bg-white/[0.02]">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-faint">
+            <tr className="border-b border-hairline text-xs font-bold uppercase tracking-widestr text-white/40">
               <th className="px-4 py-3 font-medium">Product</th>
               <th className="px-4 py-3 font-medium">SKU</th>
               <th className="px-4 py-3 font-medium">Size / Color</th>
@@ -74,14 +74,14 @@ export default function InventoryTable({ rows }: { rows: InventoryRow[] }) {
               return (
                 <tr key={r.variantId} className="hover:bg-white/[0.03]">
                   <td className="px-4 py-3">
-                    <span className="text-paper">{r.title}</span>{' '}
+                    <span className="text-white">{r.title}</span>{' '}
                     {r.productStatus !== 'PUBLISHED' && <Badge tone="neutral">{r.productStatus.toLowerCase()}</Badge>}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-faint">{r.sku}</td>
-                  <td className="px-4 py-3 text-muted">
+                  <td className="px-4 py-3 font-mono text-xs text-white/40">{r.sku}</td>
+                  <td className="px-4 py-3 text-white/60">
                     {r.size} / {r.color}
                   </td>
-                  <td className={`px-4 py-3 tabular-nums ${r.stock === 0 ? 'text-danger' : r.stock <= 5 ? 'text-warning' : 'text-paper'}`}>{r.stock}</td>
+                  <td className={`px-4 py-3 tabular-nums ${r.stock === 0 ? 'text-danger' : r.stock <= 5 ? 'text-warning' : 'text-white'}`}>{r.stock}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <Input
@@ -100,7 +100,7 @@ export default function InventoryTable({ rows }: { rows: InventoryRow[] }) {
                       >
                         Set
                       </Button>
-                      {invalid && <span className="text-[11px] text-danger">increase blocked</span>}
+                      {invalid && <span className="text-xs text-danger">increase blocked</span>}
                     </div>
                   </td>
                 </tr>
@@ -108,7 +108,7 @@ export default function InventoryTable({ rows }: { rows: InventoryRow[] }) {
             })}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-sm text-muted">
+                <td colSpan={5} className="px-4 py-10 text-center text-sm text-white/60">
                   No variants match “{query}”.
                 </td>
               </tr>
@@ -117,8 +117,8 @@ export default function InventoryTable({ rows }: { rows: InventoryRow[] }) {
         </table>
       </div>
 
-      <p className="mt-3 text-xs text-faint">
-        Direct edits here can only <span className="text-paper">decrease</span> stock (oversold/unavailable items) and are audit-logged. Increasing stock is a catalog
+      <p className="mt-3 text-xs text-white/40">
+        Direct edits here can only <span className="text-white">decrease</span> stock (oversold/unavailable items) and are audit-logged. Increasing stock is a catalog
         change — submit it from the product page so it goes through review.
       </p>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { EmptyState, StatusPill } from '@/components/ui/primitives';
 import { Table, Tr, Td, Toolbar } from '@/components/ui/table';
@@ -62,12 +62,12 @@ export default async function VendorOrdersPage({
             name="q"
             defaultValue={q}
             placeholder="Search VND- / order no…"
-            className="h-9 w-56 rounded-lg bg-ink-800/70 hairline px-3 text-sm text-paper placeholder:text-faint focus:outline-none focus:border-signal/50"
+            className="h-9 w-56 rounded-none bg-black hairline px-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/50"
           />
-          <button type="submit" className="h-9 rounded-full bg-signal/15 px-4 text-sm text-signal hover:bg-signal/25">
+          <button type="submit" className="h-9 rounded-none bg-white/15 px-4 text-sm text-white hover:bg-white/25">
             Search
           </button>
-          <Link href={`/vendor/orders?scope=${scope === 'open' ? 'all' : 'open'}${q ? `&q=${encodeURIComponent(q)}` : ''}`} className="text-xs text-faint hover:text-paper">
+          <Link href={`/vendor/orders?scope=${scope === 'open' ? 'all' : 'open'}${q ? `&q=${encodeURIComponent(q)}` : ''}`} className="text-xs text-white/40 hover:text-white">
             show {scope === 'open' ? 'all' : 'only open'}
           </Link>
         </form>
@@ -83,17 +83,17 @@ export default async function VendorOrdersPage({
           {orders.map((vo) => (
             <Tr key={vo.id}>
               <Td>
-                <Link href={`/vendor/orders/${vo.id}`} className="text-paper hover:text-signal">
+                <Link href={`/vendor/orders/${vo.id}`} className="text-white hover:text-white">
                   {vo.vendorOrderNo}
                 </Link>
               </Td>
               <Td className="text-xs">{vo.order.orderNo}</Td>
               <Td>
                 <StatusPill status={vo.order.paymentStatus} />
-                <p className="mt-1 text-[11px] text-faint">{vo.order.paymentMethod}</p>
+                <p className="mt-1 text-xs text-white/40">{vo.order.paymentMethod}</p>
               </Td>
               <Td>{vo.items.length}</Td>
-              <Td className="tabular-nums text-paper">{formatPKR(vo.itemsTotalPaisa)}</Td>
+              <Td className="tabular-nums text-white">{formatUSD(vo.itemsTotalPaisa)}</Td>
               <Td>
                 <StatusPill status={vo.fulfillmentStatus} />
               </Td>
@@ -105,9 +105,9 @@ export default async function VendorOrdersPage({
 
       {pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm">
-          {page > 1 ? <Link className="text-signal hover:underline" href={href(page - 1)}>← Previous</Link> : <span />}
-          <span className="text-xs text-faint">page {page} of {pages}</span>
-          {page < pages ? <Link className="text-signal hover:underline" href={href(page + 1)}>Next →</Link> : <span />}
+          {page > 1 ? <Link className="text-white hover:underline" href={href(page - 1)}>← Previous</Link> : <span />}
+          <span className="text-xs text-white/40">page {page} of {pages}</span>
+          {page < pages ? <Link className="text-white hover:underline" href={href(page + 1)}>Next →</Link> : <span />}
         </div>
       )}
     </div>

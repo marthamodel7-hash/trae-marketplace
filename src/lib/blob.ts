@@ -7,7 +7,7 @@ import { get, head, put } from '@vercel/blob';
  * Two separate stores are expected in production because this app has two
  * different confidentiality classes:
  *  - BLOB_PUBLIC_STORE_ID  — product images, store logos/banners (public URLs)
- *  - BLOB_PRIVATE_STORE_ID — CNIC/bank docs, payment proofs, return evidence
+ *  - BLOB_PRIVATE_STORE_ID — tax ID / bank docs, payment proofs, return evidence
  *
  * On Vercel the SDK authenticates with the deployment OIDC token, so only the
  * store ids have to be present. For local development or CI, dedicated

@@ -58,25 +58,25 @@ export function CodBatchReconcile({ rows }: { rows: Row[] }) {
     }
   }
 
-  const rs = (p: number) => `Rs. ${Math.abs(p / 100).toLocaleString('en-PK')}`;
+  const $ = (p: number) => `$${Math.abs(p / 100).toLocaleString('en-US')}`;
 
   return (
-    <div className="rounded-card hairline bg-ink-900/70 p-5">
-      <p className="mb-1 font-display text-base text-paper">Batch reconcile</p>
-      <p className="mb-4 text-xs text-faint">Select COD collections remitted by the courier batch, enter what actually arrived, and reconcile. On RECONCILED the service posts the deferred SALE/COMMISSION ledger for the COD sub-orders.</p>
+    <div className="rounded-card hairline bg-black/70 p-5">
+      <p className="mb-1 font-display text-base uppercase tracking-tight text-white text-white">Batch reconcile</p>
+      <p className="mb-4 text-xs text-white/40">Select COD collections remitted by the courier batch, enter what actually arrived, and reconcile. On RECONCILED the service posts the deferred SALE/COMMISSION ledger for the COD sub-orders.</p>
 
-      <div className="mb-4 max-h-72 overflow-y-auto rounded-lg hairline">
+      <div className="mb-4 max-h-72 overflow-y-auto rounded-none hairline">
         {rows.length === 0 ? (
-          <p className="p-4 text-sm text-muted">Nothing outstanding to reconcile.</p>
+          <p className="p-4 text-sm text-white/60">Nothing outstanding to reconcile.</p>
         ) : (
           rows.map((r) => (
             <label key={r.id} className="flex cursor-pointer items-center gap-3 border-b border-white/5 px-3 py-2 text-sm hover:bg-white/[0.03]">
               <input type="checkbox" checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="size-4 accent-[var(--color-info)]" />
               <span className="min-w-0 flex-1">
-                <span className="text-paper">{r.label}</span>
-                <span className="block truncate text-xs text-faint">{r.subLabel}</span>
+                <span className="text-white">{r.label}</span>
+                <span className="block truncate text-xs text-white/40">{r.subLabel}</span>
               </span>
-              <span className="tabular-nums text-muted">{r.collectedPaisa != null ? `collected ${rs(r.collectedPaisa)}` : `due ${rs(r.duePaisa)}`}</span>
+              <span className="tabular-nums text-white/60">{r.collectedPaisa != null ? `collected ${$(r.collectedPaisa)}` : `due ${$(r.duePaisa)}`}</span>
             </label>
           ))
         )}
@@ -89,7 +89,7 @@ export function CodBatchReconcile({ rows }: { rows: Row[] }) {
         <Field label={`Expected (batch sum)`} hint="auto-computed from selection">
           <Input value={(expectedPaisa / 100).toFixed(2)} readOnly className="opacity-70" />
         </Field>
-        <Field label="Actually received (Rs)" required hint="money that hit the platform account">
+        <Field label="Actually received ($)" required hint="money that hit the platform account">
           <Input type="number" min={0} step="0.01" value={received} onChange={(e) => setReceived(e.target.value)} />
         </Field>
       </div>
@@ -106,16 +106,16 @@ export function CodBatchReconcile({ rows }: { rows: Row[] }) {
         </Button>
         {selected.size > 0 && (
           <span className={`text-sm tabular-nums ${variancePaisa === 0 ? 'text-success' : 'text-danger'}`}>
-            Variance: {variancePaisa === 0 ? 'balanced' : `${variancePaisa > 0 ? '+' : '−'} ${rs(variancePaisa)}`}
+            Variance: {variancePaisa === 0 ? 'balanced' : `${variancePaisa > 0 ? '+' : '−'} ${$(variancePaisa)}`}
           </span>
         )}
       </div>
 
       {result && (
-        <div className="mt-4 rounded-lg bg-success/10 px-4 py-3 text-sm">
-          <p className="text-success">Reconciliation posted — variance {result.variance === 0 ? 'balanced' : rs(result.variance)}.</p>
-          <p className="mt-1 text-muted">
-            Revenue posted: <span className="text-paper">{result.posted}</span> COD sub-order(s) now have SALE/COMMISSION in the ledger.
+        <div className="mt-4 rounded-none bg-success/10 px-4 py-3 text-sm">
+          <p className="text-success">Reconciliation posted — variance {result.variance === 0 ? 'balanced' : $(result.variance)}.</p>
+          <p className="mt-1 text-white/60">
+            Revenue posted: <span className="text-white">{result.posted}</span> COD sub-order(s) now have SALE/COMMISSION in the ledger.
             {result.posted === 0 && ' (sub-orders not delivered yet keep posting gated until DELIVERED.)'}
           </p>
         </div>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Prisma } from '@prisma/client';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS } from '@/lib/enums';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { StatusPill, EmptyState } from '@/components/ui/primitives';
@@ -57,22 +57,22 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       <PageHeader title="Orders" body="Master order table. Each order fans out into per-vendor sub-orders with their own shipment and COD state." />
       <Toolbar>
         <form className="flex flex-wrap gap-2" method="get">
-          <input name="q" defaultValue={q} placeholder="Order no / customer email / vendor…" className="w-64 rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper placeholder:text-faint focus:outline-none" />
-          <select name="status" defaultValue={status} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <input name="q" defaultValue={q} placeholder="Order no / customer email / vendor…" className="w-64 rounded-none bg-black hairline px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none" />
+          <select name="status" defaultValue={status} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">Order status</option>
             {Object.values(ORDER_STATUS).map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
-          <select name="paymentStatus" defaultValue={paymentStatus} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <select name="paymentStatus" defaultValue={paymentStatus} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">Payment status</option>
             {Object.values(PAYMENT_STATUS).map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
-          <select name="method" defaultValue={method} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <select name="method" defaultValue={method} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">Method</option>
             {Object.values(PAYMENT_METHOD).map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
-          <input name="from" type="date" defaultValue={from} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none" />
-          <input name="to" type="date" defaultValue={to} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none" />
-          <button type="submit" className="rounded-lg bg-info/15 px-4 py-2 text-sm text-info hover:bg-info/25">Filter</button>
+          <input name="from" type="date" defaultValue={from} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none" />
+          <input name="to" type="date" defaultValue={to} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none" />
+          <button type="submit" className="rounded-none bg-white/15 px-4 py-2 text-sm text-white hover:bg-white/25">Filter</button>
         </form>
       </Toolbar>
 
@@ -82,13 +82,13 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         <Table head={['Order #', 'Customer', 'Vendors', 'Total', 'Payment', 'Method', 'Status', 'Placed']}>
           {orders.map((o) => (
             <Tr key={o.id}>
-              <Td><Link href={`/admin/orders/${o.id}`} className="font-mono text-sm text-paper hover:underline">{o.orderNo}</Link></Td>
+              <Td><Link href={`/admin/orders/${o.id}`} className="font-mono text-sm text-white hover:underline">{o.orderNo}</Link></Td>
               <Td>
-                <div className="text-sm text-paper">{o.user.name}</div>
-                <div className="text-xs text-faint">{o.user.email}</div>
+                <div className="text-sm text-white">{o.user.name}</div>
+                <div className="text-xs text-white/40">{o.user.email}</div>
               </Td>
               <Td className="text-xs">{o.subOrders.map((s) => s.vendor.storeName).join(', ')}</Td>
-              <Td className="tabular-nums">{formatPKR(o.totalPaisa)}</Td>
+              <Td className="tabular-nums">{formatUSD(o.totalPaisa)}</Td>
               <Td><StatusPill status={o.paymentStatus} /></Td>
               <Td className="text-xs">{o.paymentMethod.replace('_', ' ')}</Td>
               <Td><StatusPill status={o.status} /></Td>
@@ -99,10 +99,10 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       )}
 
       {paged.pages > 1 && (
-        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
+        <div className="mt-4 flex items-center gap-3 text-sm text-white/60">
           <span>Page {paged.page} / {paged.pages} · {total} orders</span>
-          {paged.page > 1 && <Link href={`/admin/orders?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-info hover:underline">← Prev</Link>}
-          {paged.page < paged.pages && <Link href={`/admin/orders?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-info hover:underline">Next →</Link>}
+          {paged.page > 1 && <Link href={`/admin/orders?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-white hover:underline">← Prev</Link>}
+          {paged.page < paged.pages && <Link href={`/admin/orders?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-white hover:underline">Next →</Link>}
         </div>
       )}
     </div>

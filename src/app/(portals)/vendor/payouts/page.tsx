@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { PageHeader, StatCard } from '@/components/layout/portal-shell';
 import { EmptyState, StatusPill } from '@/components/ui/primitives';
 import { Table, Tr, Td } from '@/components/ui/table';
@@ -22,15 +22,15 @@ export default async function VendorPayoutsPage() {
       <PageHeader title="Payouts" body="Requests draw only from the eligible ledger balance; the platform never holds a mutable 'balance' number." />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <StatCard label="Eligible now" value={formatPKR(summary.eligiblePaisa)} tone="up" />
-        <StatCard label="Awaiting admin" value={formatPKR(summary.pendingPayoutRequestedPaisa)} sub="REQUESTED + APPROVED payouts" />
-        <StatCard label="Lifetime paid out" value={formatPKR(summary.paidOutPaisa)} />
+        <StatCard label="Eligible now" value={formatUSD(summary.eligiblePaisa)} tone="up" />
+        <StatCard label="Awaiting admin" value={formatUSD(summary.pendingPayoutRequestedPaisa)} sub="REQUESTED + APPROVED payouts" />
+        <StatCard label="Lifetime paid out" value={formatUSD(summary.paidOutPaisa)} />
       </div>
 
       <PayoutForm eligiblePaisa={summary.eligiblePaisa} />
 
       <section className="mt-10">
-        <h2 className="mb-4 font-display text-lg text-paper">Payout history</h2>
+        <h2 className="mb-4 font-display text-lg uppercase tracking-tight text-white text-white">Payout history</h2>
         {payouts.length === 0 ? (
           <EmptyState title="No payouts yet" body="Your first payout request will appear here with its full status trail." />
         ) : (
@@ -38,7 +38,7 @@ export default async function VendorPayoutsPage() {
             {payouts.map((p) => (
               <Tr key={p.id}>
                 <Td className="text-xs">{p.createdAt.toISOString().slice(0, 16).replace('T', ' ')}</Td>
-                <Td className="tabular-nums text-paper">{formatPKR(p.amountPaisa)}</Td>
+                <Td className="tabular-nums text-white">{formatUSD(p.amountPaisa)}</Td>
                 <Td>
                   <StatusPill status={p.status} />
                 </Td>

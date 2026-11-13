@@ -188,10 +188,10 @@ describe('adminDecideReturn + completeRefund', () => {
       message: 'refund cannot be completed without a recorded bank transfer reference',
     });
 
-    await completeRefund(admin.id, refund.id, 'HBL-TRX-998877');
+    await completeRefund(admin.id, refund.id, 'ACH-TRX-998877');
     const done = await prisma.refund.findUniqueOrThrow({ where: { id: refund.id } });
     expect(done.status).toBe('COMPLETED');
-    expect(done.bankReference).toBe('HBL-TRX-998877');
+    expect(done.bankReference).toBe('ACH-TRX-998877');
 
     const master = await prisma.order.findUniqueOrThrow({ where: { id: order.order.id } });
     expect(master.paymentStatus).toBe('PARTIALLY_REFUNDED'); // 40000 of 80000

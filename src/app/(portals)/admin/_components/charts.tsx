@@ -26,7 +26,7 @@ export function OrdersTrendChart({ data }: { data: { day: string; orders: number
 }
 
 export function TopVendorsRevenueChart({ data }: { data: { vendor: string; revenuePaisa: number }[] }) {
-  const rows = data.map((d) => ({ ...d, revenueRupees: Math.round(d.revenuePaisa / 100) }));
+  const rows = data.map((d) => ({ ...d, revenueUsd: Math.round(d.revenuePaisa / 100) }));
   return (
     <div className="h-56 w-full">
       <ResponsiveContainer width="100%" height="100%">
@@ -34,8 +34,8 @@ export function TopVendorsRevenueChart({ data }: { data: { vendor: string; reven
           <CartesianGrid stroke={GRID} strokeDasharray="3 3" horizontal={false} />
           <XAxis type="number" tick={AXIS} tickLine={false} axisLine={{ stroke: GRID }} tickFormatter={(v: number) => `${(v / 100000).toFixed(0)}k`} />
           <YAxis type="category" dataKey="vendor" tick={AXIS} tickLine={false} axisLine={false} width={110} />
-          <Tooltip {...TOOLTIP_STYLE} formatter={(value) => [`Rs. ${Number(value).toLocaleString('en-PK')}`, 'Net revenue']} />
-          <Bar dataKey="revenueRupees" fill="#d9b45b" radius={[0, 4, 4, 0]} barSize={16} />
+          <Tooltip {...TOOLTIP_STYLE} formatter={(value) => [`$${Number(value).toLocaleString('en-US')}`, 'Net revenue']} />
+          <Bar dataKey="revenueUsd" fill="#ffffff" radius={[0, 4, 4, 0]} barSize={16} />
         </BarChart>
       </ResponsiveContainer>
     </div>

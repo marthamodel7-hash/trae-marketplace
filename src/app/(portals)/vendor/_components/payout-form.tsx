@@ -34,14 +34,14 @@ export default function PayoutForm({ eligiblePaisa }: { eligiblePaisa: number })
   }
 
   return (
-    <div className="rounded-card hairline bg-ink-900/60 p-6">
-      <h2 className="font-display text-lg text-paper">Request a payout</h2>
-      <p className="mt-1 text-sm text-muted">
-        Eligible now: <span className="tabular-nums text-signal">Rs. {eligibleRupees.toLocaleString('en-PK', { maximumFractionDigits: 2 })}</span>
+    <div className="rounded-card hairline bg-white/[0.02] p-6">
+      <h2 className="font-display text-lg uppercase tracking-tight text-white text-white">Request a payout</h2>
+      <p className="mt-1 text-sm text-white/60">
+        Eligible now: <span className="tabular-nums text-white">${eligibleRupees.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
         {eligiblePaisa <= 0 && ' — earnings become eligible after the return window on delivered orders elapses.'}
       </p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <Field label="Amount (Rs.)" required hint={`Minimum Rs. 100 · up to ${Math.floor(eligibleRupees).toLocaleString('en-PK')}`}>
+        <Field label="Amount ($.)" required hint={`Minimum $100 · up to ${Math.floor(eligibleRupees).toLocaleString('en-US')}`}>
           <Input inputMode="numeric" value={amountRupees} onChange={(e) => setAmountRupees(e.target.value)} />
         </Field>
         <Field label="Note (optional)">
@@ -54,13 +54,13 @@ export default function PayoutForm({ eligiblePaisa }: { eligiblePaisa: number })
         </Button>
       </div>
       {amountRupees && invalid && (
-        <p className="mt-2 text-right text-xs text-danger">Enter Rs. 100 or more, not exceeding the eligible balance.</p>
+        <p className="mt-2 text-right text-xs text-danger">Enter $100 or more, not exceeding the eligible balance.</p>
       )}
 
       <ConfirmDialog
         open={confirmOpen}
         title="Request this payout?"
-        body={`You are requesting Rs. ${Number(amountRupees || 0).toLocaleString('en-PK')} to your verified bank account. Admins authorize and complete payouts; status updates arrive in notifications.`}
+        body={`You are requesting $${Number(amountRupees || 0).toLocaleString('en-US')} to your verified bank account. Admins authorize and complete payouts; status updates arrive in notifications.`}
         confirmLabel="Send request"
         loading={busy}
         onConfirm={request}

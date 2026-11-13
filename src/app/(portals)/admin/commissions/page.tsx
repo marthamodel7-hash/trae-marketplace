@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { requireAdminPage } from '@/lib/rbac';
 import { prisma } from '@/lib/db';
-import { formatPKR } from '@/lib/money';
+import { formatUSD } from '@/lib/money';
 import { LEDGER_TYPE } from '@/lib/enums';
 import { PageHeader } from '@/components/layout/portal-shell';
 import { StatusPill, Badge, EmptyState } from '@/components/ui/primitives';
@@ -34,9 +34,9 @@ export default async function CommissionsPage() {
       <PageHeader title="Commissions" body="Platform take-rate. Rules are never edited in place — creating a new rule supersedes the previous one; history stays queryable." />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-card hairline bg-ink-900/70 p-5">
+        <section className="rounded-card hairline bg-black/70 p-5">
           <div className="mb-4 flex items-center justify-between">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-faint">Platform rules (supersede-style history)</p>
+            <p className="text-xs font-bold uppercase tracking-widestst text-white/40">Platform rules (supersede-style history)</p>
             <AdminActionForm
               action="/api/admin/commissions"
               label="New platform rule"
@@ -53,7 +53,7 @@ export default async function CommissionsPage() {
           <Table head={['Rate', 'Base', 'Effective from', 'State']}>
             {rules.filter((r) => r.scope === 'PLATFORM').map((r) => (
               <Tr key={r.id}>
-                <Td className="tabular-nums text-paper">{(r.rateBps / 100).toFixed(2)}%</Td>
+                <Td className="tabular-nums text-white">{(r.rateBps / 100).toFixed(2)}%</Td>
                 <Td className="text-xs">{r.excludesShipping ? 'products only' : 'products + shipping'}</Td>
                 <Td className="text-xs tabular-nums">{r.effectiveFrom.toISOString().slice(0, 10)}</Td>
                 <Td>{r.active ? <Badge tone="success">active</Badge> : <Badge tone="neutral">superseded</Badge>}</Td>
@@ -63,9 +63,9 @@ export default async function CommissionsPage() {
           {rules.filter((r) => r.scope === 'PLATFORM').length === 0 && <EmptyState title="No platform rules yet" body="The settings default commission is in force." />}
         </section>
 
-        <section className="rounded-card hairline bg-ink-900/70 p-5">
+        <section className="rounded-card hairline bg-black/70 p-5">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-faint">Vendor overrides (stored on profile)</p>
+            <p className="text-xs font-bold uppercase tracking-widestst text-white/40">Vendor overrides (stored on profile)</p>
             <AdminActionForm
               action="/api/admin/commissions/vendor"
               label="Set vendor override"
@@ -82,26 +82,26 @@ export default async function CommissionsPage() {
           <Table head={['Vendor', 'Rate', 'Status']}>
             {vendors.filter((v) => v.commissionBps != null).map((v) => (
               <Tr key={v.id}>
-                <Td><Link href={`/admin/vendors/${v.id}`} className="text-paper hover:underline">{v.storeName}</Link></Td>
-                <Td className="tabular-nums text-signal">{(v.commissionBps! / 100).toFixed(2)}%</Td>
+                <Td><Link href={`/admin/vendors/${v.id}`} className="text-white hover:underline">{v.storeName}</Link></Td>
+                <Td className="tabular-nums text-white">{(v.commissionBps! / 100).toFixed(2)}%</Td>
                 <Td><StatusPill status={v.status} /></Td>
               </Tr>
             ))}
           </Table>
-          {vendors.filter((v) => v.commissionBps != null).length === 0 && <p className="text-sm text-muted">No vendor overrides — everyone pays the platform rate.</p>}
+          {vendors.filter((v) => v.commissionBps != null).length === 0 && <p className="text-sm text-white/60">No vendor overrides — everyone pays the platform rate.</p>}
         </section>
       </div>
 
-      <section className="mt-6 rounded-card hairline bg-ink-900/70 p-5">
-        <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-faint">Commission earned per month (from ledger)</p>
+      <section className="mt-6 rounded-card hairline bg-black/70 p-5">
+        <p className="mb-3 text-xs font-bold uppercase tracking-widestst text-white/40">Commission earned per month (from ledger)</p>
         {months.length === 0 ? (
-          <p className="text-sm text-muted">No commission posted yet.</p>
+          <p className="text-sm text-white/60">No commission posted yet.</p>
         ) : (
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
             {months.map(([m, paisa]) => (
-              <div key={m} className="rounded-lg bg-ink-800/50 p-3 text-center">
-                <p className="text-xs text-faint">{m}</p>
-                <p className="mt-1 text-sm tabular-nums text-success">{formatPKR(Math.abs(paisa))}</p>
+              <div key={m} className="rounded-none bg-black p-3 text-center">
+                <p className="text-xs text-white/40">{m}</p>
+                <p className="mt-1 text-sm tabular-nums text-success">{formatUSD(Math.abs(paisa))}</p>
               </div>
             ))}
           </div>

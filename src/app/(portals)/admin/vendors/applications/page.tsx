@@ -31,7 +31,7 @@ export default async function VendorApplicationsPage({ searchParams }: { searchP
       <Toolbar>
         <div className="flex gap-2 text-xs">
           {['', 'PENDING', 'RESUBMITTED', 'CORRECTIONS_REQUESTED', 'APPROVED', 'REJECTED'].map((s) => (
-            <Link key={s || 'open'} href={`/admin/vendors/applications${s ? `?status=${s}` : ''}`} className={`rounded-full px-3 py-1 hairline transition-colors ${!statusFilter && !s ? 'bg-info/15 text-info' : 'text-muted hover:text-paper'}`}>
+            <Link key={s || 'open'} href={`/admin/vendors/applications${s ? `?status=${s}` : ''}`} className={`rounded-none px-3 py-1 hairline transition-colors ${!statusFilter && !s ? 'bg-white/15 text-white' : 'text-white/60 hover:text-white'}`}>
               {s ? s.replace(/_/g, ' ') : 'Needs attention'}
             </Link>
           ))}
@@ -45,7 +45,7 @@ export default async function VendorApplicationsPage({ searchParams }: { searchP
           {apps.map((a) => (
             <Tr key={a.id}>
               <Td>
-                <Link href={`/admin/vendors/applications/${a.id}`} className="text-paper hover:underline">{a.vendor.storeName}</Link>
+                <Link href={`/admin/vendors/applications/${a.id}`} className="text-white hover:underline">{a.vendor.storeName}</Link>
               </Td>
               <Td>{a.vendor.legalName}</Td>
               <Td>{a.vendor.user.email}</Td>
@@ -58,17 +58,17 @@ export default async function VendorApplicationsPage({ searchParams }: { searchP
                 {a.status === 'RESUBMITTED' && <Badge tone="info" className="ml-2">re-submitted</Badge>}
               </Td>
               <Td>
-                <Link href={`/admin/vendors/applications/${a.id}`} className="text-info text-sm hover:underline">Review →</Link>
+                <Link href={`/admin/vendors/applications/${a.id}`} className="text-white text-sm hover:underline">Review →</Link>
               </Td>
             </Tr>
           ))}
         </Table>
       )}
       {paged.pages > 1 && (
-        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
+        <div className="mt-4 flex items-center gap-3 text-sm text-white/60">
           <span>Page {paged.page} / {paged.pages} · {total} applications</span>
-          {paged.page > 1 && <Link href={`/admin/vendors/applications?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-info hover:underline">← Prev</Link>}
-          {paged.page < paged.pages && <Link href={`/admin/vendors/applications?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-info hover:underline">Next →</Link>}
+          {paged.page > 1 && <Link href={`/admin/vendors/applications?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-white hover:underline">← Prev</Link>}
+          {paged.page < paged.pages && <Link href={`/admin/vendors/applications?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-white hover:underline">Next →</Link>}
         </div>
       )}
     </div>

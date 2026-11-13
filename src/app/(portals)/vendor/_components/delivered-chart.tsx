@@ -20,7 +20,7 @@ export default function DeliveredChart({ data }: { data: DailyPoint[] }) {
             labelFormatter={(l) => `Day ${l}`}
             formatter={(v) => [String(v), 'delivered']}
           />
-          <Bar dataKey="count" fill="#d9b45b" radius={[3, 3, 0, 0]} maxBarSize={14} />
+          <Bar dataKey="count" fill="#ffffff" radius={[3, 3, 0, 0]} maxBarSize={14} />
         </BarChart>
       </ResponsiveContainer>
     </div>

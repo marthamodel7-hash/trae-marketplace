@@ -47,25 +47,25 @@ export default async function VendorsPage({ searchParams }: { searchParams: Prom
       <PageHeader title="Vendors" body="Directory of all seller profiles. Pending onboarding lives in Applications." />
       <Toolbar>
         <form className="flex flex-wrap gap-2" method="get">
-          <input name="q" defaultValue={q} placeholder="Search store, legal name, email…" className="w-64 rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper placeholder:text-faint focus:outline-none focus:border-info/50" />
-          <select name="status" defaultValue={status} className="rounded-lg bg-ink-800/70 hairline px-3 py-2 text-sm text-paper focus:outline-none">
+          <input name="q" defaultValue={q} placeholder="Search store, legal name, email…" className="w-64 rounded-none bg-black hairline px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/50" />
+          <select name="status" defaultValue={status} className="rounded-none bg-black hairline px-3 py-2 text-sm text-white focus:outline-none">
             <option value="">All statuses</option>
             {['PENDING', 'APPROVED', 'REJECTED', 'CORRECTIONS_REQUESTED', 'SUSPENDED'].map((s) => (
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
-          <button type="submit" className="rounded-lg bg-info/15 px-4 py-2 text-sm text-info hover:bg-info/25">Filter</button>
+          <button type="submit" className="rounded-none bg-white/15 px-4 py-2 text-sm text-white hover:bg-white/25">Filter</button>
         </form>
       </Toolbar>
 
       {vendors.length === 0 ? (
         <EmptyState title="No vendors match" />
       ) : (
-        <Table head={['Store', 'Legal name', 'Email', 'IBAN', 'Products', 'Status', 'Since']}>
+        <Table head={['Store', 'Legal name', 'Email', 'Bank acct', 'Products', 'Status', 'Since']}>
           {vendors.map((v) => (
             <Tr key={v.id}>
               <Td>
-                <Link href={`/admin/vendors/${v.id}`} className="text-paper hover:underline">{v.storeName}</Link>
+                <Link href={`/admin/vendors/${v.id}`} className="text-white hover:underline">{v.storeName}</Link>
               </Td>
               <Td>{v.legalName}</Td>
               <Td>{v.user.email}</Td>
@@ -79,10 +79,10 @@ export default async function VendorsPage({ searchParams }: { searchParams: Prom
       )}
 
       {paged.pages > 1 && (
-        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
+        <div className="mt-4 flex items-center gap-3 text-sm text-white/60">
           <span>Page {paged.page} / {paged.pages} · {total} vendors</span>
-          {paged.page > 1 && <Link href={`/admin/vendors?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-info hover:underline">← Prev</Link>}
-          {paged.page < paged.pages && <Link href={`/admin/vendors?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-info hover:underline">Next →</Link>}
+          {paged.page > 1 && <Link href={`/admin/vendors?${new URLSearchParams({ ...sp, page: String(paged.page - 1) })}`} className="text-white hover:underline">← Prev</Link>}
+          {paged.page < paged.pages && <Link href={`/admin/vendors?${new URLSearchParams({ ...sp, page: String(paged.page + 1) })}`} className="text-white hover:underline">Next →</Link>}
         </div>
       )}
     </div>

@@ -41,9 +41,9 @@ export function CategoryTree({ tree, flat }: { tree: Cat[]; flat: Cat[] }) {
         </Button>
       </div>
 
-      <div className="rounded-card hairline bg-ink-900/70">
+      <div className="rounded-card hairline bg-black/70">
         {tree.length === 0 ? (
-          <p className="p-6 text-sm text-muted">No categories yet.</p>
+          <p className="p-6 text-sm text-white/60">No categories yet.</p>
         ) : (
           tree.map((root) => <Node key={root.id} node={root} depth={0} onEdit={setEditing} flat={flat} busy={busy} />)
         )}
@@ -77,10 +77,10 @@ function Node({ node, depth, onEdit, flat, busy }: { node: Cat; depth: number; o
     <div>
       <div className="flex items-center justify-between border-b border-white/5 px-4 py-2.5" style={{ paddingLeft: `${16 + depth * 22}px` }}>
         <div className="min-w-0">
-          <span className="text-sm text-paper">{node.name}</span>{' '}
-          <span className="font-mono text-xs text-faint">/{node.slug}</span>
-          {!node.active && <span className="ml-2 rounded-full bg-ink-700 px-2 py-0.5 text-[10px] uppercase text-faint">hidden</span>}
-          <span className="ml-2 text-xs text-faint">{node.productCount} products · sort {node.sortOrder}</span>
+          <span className="text-sm text-white">{node.name}</span>{' '}
+          <span className="font-mono text-xs text-white/40">/{node.slug}</span>
+          {!node.active && <span className="ml-2 rounded-none bg-black px-2 py-0.5 text-[10px] uppercase text-white/40">hidden</span>}
+          <span className="ml-2 text-xs text-white/40">{node.productCount} products · sort {node.sortOrder}</span>
         </div>
         <div className="flex gap-1">
           <Button size="sm" variant="ghost" onClick={() => onEdit({ mode: 'create', defaultParent: node.id })} disabled={busy}>
@@ -141,7 +141,7 @@ function EditModal({
         <Field label="Sort order" hint="Lower shows first">
           <Input type="number" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} min={0} />
         </Field>
-        <label className="flex items-center gap-2 text-sm text-paper">
+        <label className="flex items-center gap-2 text-sm text-white">
           <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="size-4 accent-[var(--color-signal)]" />
           Active (visible to shoppers)
         </label>

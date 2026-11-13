@@ -7,7 +7,7 @@ import { notify } from '../notify';
 import { recordAudit } from '../audit';
 import { postLedger, vendorBalanceSummary } from '../finance-engine';
 import { maskSecret } from '../crypto';
-import { formatPKR } from '../money';
+import { formatUSD } from '../money';
 import { notifyAdmins, requireAdminUser } from './fulfillment';
 
 /**
@@ -40,7 +40,7 @@ export async function requestPayout(vendorUserId: string, amountPaisa: number): 
     if (amountPaisa > summary.eligiblePaisa) {
       throw new ApiError(
         422,
-        `Payout exceeds eligible balance (${formatPKR(Math.max(summary.eligiblePaisa, 0))}). Settlement windows and outstanding refunds reduce what can be withdrawn.`,
+        `Payout exceeds eligible balance (${formatUSD(Math.max(summary.eligiblePaisa, 0))}). Settlement windows and outstanding refunds reduce what can be withdrawn.`,
         'EXCEEDS_ELIGIBLE',
         { eligiblePaisa: summary.eligiblePaisa, requestedPaisa: amountPaisa },
       );
@@ -55,13 +55,13 @@ export async function requestPayout(vendorUserId: string, amountPaisa: number): 
   await notifyAdmins(prisma, {
     type: 'PAYOUT_REQUESTED',
     title: 'New payout request',
-    body: `${profile.storeName} requested a payout of ${formatPKR(amountPaisa)} (${payout.id}).`,
+    body: `${profile.storeName} requested a payout of ${formatUSD(amountPaisa)} (${payout.id}).`,
     link: `/admin/payouts/${payout.id}`,
   });
   await notify(prisma, vendorUserId, {
     type: 'PAYOUT_REQUESTED',
     title: 'Payout requested',
-    body: `Your payout request for ${formatPKR(amountPaisa)} is pending admin approval.`,
+    body: `Your payout request for ${formatUSD(amountPaisa)} is pending admin approval.`,
     link: '/vendor/payouts',
   });
   await recordAudit({
@@ -98,7 +98,7 @@ export async function authorizePayout(adminUserId: string, payoutId: string): Pr
   await notify(prisma, payout.vendor.user.id, {
     type: 'PAYOUT_APPROVED',
     title: 'Payout approved',
-    body: `Your payout of ${formatPKR(payout.amountPaisa)} was approved and is queued for bank transfer.`,
+    body: `Your payout of ${formatUSD(payout.amountPaisa)} was approved and is queued for bank transfer.`,
     link: '/vendor/payouts',
   });
   await recordAudit({
@@ -143,7 +143,7 @@ export async function completePayout(adminUserId: string, payoutId: string, bank
     await notify(tx, payout.vendor.user.id, {
       type: 'PAYOUT_COMPLETED',
       title: 'Payout sent',
-      body: `${formatPKR(payout.amountPaisa)} was transferred to your bank account (reference ${maskSecret(ref)}).`,
+      body: `${formatUSD(payout.amountPaisa)} was transferred to your bank account (reference ${maskSecret(ref)}).`,
       link: '/vendor/payouts',
     });
     return payout;
@@ -174,7 +174,7 @@ export async function rejectPayout(adminUserId: string, payoutId: string, note?:
   await notify(prisma, payout.vendor.user.id, {
     type: 'PAYOUT_REJECTED',
     title: 'Payout rejected',
-    body: `Your payout request for ${formatPKR(payout.amountPaisa)} was rejected. ${note ?? ''}`.trim(),
+    body: `Your payout request for ${formatUSD(payout.amountPaisa)} was rejected. ${note ?? ''}`.trim(),
     link: '/vendor/payouts',
   });
   await recordAudit({ actorId: adminUserId, actorRole: 'ADMIN', action: 'PAYOUT_REJECTED', entityType: 'PayoutRequest', entityId: payout.id, meta: { note } });
