@@ -72,26 +72,26 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-6 lg:gap-8 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="group flex items-center gap-2">
-          <div className="flex size-10 items-center justify-center bg-white text-black transition-transform group-hover:scale-110">
+        <Link href="/" className="group flex shrink-0 items-center gap-2">
+          <div className="flex size-10 shrink-0 items-center justify-center bg-white text-black transition-transform group-hover:scale-110">
             <LifeBuoy className="size-6" fill="currentColor" aria-hidden />
           </div>
           <div className="flex flex-col leading-none">
-            <span className="font-display text-xl tracking-tighter">DIESEL DOLLS</span>
-            <span className="text-xs font-bold tracking-[0.2em] text-white/50">FULFILLMENT</span>
+            <span className="whitespace-nowrap font-display text-xl tracking-tighter">DIESEL DOLLS</span>
+            <span className="whitespace-nowrap text-xs font-bold tracking-[0.2em] text-white/50">FULFILLMENT</span>
           </div>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex lg:gap-8" aria-label="Primary">
+        {/* Desktop nav — only at xl so the row never overflows at lg */}
+        <nav className="hidden xl:flex xl:gap-8" aria-label="Primary">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={clsx(
-                'text-xs font-bold uppercase tracking-widest transition-colors hover:text-white',
+                'whitespace-nowrap text-xs font-bold uppercase tracking-widest transition-colors hover:text-white',
                 pathname === item.href ? 'text-white' : 'text-white/60',
               )}
             >
@@ -101,7 +101,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
         </nav>
 
         {/* Search */}
-        <div className="relative ml-auto hidden max-w-xs flex-1 md:block lg:ml-8" ref={searchRef}>
+        <div className="relative ml-auto hidden w-full max-w-[180px] flex-1 md:block lg:max-w-[220px] xl:max-w-xs" ref={searchRef}>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -147,10 +147,10 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
         </div>
 
         {/* Actions */}
-        <div className="ml-auto flex items-center gap-6 md:ml-6">
+        <div className="flex shrink-0 items-center gap-4 md:gap-5">
           <Link
             href="/vendor/application"
-            className="hidden items-center bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80 md:inline-flex"
+            className="hidden items-center whitespace-nowrap bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80 md:inline-flex xl:px-5"
           >
             Apply as Vendor
           </Link>
@@ -170,7 +170,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
           </Link>
           <button
             type="button"
-            className="text-white/60 hover:text-white lg:hidden"
+            className="text-white/60 hover:text-white xl:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
@@ -182,7 +182,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
       {/* Mobile panel */}
       {mobileOpen && (
-        <div className="absolute left-0 top-20 w-full border-b border-white/10 bg-black/95 px-6 py-8 lg:hidden">
+        <div className="absolute left-0 top-20 w-full border-b border-white/10 bg-black/95 px-6 py-8 xl:hidden">
           <form
             onSubmit={(e) => {
               e.preventDefault();
