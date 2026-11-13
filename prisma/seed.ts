@@ -159,6 +159,10 @@ async function main() {
     colors: string[];
     stock: number;
     desc: string;
+    /** Real product photo from the brand reference site (public/ root), e.g. '/preset-1.jpg'. Falls back to generated SVG. */
+    img?: string;
+    /** Extra gallery shots appended after the primary image. */
+    gallery?: string[];
   };
   const vendorsSeed: { store: string; slug: string; legal: string; city: string; status: string; commissionBps: number | null; products: SeedProduct[] }[] = [
     {
@@ -169,10 +173,10 @@ async function main() {
       status: 'APPROVED',
       commissionBps: 800,
       products: [
-        { title: 'Heavyweight Box Tee — Bone', cat: 'oversized-tees', priceUsd: 38, compareUsd: 45, fabric: '240gsm combed cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Bone', 'Charcoal'], stock: 40, desc: 'A drop-shoulder, boxy-cut heavyweight tee with a clean ribbed collar. Pre-shrunk and garment-dyed for a lived-in feel from day one.' },
-        { title: 'Nightshift Hoodie — Jet', cat: 'hoodies', priceUsd: 85, fabric: '480gsm brushed fleece', sizes: ['M', 'L', 'XL'], colors: ['Jet', 'Ash'], stock: 25, desc: 'Oversized 480gsm fleece with a double-layer hood, kangaroo pocket and raglan sleeves. Built for winter streets.' },
-        { title: 'Utility Cargo — Olive', cat: 'cargo-pants', priceUsd: 64, fabric: 'Ripstop cotton twill', sizes: ['30', '32', '34', '36'], colors: ['Olive', 'Black'], stock: 30, desc: 'Six-pocket ripstop cargo with adjustable hem straps and a relaxed tapered fit.' },
-        { title: 'Static Noise Graphic Tee', cat: 'graphic-tees', priceUsd: 34, fabric: '200gsm ring-spun cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Washed Black'], stock: 60, desc: 'Distorted signal-print on a relaxed ring-spun base. Screen-printed with water-based inks.' },
+        { title: 'Heavyweight Box Tee — Bone', cat: 'oversized-tees', priceUsd: 38, compareUsd: 45, fabric: '240gsm combed cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Bone', 'Charcoal'], stock: 40, desc: 'A drop-shoulder, boxy-cut heavyweight tee with a clean ribbed collar. Pre-shrunk and garment-dyed for a lived-in feel from day one.', img: '/preset-1.jpg', gallery: ['/preset-12.jpg'] },
+        { title: 'Nightshift Hoodie — Jet', cat: 'hoodies', priceUsd: 85, fabric: '480gsm brushed fleece', sizes: ['M', 'L', 'XL'], colors: ['Jet', 'Ash'], stock: 25, desc: 'Oversized 480gsm fleece with a double-layer hood, kangaroo pocket and raglan sleeves. Built for winter streets.', img: '/h-black-back.jpg', gallery: ['/hoodie-back.png', '/h-maroon-back.jpg'] },
+        { title: 'Utility Cargo — Olive', cat: 'cargo-pants', priceUsd: 64, fabric: 'Ripstop cotton twill', sizes: ['30', '32', '34', '36'], colors: ['Olive', 'Black'], stock: 30, desc: 'Six-pocket ripstop cargo with adjustable hem straps and a relaxed tapered fit.', img: '/preset-2.jpg', gallery: ['/1-c87513301ac1.jpg'] },
+        { title: 'Static Noise Graphic Tee', cat: 'graphic-tees', priceUsd: 34, fabric: '200gsm ring-spun cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Washed Black'], stock: 60, desc: 'Distorted signal-print on a relaxed ring-spun base. Screen-printed with water-based inks.', img: '/p-gothic.png', gallery: ['/preset-3.jpg'] },
       ],
     },
     {
@@ -183,10 +187,10 @@ async function main() {
       status: 'APPROVED',
       commissionBps: null,
       products: [
-        { title: 'Signature Logo Tee — Ivory', cat: 'graphic-tees', priceUsd: 32, fabric: '190gsm cotton jersey', sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: ['Ivory', 'Slate'], stock: 80, desc: 'Embroidered chest monogram on a true-to-size jersey tee. The house staple.' },
-        { title: 'Campus Zip Hoodie — Navy', cat: 'hoodies', priceUsd: 92, compareUsd: 98, fabric: 'French terry', sizes: ['M', 'L', 'XL'], colors: ['Navy'], stock: 18, desc: 'Full-zip french terry hoodie with storm flaps and tonal hardware.' },
-        { title: 'Heritage Overshirt — Oatmeal', cat: 'jackets', priceUsd: 72, fabric: 'Cotton corduroy', sizes: ['S', 'M', 'L', 'XL'], colors: ['Oatmeal'], stock: 22, desc: 'Corduroy overshirt with dual chest pockets — a layering piece between seasons.' },
-        { title: 'Everyday Cap — Black', cat: 'accessories', priceUsd: 24, fabric: 'Brushed twill', sizes: ['OS'], colors: ['Black', 'Sand'], stock: 100, desc: 'Six-panel brushed twill cap with embroidered mark and adjustable strap.' },
+        { title: 'Signature Logo Tee — Ivory', cat: 'graphic-tees', priceUsd: 32, fabric: '190gsm cotton jersey', sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: ['Ivory', 'Slate'], stock: 80, desc: 'Embroidered chest monogram on a true-to-size jersey tee. The house staple.', img: '/p-showcase.png', gallery: ['/preset-4.jpg'] },
+        { title: 'Campus Zip Hoodie — Navy', cat: 'hoodies', priceUsd: 92, compareUsd: 98, fabric: 'French terry', sizes: ['M', 'L', 'XL'], colors: ['Navy'], stock: 18, desc: 'Full-zip french terry hoodie with storm flaps and tonal hardware.', img: '/hoodie-navy-front.jpg', gallery: ['/hoodie-navy-back.jpg', '/h-grey-front.jpg'] },
+        { title: 'Heritage Overshirt — Oatmeal', cat: 'jackets', priceUsd: 72, fabric: 'Cotton corduroy', sizes: ['S', 'M', 'L', 'XL'], colors: ['Oatmeal'], stock: 22, desc: 'Corduroy overshirt with dual chest pockets — a layering piece between seasons.', img: '/preset-5.jpg', gallery: ['/2-8a41f62bcbff.jpg'] },
+        { title: 'Everyday Cap — Black', cat: 'accessories', priceUsd: 24, fabric: 'Brushed twill', sizes: ['OS'], colors: ['Black', 'Sand'], stock: 100, desc: 'Six-panel brushed twill cap with embroidered mark and adjustable strap.', img: '/preset-6.jpg' },
       ],
     },
     {
@@ -197,9 +201,9 @@ async function main() {
       status: 'APPROVED',
       commissionBps: 1200,
       products: [
-        { title: 'Blank Slate Oversized Tee — Fog', cat: 'oversized-tees', priceUsd: 36, fabric: '230gsm cotton', sizes: ['M', 'L', 'XL'], colors: ['Fog', 'Jet', 'Moss'], stock: 55, desc: 'The perfect blank: slightly cropped body, wide sleeves, no print. Wear it loud or quiet.' },
-        { title: 'Cloudwear Hoodie — Dove', cat: 'hoodies', priceUsd: 95, fabric: 'Recycled cotton blend', sizes: ['S', 'M', 'L', 'XL'], colors: ['Dove'], stock: 12, desc: 'Buttery recycled-blend fleece, drop shoulders, hidden phone pocket inside the kangaroo.' },
-        { title: 'Wide-Leg Technical Pant', cat: 'cargo-pants', priceUsd: 68, fabric: '4-way stretch twill', sizes: ['S', 'M', 'L'], colors: ['Graphite'], stock: 26, desc: 'Fluid wide-leg silhouette in matte stretch twill with zip-back pockets.' },
+        { title: 'Blank Slate Oversized Tee — Fog', cat: 'oversized-tees', priceUsd: 36, fabric: '230gsm cotton', sizes: ['M', 'L', 'XL'], colors: ['Fog', 'Jet', 'Moss'], stock: 55, desc: 'The perfect blank: slightly cropped body, wide sleeves, no print. Wear it loud or quiet.', img: '/preset-7.jpg', gallery: ['/preset-13.jpg'] },
+        { title: 'Cloudwear Hoodie — Dove', cat: 'hoodies', priceUsd: 95, fabric: 'Recycled cotton blend', sizes: ['S', 'M', 'L', 'XL'], colors: ['Dove'], stock: 12, desc: 'Buttery recycled-blend fleece, drop shoulders, hidden phone pocket inside the kangaroo.', img: '/h-white-back.jpg', gallery: ['/hoodie-front.png', '/h-pink-back.jpg'] },
+        { title: 'Wide-Leg Technical Pant', cat: 'cargo-pants', priceUsd: 68, fabric: '4-way stretch twill', sizes: ['S', 'M', 'L'], colors: ['Graphite'], stock: 26, desc: 'Fluid wide-leg silhouette in matte stretch twill with zip-back pockets.', img: '/preset-8.jpg', gallery: ['/preset-9.jpg'] },
       ],
     },
     {
@@ -210,8 +214,8 @@ async function main() {
       status: 'PENDING', // awaiting admin review — used to exercise moderation queue
       commissionBps: null,
       products: [
-        { title: 'Grid Pattern Boxy Tee', cat: 'graphic-tees', priceUsd: 34, fabric: '210gsm cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Ecru'], stock: 35, desc: 'Engineered grid jacquard on a boxy template. Awaiting first-collection approval.' },
-        { title: 'Transit Jacket — Storm', cat: 'jackets', priceUsd: 120, fabric: 'Waxed cotton', sizes: ['M', 'L', 'XL'], colors: ['Storm', 'Black'], stock: 10, desc: 'Waxed cotton field jacket, storm-proof seams, interior media pocket.' },
+        { title: 'Grid Pattern Boxy Tee', cat: 'graphic-tees', priceUsd: 34, fabric: '210gsm cotton', sizes: ['S', 'M', 'L', 'XL'], colors: ['Ecru'], stock: 35, desc: 'Engineered grid jacquard on a boxy template. Awaiting first-collection approval.', img: '/p-urban.png', gallery: ['/preset-10.jpg'] },
+        { title: 'Transit Jacket — Storm', cat: 'jackets', priceUsd: 120, fabric: 'Waxed cotton', sizes: ['M', 'L', 'XL'], colors: ['Storm', 'Black'], stock: 10, desc: 'Waxed cotton field jacket, storm-proof seams, interior media pocket.', img: '/preset-11.jpg', gallery: ['/preset-6.jpg'] },
       ],
     },
   ];
@@ -277,8 +281,15 @@ async function main() {
     let slug = slugBase;
     if (await prisma.product.findFirst({ where: { slug } })) slug = `${slugBase}-${crypto.randomBytes(2).toString('hex')}`;
     const hue = (p.title.length * 37) % 360;
-    const imgFile = `${slug}.svg`;
-    fs.writeFileSync(path.join('public', 'products', imgFile), svgFor(p.title, 'Diesel Dolls dev placeholder', hue));
+    let imgFile: string;
+    if (p.img) {
+      // Real photo from the brand reference site already in public/ — use it as-is.
+      imgFile = p.img.replace(/^\//, '');
+    } else {
+      imgFile = `${slug}.svg`;
+      fs.writeFileSync(path.join('public', 'products', imgFile), svgFor(p.title, 'Diesel Dolls dev placeholder', hue));
+    }
+    const imageUrls = [`/${imgFile}`, ...(p.gallery ?? [])];
     const product = await prisma.product.create({
       data: {
         vendorId,
@@ -295,7 +306,7 @@ async function main() {
         colorsCsv: p.colors.join(','),
         applicationId: applicationId ?? null,
         publishedAt: status === 'PUBLISHED' ? new Date(Date.now() - 20 * 864e5) : null,
-        images: { create: [{ url: `/products/${imgFile}`, alt: p.title }] },
+        images: { create: imageUrls.map((url, i) => ({ url, alt: i === 0 ? p.title : `${p.title} — view ${i + 1}` })) },
         variants: {
           create: p.sizes.flatMap((s) => p.colors.map((c) => ({ size: s, color: c, sku: `${slug.slice(0, 8).toUpperCase()}-${s}-${c.slice(0, 3).toUpperCase()}`, stock: p.stock, priceDeltaPaisa: 0 }))),
         },

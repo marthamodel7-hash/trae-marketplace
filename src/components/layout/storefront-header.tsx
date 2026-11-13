@@ -148,6 +148,12 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
         {/* Actions */}
         <div className="ml-auto flex items-center gap-6 md:ml-6">
+          <Link
+            href="/vendor/application"
+            className="hidden items-center bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80 md:inline-flex"
+          >
+            Apply as Vendor
+          </Link>
           <Link href="/account/wishlist" aria-label="Wishlist" className="group hidden sm:block">
             <Heart className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
@@ -231,6 +237,13 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                 className="text-sm text-white/60 transition-colors hover:text-white"
               >
                 {user ? 'My account' : 'Sign in'}
+              </Link>
+              <Link
+                href="/vendor/application"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex w-fit items-center bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black"
+              >
+                Apply as Vendor
               </Link>
             </div>
           </div>
