@@ -47,9 +47,20 @@ export function LoginForm({ next }: { next?: string }) {
     // Adopt the merged server cart (guest cart was folded in at login).
     await syncCartFromServer();
     const role = (data.user as { role?: string } | undefined)?.role;
-    const portalHome = role === 'ADMIN' ? '/admin/dashboard' : role === 'VENDOR' ? '/vendor/dashboard' : '/';
-    router.push(next ? nextPath(next) : portalHome);
-    router.refresh();
+    // Admins and vendors belong to their own deployed portals (own host, own
+    // session cookie) — send them to that portal's login, not a route here.
+    const portalHome =
+      role === 'ADMIN' || role === 'SUPER_ADMIN'
+        ? `${process.env.NEXT_PUBLIC_ADMIN_URL ?? 'http://localhost:3101'}/auth/login?next=/admin/dashboard`
+        : role === 'VENDOR'
+          ? `${process.env.NEXT_PUBLIC_VENDOR_URL ?? 'http://localhost:3102'}/auth/login?next=/vendor`
+          : '/';
+    if (portalHome.startsWith('/')) {
+      router.push(next ? nextPath(next) : portalHome);
+      router.refresh();
+    } else {
+      window.location.href = portalHome;
+    }
   };
 
   return (

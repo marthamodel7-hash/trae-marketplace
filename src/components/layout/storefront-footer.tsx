@@ -5,6 +5,9 @@ import { getSetting } from '@/lib/settings';
 import { ROLE, SETTINGS_KEYS } from '@/lib/enums';
 import { NewsletterForm } from '@/app/(store)/_components/newsletter-form';
 
+/** Vendor applications live in the separate vendor portal (trae-vendor). */
+const VENDOR_APPLY_URL = `${process.env.NEXT_PUBLIC_VENDOR_URL ?? 'http://localhost:3102'}/vendor/application`;
+
 async function footerCategories() {
   return prisma.category.findMany({
     where: { parentId: null, active: true },
@@ -89,7 +92,7 @@ export async function StorefrontFooter() {
               </li>
               {!isStaff && (
                 <li className="cursor-pointer transition-colors hover:text-white">
-                  <Link href="/vendor/application">Sell on Diesel Dolls</Link>
+                  <a href={VENDOR_APPLY_URL}>Sell on Diesel Dolls</a>
                 </li>
               )}
             </ul>

@@ -26,9 +26,9 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           ← Back to the store
         </Link>
         <span className="mx-2">·</span>
-        <Link href="/vendor/application" className="transition-colors hover:text-white">
+        <a href={`${process.env.NEXT_PUBLIC_VENDOR_URL ?? 'http://localhost:3102'}/vendor/application`} className="transition-colors hover:text-white">
           Sell on Diesel Dolls
-        </Link>
+        </a>
       </footer>
     </div>
   );

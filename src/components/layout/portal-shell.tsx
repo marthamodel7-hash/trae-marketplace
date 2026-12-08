@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { PortalSignOutButton } from './portal-sign-out-button';
 
 export type NavItem = { href: string; label: string; icon?: ReactNode; badge?: number };
 export type NavSection = { heading: string; items: NavItem[] };
@@ -56,8 +57,13 @@ export function PortalShell({
           ))}
         </nav>
         <div className="border-t border-hairline px-6 py-4">
-          <p className="truncate text-[13px] text-white">{user.name}</p>
-          <p className="truncate text-xs text-white/40">{user.email}</p>
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="truncate text-[13px] text-white">{user.name}</p>
+              <p className="truncate text-xs text-white/40">{user.email}</p>
+            </div>
+            <PortalSignOutButton />
+          </div>
         </div>
       </aside>
 

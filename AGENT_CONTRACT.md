@@ -34,11 +34,23 @@ Design: deep charcoal (ink-950/900/800), ivory text (paper), brass accent (signa
 - Guest cart: `Cart.guestToken` cookie `trae_guest` (64 hex) → merge into user's Cart on login (server-side).
 - Ledger: every financial event = immutable `LedgerEntry` rows; balances are derived (`vendorBalanceSummary`), never a mutable field.
 
-## File ownership (do not edit files outside your set; shared libs above are READ-ONLY for agents unless stated)
-- Agent A (storefront): `src/app/(store)/**`, `src/app/(auth)/**`, `src/components/layout/**`, `src/app/api/auth/**`, `src/app/api/cart/**`, `src/app/api/checkout/**`, `src/app/api/catalog/**`, `src/app/api/upload/**`, `src/lib/services/checkout.ts`
-- Agent B (vendor): `src/app/(portals)/vendor/**`, `src/app/api/vendor/**`, `src/lib/services/vendor.ts`
-- Agent C (admin): `src/app/(portals)/admin/**`, `src/app/api/admin/**`, `src/lib/services/admin.ts`
-- Agent D (domain services + tests): `src/lib/services/fulfillment.ts`, `returns.ts`, `payout.ts`, `cod.ts`, `shipping.ts`, `src/app/api/webhooks/**`, `src/lib/__tests__/**`
+## Repo layout (since the 3-app split)
+
+Admin and vendor portals are no longer in this repo. This repo is the **storefront app**.
+
+| Repo | Owns |
+|---|---|
+| `trae-marketplace` (this) | `src/app/(store)/**`, `src/app/(auth)/**`, `src/components/layout/**` (storefront parts), `src/app/api/auth|cart|checkout|catalog|account|returns|upload|webhooks/**`, shared core (`prisma/schema.prisma`, `src/lib/**`, `src/components/ui/**`, `src/components/layout/portal-*.tsx`) |
+| `trae-admin` | admin portal + `api/admin/**` (copy of shared core lives there) |
+| `trae-vendor` | vendor portal + `api/vendor/**` + public application wizard (copy of shared core lives there) |
+
+Shared core is **edited here only** and pushed out with `node scripts/sync-core.mjs ../trae-admin ../trae-vendor`. Schema changes: edit here → sync → `prisma db push` from this repo only.
+
+Agent ownership within a repo (do not edit files outside your set):
+- Agent A (storefront): `src/app/(store)/**`, `src/app/(auth)/**`, `src/app/api/auth/**`, `api/cart/**`, `api/checkout/**`, `api/catalog/**`, `api/upload/**`, `src/lib/services/checkout.ts`
+- Agent B (vendor portal, in `trae-vendor`): vendor pages + `api/vendor/**` + `src/lib/services/vendor.ts`
+- Agent C (admin portal, in `trae-admin`): admin pages + `api/admin/**` + `src/lib/services/admin.ts`
+- Agent D (domain services + tests, in this repo): `src/lib/services/fulfillment.ts`, `returns.ts`, `payout.ts`, `cod.ts`, `shipping.ts`, `src/app/api/webhooks/**`, `src/lib/__tests__/**`
 
 ## Service signatures D exposes to B/C (implement exactly, in src/lib/services/)
 ```

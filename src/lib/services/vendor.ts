@@ -436,14 +436,17 @@ export async function applyAnonymous(input: z.infer<typeof anonymousPayloadSchem
   await assertStorageKeysExist(input.documents.map((d) => d.storageKey));
   for (const p of input.products) p.imageKeys.forEach(assertUploadUrl);
   const passwordHash = await hashPassword(input.accountPassword);
+  let newUserId: string | null = null;
   const application = await prisma.$transaction(async (tx) => {
     const user = await tx.user.create({
       data: { email: input.email, name: input.contactName, role: ROLE.VENDOR, status: USER_STATUS.PENDING, passwordHash },
     });
+    newUserId = user.id;
     const res = await submitApplicationTx(tx, user, input);
     return res.application;
   });
-  await recordAudit({ actorId: application.id, actorRole: ROLE.VENDOR, action: 'VENDOR_APPLICATION_SUBMITTED_ANONYMOUS', entityType: 'VendorApplication', entityId: application.id, meta: { storeName: input.storeName }, ip });
+  // AuditLog.actorId references User.id — use the new user's id, not the application id.
+  await recordAudit({ actorId: newUserId, actorRole: ROLE.VENDOR, action: 'VENDOR_APPLICATION_SUBMITTED_ANONYMOUS', entityType: 'VendorApplication', entityId: application.id, meta: { storeName: input.storeName }, ip });
   return { applicationId: application.id, status: application.status };
 }
 

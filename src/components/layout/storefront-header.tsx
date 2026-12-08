@@ -19,6 +19,9 @@ const PLACEHOLDER_IMG =
     '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="100"><rect width="100%" height="100%" fill="#0a0a0a"/></svg>',
   );
 
+/** Vendor applications live in the separate vendor portal (trae-vendor). */
+const VENDOR_APPLY_URL = `${process.env.NEXT_PUBLIC_VENDOR_URL ?? 'http://localhost:3102'}/vendor/application`;
+
 const NAV = [
   { label: 'Home', href: '/' },
   { label: 'Shop All', href: '/shop' },
@@ -148,12 +151,12 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-4 md:gap-5">
-          <Link
-            href="/vendor/application"
+          <a
+            href={`${VENDOR_APPLY_URL}`}
             className="hidden items-center whitespace-nowrap bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80 md:inline-flex xl:px-5"
           >
             Apply as Vendor
-          </Link>
+          </a>
           <Link href="/account/wishlist" aria-label="Wishlist" className="group hidden sm:block">
             <Heart className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
@@ -238,13 +241,13 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               >
                 {user ? 'My account' : 'Sign in'}
               </Link>
-              <Link
-                href="/vendor/application"
+              <a
+                href={`${VENDOR_APPLY_URL}`}
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex w-fit items-center bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black"
               >
                 Apply as Vendor
-              </Link>
+              </a>
             </div>
           </div>
         </div>

@@ -31,6 +31,9 @@ export async function createSession(user: User, ip?: string, userAgent?: string)
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
+    // Optional: set to e.g. ".example.com" when all apps live on subdomains of one
+    // registrable domain to share one login across apps. Unset = host-only cookie.
+    domain: process.env.SESSION_COOKIE_DOMAIN || undefined,
     path: '/',
     expires: expiresAt,
   });

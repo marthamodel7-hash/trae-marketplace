@@ -1,14 +1,23 @@
 # TRAЕ — Multi-Vendor Clothing & Streetwear Marketplace
 
-A production-minded, full-stack multi-vendor marketplace for the Pakistani market (PKR), with three distinct portals:
+**This repo is the storefront app.** The marketplace is three separately deployed Next.js apps that share one database and one set of Blob stores:
 
-| Portal | Path | Who |
-|---|---|---|
-| Storefront | `/` | Customers (guest browsing, cart, checkout, orders, returns, tracking) |
-| Vendor | `/vendor` | Vendors (application, products, orders, inventory, finance, payouts) |
-| Admin | `/admin` | Platform operators (moderation, orders, finance, COD, shipping, settings) |
+| App | Repo | Deployed at | Who |
+|---|---|---|---|
+| Storefront | `marthamodel7-hash/trae-marketplace` (this) | `trae-marketplace.vercel.app` | Customers (browse, cart, checkout, orders, returns) |
+| Vendor | `marthamodel7-hash/trae-vendor` | `trae-vendor.vercel.app` | Vendors + public seller applications |
+| Admin | `marthamodel7-hash/trae-admin` | `trae-admin.vercel.app` | Platform operators (moderation, orders, finance, COD, shipping, settings) |
 
-Built against a single source-of-truth database with server-side authorization on every route — the portals are genuinely separate applications, not one dashboard with swapped headings.
+The split was taken at commit `3e825f0`. All three apps point at the same Neon Postgres (`DATABASE_URL`) and the same `DATA_ENCRYPTION_KEY` and Blob stores, so a vendor application submitted in the vendor app is immediately visible in the admin app, and storefront orders appear in both. Old `/admin/*` and `/vendor/*` paths on the storefront redirect to the new apps (`next.config.ts`).
+
+Server-side authorization on every route — the portals are genuinely separate applications, not one dashboard with swapped headings. Sessions live in the shared `Session` table, but each app's `trae_session` cookie is host-scoped, so each app has its own login page (set `SESSION_COOKIE_DOMAIN` to a shared parent domain to get one login across all three).
+
+**Shared code** lives only in this repo — `prisma/schema.prisma`, `src/lib/**`, `src/components/ui/**`, `src/components/layout/portal-*.tsx`, `src/app/globals.css`. Change it here, then push it to the portal apps:
+
+```bash
+node scripts/sync-core.mjs ../trae-admin ../trae-vendor
+npx prisma generate   # in each target; `prisma db push` runs from THIS repo only
+```
 
 ## Stack
 
