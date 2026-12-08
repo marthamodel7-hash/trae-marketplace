@@ -16,7 +16,7 @@ const NAV = [
 export function AccountNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Account sections" className="mb-8 w-fit max-w-full overflow-x-auto rounded-none border-white/10 bg-white/[0.02] p-1 text-sm">
+    <nav aria-label="Account sections" className="mb-8 w-fit max-w-full overflow-x-auto rounded-none border-signal/20 bg-white/[0.02] p-1 text-sm">
       {NAV.map((n) => {
         const active = n.exact ? pathname === n.href : pathname.startsWith(n.href);
         return (

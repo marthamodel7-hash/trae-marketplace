@@ -87,7 +87,7 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
 
   if (done) {
     return (
-      <div className="rounded-none border-white/10 bg-white/[0.06] p-6 text-sm">
+      <div className="rounded-none border-signal/20 bg-white/[0.06] p-6 text-sm">
         <p className="font-display text-base uppercase tracking-tight text-white uppercase tracking-tight text-white text-white">Return {done} submitted.</p>
         <p className="mt-2 leading-relaxed text-white/60">
           Our team will review it — the outcome shows up in your account notifications and below. Refresh this page to see updates.
@@ -101,7 +101,7 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
 
   if (eligible.length === 0) {
     return (
-      <p className="rounded-none border-white/10 bg-white/[0.02] px-5 py-8 text-center text-sm leading-relaxed text-white/60">
+      <p className="rounded-none border-signal/20 bg-white/[0.02] px-5 py-8 text-center text-sm leading-relaxed text-white/60">
         Nothing is returnable right now. Returns open once a store marks your shipment delivered, and stay available for{' '}
         {policyDays} days after delivery.
       </p>
@@ -109,7 +109,7 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
   }
 
   return (
-    <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-none border-white/10 bg-white/[0.02] p-5 sm:grid-cols-2">
+    <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-none border-signal/20 bg-white/[0.02] p-5 sm:grid-cols-2">
       <div className="sm:col-span-2">
         <Field label="Item to return" required>
           <Select

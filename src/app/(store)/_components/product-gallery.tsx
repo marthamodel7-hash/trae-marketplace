@@ -29,7 +29,7 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
               onClick={() => setIdx(i)}
               className={clsx(
                 'overflow-hidden rounded-none border transition-colors',
-                i === idx ? 'border-white' : 'border-white/10 opacity-60 hover:opacity-100',
+                i === idx ? 'border-white' : 'border-signal/20 opacity-60 hover:opacity-100',
               )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -38,7 +38,7 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
           ))}
         </div>
       )}
-      <div className="relative flex-1 overflow-hidden rounded-none border border-white/10 bg-black">
+      <div className="relative flex-1 overflow-hidden rounded-none border border-signal/20 bg-black">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={title} className="aspect-[4/5] w-full object-cover" />
       </div>

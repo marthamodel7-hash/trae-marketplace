@@ -11,7 +11,7 @@ import { buildQuery, firstParam } from '@/app/(store)/_components/query-utils';
 
 type SP = Record<string, string | string[] | undefined>;
 
-const pillBase = 'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const pillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
 
 async function StoreInner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params;
@@ -64,7 +64,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
       {/* Store header — brand color used as a restrained accent only */}
-      <div className="relative overflow-hidden border border-white/10 bg-white/[0.02]">
+      <div className="relative overflow-hidden border border-signal/20 bg-white/[0.02]">
         {vendor.bannerKey ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={imgPath(vendor.bannerKey) ?? ''} alt="" className="h-40 w-full object-cover opacity-40 grayscale sm:h-52" />

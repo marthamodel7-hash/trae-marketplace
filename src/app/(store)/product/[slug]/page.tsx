@@ -117,7 +117,7 @@ async function PdpInner({ params }: { params: Promise<{ slug: string }> }) {
       </div>
 
       {/* Details accordions — native <details>, no JS needed */}
-      <div className="mt-16 max-w-3xl divide-y divide-white/10 border-y border-white/10">
+      <div className="mt-16 max-w-3xl divide-y divide-white/10 border-y border-signal/20">
         <details className="group py-5" open>
           <summary className={accordionSummary}>
             Description

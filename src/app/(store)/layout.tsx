@@ -22,7 +22,7 @@ async function Header() {
 }
 
 function HeaderFallback() {
-  return <div className="sticky top-0 z-50 h-20 border-b border-white/10 bg-black/80" aria-hidden />;
+  return <div className="sticky top-0 z-50 h-20 border-b border-signal/20 bg-black/80" aria-hidden />;
 }
 
 export default function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -32,7 +32,7 @@ export default function StoreLayout({ children }: Readonly<{ children: React.Rea
         <Header />
       </Suspense>
       <main className="flex-1">{children}</main>
-      <Suspense fallback={<div className="h-40 border-t border-white/10 bg-black" aria-hidden />}>
+      <Suspense fallback={<div className="h-40 border-t border-signal/20 bg-black" aria-hidden />}>
         <StorefrontFooter />
       </Suspense>
     </div>

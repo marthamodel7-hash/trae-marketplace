@@ -62,7 +62,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div className="space-y-8">
       {/* ---- Master order ---- */}
-      <section className="rounded-none border-white/10 bg-white/[0.02] p-6">
+      <section className="rounded-none border-signal/20 bg-white/[0.02] p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-xl uppercase tracking-tight text-white tabular-nums">{order.orderNo}</h2>
@@ -116,7 +116,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
           </div>
         </div>
 
-        <div className="mt-5 space-y-1.5 border-t border-white/10 pt-4 text-sm">
+        <div className="mt-5 space-y-1.5 border-t border-signal/20 pt-4 text-sm">
           <div className="flex justify-between text-white/60">
             <span>Items</span>
             <span className="tabular-nums">{formatUSD(order.subtotalPaisa)}</span>
@@ -131,7 +131,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
               <span className="tabular-nums">− {formatUSD(order.discountPaisa)}</span>
             </div>
           )}
-          <div className="flex justify-between border-t border-white/10 pt-2 font-display text-base uppercase tracking-tight text-white text-white">
+          <div className="flex justify-between border-t border-signal/20 pt-2 font-display text-base uppercase tracking-tight text-white text-white">
             <span>Total</span>
             <span className="tabular-nums">{formatUSD(order.totalPaisa)}</span>
           </div>
@@ -145,7 +145,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
           {order.subOrders.map((vo) => {
             const shipment = vo.shipments[0] ?? null;
             return (
-              <div key={vo.id} className="rounded-none border-white/10 bg-white/[0.02] p-5">
+              <div key={vo.id} className="rounded-none border-signal/20 bg-white/[0.02] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <Link href={`/store/${vo.vendor.slug}`} className="text-sm font-bold text-white hover:text-white">
@@ -170,7 +170,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                     );
                   })}
                 </ul>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-xs">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-signal/20 pt-2 text-xs">
                   <span className="text-white/40">
                     {shipment ? (
                       <>
@@ -196,7 +196,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
           <h3 className="mb-3 font-display text-base uppercase tracking-tight text-white">Returns on this order</h3>
           <div className="space-y-2">
             {order.returnRequests.map((r) => (
-              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-none border-white/10 bg-white/[0.02] px-4 py-3 text-sm">
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-none border-signal/20 bg-white/[0.02] px-4 py-3 text-sm">
                 <span className="min-w-0 truncate text-white/60">
                   <span className="tabular-nums text-white">{r.returnNo}</span> · {r.items.map((i) => `${i.quantity}× ${orderItemById.get(i.orderItemId)?.titleSnapshot ?? 'Item'}`).join(', ')} · {r.reasonCode.replaceAll('_', ' ').toLowerCase()}
                 </span>
@@ -210,7 +210,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
       {/* ---- Timeline ---- */}
       <section>
         <h3 className="mb-3 font-display text-base uppercase tracking-tight text-white">Order activity</h3>
-        <ol className="space-y-3 border-l border-white/10 pl-4">
+        <ol className="space-y-3 border-l border-signal/20 pl-4">
           {order.statusEvents.map((ev) => (
             <li key={ev.id} className="relative text-sm">
               <span className="absolute -left-[21px] top-1.5 size-2 rounded-none bg-white/60" />

@@ -100,14 +100,14 @@ async function Inner() {
         <ReturnRequestForm eligible={eligible} policyDays={policyDays} />
       </section>
 
-      <section className="border-t border-white/10 pt-8">
+      <section className="border-t border-signal/20 pt-8">
         <h2 className="mb-4 font-display text-lg uppercase tracking-tight text-white">Your return requests</h2>
         {requests.length === 0 ? (
           <EmptyState title="No returns yet" body="Open a return above if something didn&apos;t work out." />
         ) : (
           <div className="space-y-3">
             {requests.map((r) => (
-              <div key={r.id} className="rounded-none border-white/10 bg-white/[0.02] p-5">
+              <div key={r.id} className="rounded-none border-signal/20 bg-white/[0.02] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-display text-sm uppercase tracking-tight text-white tabular-nums text-white">{r.returnNo}</p>

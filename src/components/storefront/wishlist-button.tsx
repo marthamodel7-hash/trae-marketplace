@@ -55,7 +55,7 @@ export function WishlistButton({
       className={
         overlay
           ? 'flex size-11 items-center justify-center rounded-none bg-signal text-white transition-colors hover:bg-brand-bright disabled:opacity-40'
-          : 'absolute bottom-3 right-3 rounded-none border border-white/10 bg-black/60 p-2 text-white/70 opacity-0 transition-opacity duration-200 hover:text-white group-hover:opacity-100 focus-visible:opacity-100'
+          : 'absolute bottom-3 right-3 rounded-none border border-signal/20 bg-black/60 p-2 text-white/70 opacity-0 transition-opacity duration-200 hover:text-white group-hover:opacity-100 focus-visible:opacity-100'
       }
     >
       <Heart className={clsx(overlay ? 'size-5' : 'size-4', saved && 'fill-white text-white')} />

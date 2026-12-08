@@ -21,7 +21,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 lg:gap-8" aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="border border-white/5 bg-white/[0.02] p-4">
+        <div key={i} className="border border-signal/15 bg-white/[0.02] p-4">
           <div className="mb-6 aspect-square animate-pulse bg-white/5" />
           <div className="space-y-2">
             <div className="h-3 w-1/2 animate-pulse bg-white/10" />

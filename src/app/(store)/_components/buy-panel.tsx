@@ -29,7 +29,7 @@ export type BuyProduct = {
 type SyncPayload = { lines: Parameters<typeof toCartLine>[0][] };
 
 const chipBase =
-  'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+  'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
 
 /**
  * Variant matrix picker + stock-aware add-to-cart. Writes a snapshot line into
@@ -207,7 +207,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
 
       {!soldOut && selected && selected.stock > 0 && (
         <div className="flex items-center gap-4">
-          <div className="flex items-center rounded-none border border-white/10">
+          <div className="flex items-center rounded-none border border-signal/20">
             <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity" className="p-3 text-white/60 transition-colors hover:text-white disabled:opacity-30">
               <Minus className="size-4" />
             </button>

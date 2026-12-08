@@ -74,7 +74,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-signal/20 bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-6 lg:gap-8 lg:px-8">
         {/* Logo */}
         <Link href="/" className="group flex shrink-0 items-center" aria-label="Diesel Dolls — home">
@@ -119,7 +119,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
             </div>
           </form>
           {searchFocus && q.trim().length >= 2 && hits.length > 0 && (
-            <div className="absolute right-0 top-full z-50 mt-2 w-96 animate-fade-up overflow-hidden border border-white/10 bg-black/95 shadow-2xl">
+            <div className="absolute right-0 top-full z-50 mt-2 w-96 animate-fade-up overflow-hidden border border-signal/20 bg-black/95 shadow-2xl">
               {hits.map((h) => (
                 <Link
                   key={h.slug}
@@ -136,7 +136,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               <button
                 type="button"
                 onClick={submitSearch}
-                className="block w-full border-t border-white/10 px-3 py-2.5 text-left text-xs font-bold uppercase tracking-widest text-white/60 hover:bg-white/[0.04] hover:text-white"
+                className="block w-full border-t border-signal/20 px-3 py-2.5 text-left text-xs font-bold uppercase tracking-widest text-white/60 hover:bg-white/[0.04] hover:text-white"
               >
                 See all results for “{q.trim()}”
               </button>
@@ -174,7 +174,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
       {/* Mobile panel */}
       {mobileOpen && (
-        <div className="absolute left-0 top-20 w-full border-b border-white/10 bg-black/95 px-6 py-8 xl:hidden">
+        <div className="absolute left-0 top-20 w-full border-b border-signal/20 bg-black/95 px-6 py-8 xl:hidden">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -205,7 +205,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                 {item.label}
               </Link>
             ))}
-            <div className="flex flex-col gap-4 border-t border-white/10 pt-6">
+            <div className="flex flex-col gap-4 border-t border-signal/20 pt-6">
               {categories.slice(0, 6).map((c) => (
                 <Link
                   key={c.slug}

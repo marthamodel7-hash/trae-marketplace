@@ -68,7 +68,7 @@ export function TrackOrderForm() {
 
       {result && (
         <div className="space-y-4 animate-fade-up">
-          <div className="rounded-none border-white/10 bg-white/[0.02] p-5">
+          <div className="rounded-none border-signal/20 bg-white/[0.02] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="font-display text-lg uppercase tracking-tight text-white uppercase tracking-tight text-white tabular-nums">{result.orderNo}</p>
@@ -84,7 +84,7 @@ export function TrackOrderForm() {
           </div>
 
           {result.subOrders.map((vo) => (
-            <div key={vo.vendorOrderNo} className="rounded-none border-white/10 bg-white/[0.02] p-5">
+            <div key={vo.vendorOrderNo} className="rounded-none border-signal/20 bg-white/[0.02] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-sm font-bold text-white">{vo.vendor.storeName}</p>
@@ -102,7 +102,7 @@ export function TrackOrderForm() {
                 )}
               </ul>
               {vo.shipments[0] ? (
-                <div className="mt-4 border-t border-white/10 pt-3">
+                <div className="mt-4 border-t border-signal/20 pt-3">
                   <p className="text-xs text-white/60">
                     {vo.shipments[0].provider?.name ?? 'Courier'}
                     {vo.shipments[0].awbNo ? ` · AWB ${vo.shipments[0].awbNo}` : ''} — <span className="text-white">{vo.shipments[0].status.replaceAll('_', ' ')}</span>
@@ -126,7 +126,7 @@ export function TrackOrderForm() {
                   )}
                 </div>
               ) : (
-                <p className="mt-4 border-t border-white/10 pt-3 text-xs text-white/40">Not dispatched yet — the store is still packing.</p>
+                <p className="mt-4 border-t border-signal/20 pt-3 text-xs text-white/40">Not dispatched yet — the store is still packing.</p>
               )}
             </div>
           ))}

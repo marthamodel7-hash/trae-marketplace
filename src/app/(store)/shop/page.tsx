@@ -26,7 +26,7 @@ const SORTS: { value: ShopSort; label: string }[] = [
   { value: 'popular', label: 'Popular' },
 ];
 
-const sortPillBase = 'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const sortPillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
 
 async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;

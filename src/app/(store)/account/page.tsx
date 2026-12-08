@@ -15,7 +15,7 @@ async function Inner() {
         <h2 className="mb-4 font-display text-lg uppercase tracking-tight text-white uppercase tracking-tight text-white">Your details</h2>
         <ProfileForm name={user.name} phone={user.phone ?? ''} email={user.email} />
       </section>
-      <section className="border-t border-white/10 pt-8">
+      <section className="border-t border-signal/20 pt-8">
         <h2 className="mb-1 font-display text-lg uppercase tracking-tight text-white uppercase tracking-tight text-white">Password</h2>
         <p className="mb-4 text-xs text-white/60">Changing your password signs out every device on this account.</p>
         <PasswordForm />

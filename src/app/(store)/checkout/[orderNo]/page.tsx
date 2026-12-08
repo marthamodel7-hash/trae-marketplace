@@ -77,7 +77,7 @@ export default async function CheckoutSuccessPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       {isPlaced && (
-        <div className="mb-8 flex items-center gap-3 rounded-none border-white/10 bg-white/[0.06] px-5 py-4 animate-fade-up">
+        <div className="mb-8 flex items-center gap-3 rounded-none border-signal/20 bg-white/[0.06] px-5 py-4 animate-fade-up">
           <span className="flex size-9 items-center justify-center rounded-none bg-white/15 text-white">
             <Check className="size-4.5" strokeWidth={1.75} />
           </span>
@@ -89,7 +89,7 @@ export default async function CheckoutSuccessPage({
       )}
 
       {/* ---- Master order card ---- */}
-      <section className="rounded-none border-white/10 bg-white/[0.02] p-6">
+      <section className="rounded-none border-signal/20 bg-white/[0.02] p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/40">Order reference</p>
@@ -143,7 +143,7 @@ export default async function CheckoutSuccessPage({
         </dl>
 
         {/* Totals */}
-        <div className="mt-6 space-y-1.5 border-t border-white/10 pt-4 text-sm">
+        <div className="mt-6 space-y-1.5 border-t border-signal/20 pt-4 text-sm">
           <div className="flex justify-between text-white/60">
             <span>Items</span>
             <span className="tabular-nums">{formatUSD(order.subtotalPaisa)}</span>
@@ -158,7 +158,7 @@ export default async function CheckoutSuccessPage({
               <span className="tabular-nums">− {formatUSD(order.discountPaisa)}</span>
             </div>
           )}
-          <div className="flex justify-between border-t border-white/10 pt-2 font-display text-base uppercase tracking-tight text-white text-white">
+          <div className="flex justify-between border-t border-signal/20 pt-2 font-display text-base uppercase tracking-tight text-white text-white">
             <span>Total</span>
             <span className="tabular-nums">{formatUSD(order.totalPaisa)}</span>
           </div>
@@ -167,7 +167,7 @@ export default async function CheckoutSuccessPage({
 
       {/* ---- Payment follow-up blocks ---- */}
       {bankInstructions && (
-        <section className="mt-6 rounded-none border-white/10 bg-white/[0.02] p-6">
+        <section className="mt-6 rounded-none border-signal/20 bg-white/[0.02] p-6">
           <h2 className="flex items-center gap-2 font-display text-base uppercase tracking-tight text-white">
             <Landmark className="size-4 text-white" /> Complete your bank transfer
           </h2>
@@ -180,7 +180,7 @@ export default async function CheckoutSuccessPage({
       )}
 
       {order.paymentMethod === 'COD' && (
-        <section className="mt-6 rounded-none border-white/10 bg-white/[0.02] p-6">
+        <section className="mt-6 rounded-none border-signal/20 bg-white/[0.02] p-6">
           <h2 className="flex items-center gap-2 font-display text-base uppercase tracking-tight text-white">
             <Banknote className="size-4 text-white" /> Pay on delivery
           </h2>
@@ -191,7 +191,7 @@ export default async function CheckoutSuccessPage({
       )}
 
       {cardSandboxPending && (
-        <section className="mt-6 rounded-none border-white/10 bg-white/[0.02] p-6">
+        <section className="mt-6 rounded-none border-signal/20 bg-white/[0.02] p-6">
           <h2 className="flex items-center gap-2 font-display text-base uppercase tracking-tight text-white">
             <CreditCard className="size-4 text-white" /> Card payment
             <span className="rounded-none bg-warning/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-warning">sandbox</span>
@@ -213,7 +213,7 @@ export default async function CheckoutSuccessPage({
         </h2>
         <div className="space-y-4">
           {order.subOrders.map((vo) => (
-            <div key={vo.id} className="rounded-none border-white/10 bg-white/[0.02] p-5">
+            <div key={vo.id} className="rounded-none border-signal/20 bg-white/[0.02] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <Link href={`/store/${vo.vendor.slug}`} className="text-sm font-bold text-white hover:text-white">
@@ -238,7 +238,7 @@ export default async function CheckoutSuccessPage({
                   );
                 })}
               </ul>
-              <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 text-xs">
+              <div className="mt-2 flex items-center justify-between border-t border-signal/20 pt-2 text-xs">
                 <span className="text-white/40">
                   {vo.shipments[0]
                     ? `Tracking: ${vo.shipments[0].provider?.name ?? 'Courier'} ${vo.shipments[0].trackingCode ?? ''}`

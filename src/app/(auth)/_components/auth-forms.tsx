@@ -187,7 +187,7 @@ export function ForgotForm() {
         <span>Email delivery is not configured in this build. In production this link is emailed — here it is shown on screen instead.</span>
       </div>
       {result ? (
-        <div className="space-y-4 border border-white/10 bg-white/[0.02] p-4">
+        <div className="space-y-4 border border-signal/20 bg-white/[0.02] p-4">
           <p className="text-sm text-white/60">{result.message}</p>
           {result.devLink && (
             <Link href={result.devLink} className="inline-block break-all text-sm font-bold text-white underline underline-offset-4 hover:text-white/70">

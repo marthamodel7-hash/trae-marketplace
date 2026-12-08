@@ -148,7 +148,7 @@ export function CheckoutForm({
 
   if (lines.length === 0) {
     return (
-      <div className="border border-white/5 bg-white/[0.02] px-6 py-16 text-center">
+      <div className="border border-signal/15 bg-white/[0.02] px-6 py-16 text-center">
         <p className="font-display text-xl uppercase tracking-tight text-white">Nothing to check out</p>
         <p className="mt-2 text-sm text-white/60">Your cart is empty — add a piece first.</p>
         <Link href="/shop" className="mt-6 inline-block">
@@ -168,10 +168,10 @@ export function CheckoutForm({
           </h2>
           {addresses.length > 0 && (
             <div className="mb-5 flex gap-2">
-              <button type="button" onClick={() => setAddressMode('saved')} className={clsx(modeTabBase, addressMode === 'saved' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-signal/60 hover:text-white')}>
+              <button type="button" onClick={() => setAddressMode('saved')} className={clsx(modeTabBase, addressMode === 'saved' ? 'border-signal bg-signal text-white' : 'border-signal/20 text-white/60 hover:border-signal/60 hover:text-white')}>
                 Saved addresses
               </button>
-              <button type="button" onClick={() => setAddressMode('new')} className={clsx(modeTabBase, addressMode === 'new' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-signal/60 hover:text-white')}>
+              <button type="button" onClick={() => setAddressMode('new')} className={clsx(modeTabBase, addressMode === 'new' ? 'border-signal bg-signal text-white' : 'border-signal/20 text-white/60 hover:border-signal/60 hover:text-white')}>
                 New address
               </button>
             </div>
@@ -179,7 +179,7 @@ export function CheckoutForm({
           {addressMode === 'saved' ? (
             <div className="space-y-3">
               {addresses.map((a) => (
-                <label key={a.id} className={clsx(cardBase, addressId === a.id ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+                <label key={a.id} className={clsx(cardBase, addressId === a.id ? 'border-signal bg-white/[0.04]' : 'border-signal/20 hover:bg-white/[0.02]')}>
                   <input type="radio" name="addressId" checked={addressId === a.id} onChange={() => setAddressId(a.id)} className="mt-1 accent-white" />
                   <span className="text-sm leading-relaxed">
                     <span className="block font-bold text-white">
@@ -245,7 +245,7 @@ export function CheckoutForm({
           </h2>
           <div className="space-y-3">
             {enabledMethods.includes('COD') && (
-              <label className={clsx(cardBase, method === 'COD' ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+              <label className={clsx(cardBase, method === 'COD' ? 'border-signal bg-white/[0.04]' : 'border-signal/20 hover:bg-white/[0.02]')}>
                 <input type="radio" name="method" checked={method === 'COD'} onChange={() => setMethod('COD')} className="mt-1 accent-white" />
                 <span>
                   <span className="block text-sm font-bold text-white">Cash on delivery</span>
@@ -254,7 +254,7 @@ export function CheckoutForm({
               </label>
             )}
             {enabledMethods.includes('BANK_TRANSFER') && (
-              <label className={clsx(cardBase, method === 'BANK_TRANSFER' ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+              <label className={clsx(cardBase, method === 'BANK_TRANSFER' ? 'border-signal bg-white/[0.04]' : 'border-signal/20 hover:bg-white/[0.02]')}>
                 <input type="radio" name="method" checked={method === 'BANK_TRANSFER'} onChange={() => setMethod('BANK_TRANSFER')} className="mt-1 accent-white" />
                 <span className="flex-1">
                   <span className="flex items-center gap-2 text-sm font-bold text-white">
@@ -270,7 +270,7 @@ export function CheckoutForm({
               </label>
             )}
             {enabledMethods.includes('CARD') && (
-              <label className={clsx(cardBase, method === 'CARD' ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+              <label className={clsx(cardBase, method === 'CARD' ? 'border-signal bg-white/[0.04]' : 'border-signal/20 hover:bg-white/[0.02]')}>
                 <input type="radio" name="method" checked={method === 'CARD'} onChange={() => setMethod('CARD')} className="mt-1 accent-white" />
                 <span>
                   <span className="flex items-center gap-2 text-sm font-bold text-white">
@@ -291,16 +291,16 @@ export function CheckoutForm({
       </div>
 
       {/* ---- Summary ---- */}
-      <aside className="h-fit border border-white/10 bg-white/[0.02] p-6 lg:sticky lg:top-28">
+      <aside className="h-fit border border-signal/20 bg-white/[0.02] p-6 lg:sticky lg:top-28">
         <p className="text-xs font-bold uppercase tracking-widest text-white/60">Order summary</p>
         <div className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-1">
           {usable.map((l) => (
             <div key={l.variantId} className="flex items-center gap-3">
               {l.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={l.image} alt="" className="size-12 rounded-none border border-white/10 object-cover" />
+                <img src={l.image} alt="" className="size-12 rounded-none border border-signal/20 object-cover" />
               ) : (
-                <div className="size-12 rounded-none border border-white/10 bg-white/5" />
+                <div className="size-12 rounded-none border border-signal/20 bg-white/5" />
               )}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-bold text-white">{l.title}</p>
@@ -320,7 +320,7 @@ export function CheckoutForm({
             </Link>
           </div>
         )}
-        <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm">
+        <div className="mt-5 space-y-2 border-t border-signal/20 pt-4 text-sm">
           <div className="flex justify-between text-white/60">
             <span>Items subtotal</span>
             <span className="font-bold tabular-nums text-white">{formatUSD(subtotal)}</span>

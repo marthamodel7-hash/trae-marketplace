@@ -33,13 +33,13 @@ async function CategoriesInner() {
         <p className="text-sm text-white/60">Every cut and fit on the platform, grouped.</p>
       </div>
       {cats.length === 0 ? (
-        <p className="mt-16 border border-white/5 bg-white/[0.02] px-6 py-12 text-center text-sm text-white/60">
+        <p className="mt-16 border border-signal/15 bg-white/[0.02] px-6 py-12 text-center text-sm text-white/60">
           The catalogue is being built — categories will appear here once vendors publish products.
         </p>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {cats.map((c) => (
-            <div key={c.slug} className="group border border-white/5 bg-white/[0.02] p-6 transition-colors hover:bg-white/[0.05]">
+            <div key={c.slug} className="group border border-signal/15 bg-white/[0.02] p-6 transition-colors hover:bg-white/[0.05]">
               <div className="flex items-baseline justify-between gap-3">
                 <Link href={`/categories/${c.slug}`} className="font-display text-xl uppercase tracking-tight text-white transition-colors group-hover:text-white/80">
                   {c.name}
@@ -58,7 +58,7 @@ async function CategoriesInner() {
                     <Link
                       key={ch.slug}
                       href={`/categories/${ch.slug}`}
-                      className="rounded-none border border-white/10 px-3 py-1 text-xs text-white/60 transition-colors hover:border-signal hover:bg-signal hover:text-white"
+                      className="rounded-none border border-signal/20 px-3 py-1 text-xs text-white/60 transition-colors hover:border-signal hover:bg-signal hover:text-white"
                     >
                       {ch.name}
                     </Link>

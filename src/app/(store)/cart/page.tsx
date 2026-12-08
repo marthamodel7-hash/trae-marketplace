@@ -120,7 +120,7 @@ export default function CartPage() {
                 <div className="divide-y divide-white/10">
                   {vlines.map((l) => (
                     <div key={l.variantId} className="flex gap-4 py-5">
-                      <Link href={`/product/${l.slug}`} className="block shrink-0 overflow-hidden rounded-none border border-white/10 bg-black">
+                      <Link href={`/product/${l.slug}`} className="block shrink-0 overflow-hidden rounded-none border border-signal/20 bg-black">
                         {l.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={l.image} alt={l.title} className="h-24 w-20 object-cover sm:h-28 sm:w-[88px]" />
@@ -138,7 +138,7 @@ export default function CartPage() {
                         {l.stock <= 5 && l.stock > 0 && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-warning">Only {l.stock} left</p>}
                         {l.stock === 0 && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-danger">Out of stock — remove to check out</p>}
                         <div className="mt-3 flex items-center gap-3">
-                          <div className="flex items-center rounded-none border border-white/10">
+                          <div className="flex items-center rounded-none border border-signal/20">
                             <button type="button" aria-label="Decrease quantity" disabled={l.quantity <= 1 || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity - 1)} className="p-2 text-white/60 transition-colors hover:text-white disabled:opacity-30">
                               <Minus className="size-3" />
                             </button>
@@ -161,7 +161,7 @@ export default function CartPage() {
             ))}
           </div>
 
-          <aside className="h-fit border border-white/10 bg-white/[0.02] p-6 lg:sticky lg:top-28">
+          <aside className="h-fit border border-signal/20 bg-white/[0.02] p-6 lg:sticky lg:top-28">
             <p className="text-xs font-bold uppercase tracking-widest text-white/60">Summary</p>
             <div className="mt-4 flex items-baseline justify-between">
               <span className="text-sm text-white/60">Subtotal</span>

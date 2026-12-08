@@ -117,7 +117,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
   return (
     <div className="space-y-6">
       {addresses.length === 0 && !editing && (
-        <p className="rounded-none border-white/10 bg-white/[0.02] px-5 py-8 text-center text-sm text-white/60">
+        <p className="rounded-none border-signal/20 bg-white/[0.02] px-5 py-8 text-center text-sm text-white/60">
           No saved addresses yet. Orders can still be placed with a new address at checkout — saving one makes future checkouts faster.
         </p>
       )}
@@ -125,7 +125,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
       {addresses.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {addresses.map((a) => (
-            <div key={a.id} className={`rounded-none p-5 border-white/10 ${a.isDefault ? 'border-white/40 bg-white/[0.04]' : 'bg-white/[0.02]'}`}>
+            <div key={a.id} className={`rounded-none p-5 border-signal/20 ${a.isDefault ? 'border-white/40 bg-white/[0.04]' : 'bg-white/[0.02]'}`}>
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-bold text-white">
                   {a.recipient}
@@ -165,7 +165,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
       )}
 
       {editing ? (
-        <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-none border-white/10 bg-white/[0.02] p-5 sm:grid-cols-2">
+        <form onSubmit={(e) => void submit(e)} className="grid gap-4 rounded-none border-signal/20 bg-white/[0.02] p-5 sm:grid-cols-2">
           <Field label="Recipient" required error={errors.recipient}>
             <Input value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} autoComplete="name" />
           </Field>

@@ -25,7 +25,7 @@ const socials = ['Instagram', 'X', 'YouTube', 'TikTok'];
 export async function StorefrontFooter() {
   const [cats, name] = await Promise.all([footerCategories(), platformName()]);
   return (
-    <footer className="border-t border-white/10 bg-black pt-20 pb-12">
+    <footer className="border-t border-signal/20 bg-black pt-20 pb-12">
       <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
         <div className="mb-20 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
@@ -97,7 +97,7 @@ export async function StorefrontFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-6 border-t border-white/5 pt-12 text-xs font-bold uppercase tracking-widest text-white/20 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-6 border-t border-signal/15 pt-12 text-xs font-bold uppercase tracking-widest text-white/20 md:flex-row">
           <p>© {new Date().getFullYear()} {name || 'Diesel Dolls'}. All rights reserved.</p>
           <p>Free US shipping over $150 · 5–7 business days · 30-day returns</p>
           <div className="flex gap-8">

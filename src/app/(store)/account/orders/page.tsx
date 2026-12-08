@@ -50,7 +50,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ page?: string }
           <Link
             key={o.id}
             href={`/account/orders/${o.id}`}
-            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-none border-white/10 bg-white/[0.02] px-5 py-4 transition-colors hover:bg-white/[0.04]"
+            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-none border-signal/20 bg-white/[0.02] px-5 py-4 transition-colors hover:bg-white/[0.04]"
           >
             <div className="min-w-0">
               <p className="font-display text-sm uppercase tracking-tight text-white tabular-nums text-white">{o.orderNo}</p>

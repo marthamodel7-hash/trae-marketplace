@@ -16,7 +16,7 @@ const SORTS: { value: ShopSort; label: string }[] = [
   { value: 'popular', label: 'Popular' },
 ];
 
-const sortPillBase = 'rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const sortPillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
 
 async function CategoryInner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params;
@@ -90,7 +90,7 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
       {cat.children.length > 0 && (
         <div className="mb-10 flex flex-wrap gap-2">
           {cat.children.map((ch) => (
-            <Link key={ch.slug} href={`/categories/${ch.slug}`} className="rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:border-signal hover:bg-signal hover:text-white">
+            <Link key={ch.slug} href={`/categories/${ch.slug}`} className="rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:border-signal hover:bg-signal hover:text-white">
               {ch.name}
             </Link>
           ))}

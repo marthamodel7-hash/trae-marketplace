@@ -24,7 +24,7 @@ export function Button({ variant = 'primary', size = 'md', loading, className, c
         variant === 'secondary' && 'border border-signal/40 bg-transparent text-white hover:bg-signal hover:text-white',
         variant === 'ghost' && 'bg-transparent text-white/60 hover:text-white',
         variant === 'danger' && 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger hover:text-white',
-        variant === 'glass' && 'border border-white/10 bg-white/5 text-white hover:bg-white/10',
+        variant === 'glass' && 'border border-signal/20 bg-white/5 text-white hover:bg-white/10',
         className,
       )}
       {...rest}
@@ -124,7 +124,7 @@ export function Spinner({ className }: { className?: string }) {
 
 export function EmptyState({ title, body, action }: { title: string; body?: string; action?: { label: string; href: string } | ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-none border border-white/5 bg-white/[0.02] px-8 py-16 text-center">
+    <div className="flex flex-col items-center justify-center rounded-none border border-signal/15 bg-white/[0.02] px-8 py-16 text-center">
       <p className="font-display text-xl uppercase tracking-tight text-white">{title}</p>
       {body && <p className="mt-2 max-w-sm text-sm text-white/60">{body}</p>}
       {action && (

@@ -91,7 +91,7 @@ async function FeaturedSection() {
           <div className="h-1 w-12 bg-signal" />
         </div>
         {products.length === 0 ? (
-          <div className="border border-white/5 bg-white/[0.01] py-20 text-center">
+          <div className="border border-signal/15 bg-white/[0.01] py-20 text-center">
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/60">Awaiting New Gear Drops</p>
           </div>
         ) : (
@@ -131,7 +131,7 @@ function AboutSection() {
         />
         <div className="absolute inset-0 bg-black/60 transition-colors group-hover:bg-black/40" />
       </div>
-      <div className="flex flex-col justify-center border-y border-white/10 bg-black p-12 lg:border-y-0 lg:border-l lg:p-24">
+      <div className="flex flex-col justify-center border-y border-signal/20 bg-black p-12 lg:border-y-0 lg:border-l lg:p-24">
         <span className="mb-6 block text-xs font-bold uppercase tracking-[0.4em] text-white/60">Our Identity</span>
         <h2 className="mb-8 font-display text-4xl uppercase leading-[0.9] tracking-tighter md:text-6xl">
           Built To Ride
@@ -182,7 +182,7 @@ const FEATURES = [
 
 function FeaturesSection() {
   return (
-    <section className="w-full border-t border-white/10 py-16 md:py-24 lg:py-32">
+    <section className="w-full border-t border-signal/20 py-16 md:py-24 lg:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
         <div className="grid gap-12 md:grid-cols-4">
           {FEATURES.map(({ Icon, title, body }) => (
