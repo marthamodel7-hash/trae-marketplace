@@ -82,7 +82,7 @@ export function Badge({ tone = 'neutral', children, className }: { tone?: 'neutr
         tone === 'warning' && 'bg-warning/15 text-warning',
         tone === 'danger' && 'bg-danger/15 text-danger',
         tone === 'info' && 'bg-info/15 text-info',
-        tone === 'signal' && 'bg-white/15 text-white',
+        tone === 'signal' && 'bg-signal/20 text-signal',
         className,
       )}
     >
