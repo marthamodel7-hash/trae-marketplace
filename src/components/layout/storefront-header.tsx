@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Heart, LifeBuoy, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import clsx from 'clsx';
 import { useCart } from '@/stores/cart';
 import { formatUSDShort } from '@/lib/money';
@@ -19,8 +19,8 @@ const PLACEHOLDER_IMG =
     '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="100"><rect width="100%" height="100%" fill="#0a0a0a"/></svg>',
   );
 
-/** Vendor applications live in the separate vendor portal (trae-vendor). */
-const VENDOR_APPLY_URL = `${process.env.NEXT_PUBLIC_VENDOR_URL ?? 'http://localhost:3102'}/vendor/application`;
+/** Brand logo — Diesel Dolls wordmark on black. */
+const LOGO_URL = '/logo.jpg';
 
 const NAV = [
   { label: 'Home', href: '/' },
@@ -77,14 +77,9 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-6 lg:gap-8 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="group flex shrink-0 items-center gap-2">
-          <div className="flex size-10 shrink-0 items-center justify-center bg-signal text-white transition-transform group-hover:scale-110">
-            <LifeBuoy className="size-6" fill="currentColor" aria-hidden />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="whitespace-nowrap font-display text-xl tracking-tighter">DIESEL DOLLS</span>
-            <span className="whitespace-nowrap text-xs font-bold tracking-[0.2em] text-white/50">FULFILLMENT</span>
-          </div>
+        <Link href="/" className="group flex shrink-0 items-center" aria-label="Diesel Dolls — home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={LOGO_URL} alt="Diesel Dolls" className="h-11 w-auto object-contain transition-transform group-hover:scale-105 lg:h-12" />
         </Link>
 
         {/* Desktop nav — only at xl so the row never overflows at lg */}
@@ -119,7 +114,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                 onFocus={() => setSearchFocus(true)}
                 placeholder="Search drops, brands…"
                 aria-label="Search products"
-                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
+                className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
               />
             </div>
           </form>
@@ -151,12 +146,6 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-4 md:gap-5">
-          <a
-            href={`${VENDOR_APPLY_URL}`}
-            className="hidden items-center whitespace-nowrap bg-signal px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bright md:inline-flex xl:px-5"
-          >
-            Apply as Vendor
-          </a>
           <Link href="/account/wishlist" aria-label="Wishlist" className="group hidden sm:block">
             <Heart className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
@@ -201,7 +190,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search…"
                 aria-label="Search products"
-                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
+                className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
               />
             </div>
           </form>
@@ -241,13 +230,6 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               >
                 {user ? 'My account' : 'Sign in'}
               </Link>
-              <a
-                href={`${VENDOR_APPLY_URL}`}
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex w-fit items-center bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white"
-              >
-                Apply as Vendor
-              </a>
             </div>
           </div>
         </div>

@@ -131,7 +131,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
             {result.totalPages > 1 && (
               <nav className="mt-12 flex items-center justify-center gap-3" aria-label="Pagination">
                 {result.page > 1 && (
-                  <Link href={buildQuery(path, base, { page: String(result.page - 1) })} className={`${pillBase} text-white/60 hover:border-white/40 hover:text-white`}>
+                  <Link href={buildQuery(path, base, { page: String(result.page - 1) })} className={`${pillBase} text-white/60 hover:border-signal/60 hover:text-white`}>
                     Prev
                   </Link>
                 )}
@@ -139,7 +139,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
                   page {result.page} / {result.totalPages}
                 </span>
                 {result.page < result.totalPages && (
-                  <Link href={buildQuery(path, base, { page: String(result.page + 1) })} className={`${pillBase} text-white/60 hover:border-white/40 hover:text-white`}>
+                  <Link href={buildQuery(path, base, { page: String(result.page + 1) })} className={`${pillBase} text-white/60 hover:border-signal/60 hover:text-white`}>
                     Next
                   </Link>
                 )}

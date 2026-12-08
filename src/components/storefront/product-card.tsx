@@ -21,7 +21,7 @@ const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 export function ProductCard({ product }: { product: ProductCardData }) {
   const off = discountPercent(product.basePricePaisa, product.compareAtPaisa);
   return (
-    <div className="group relative flex flex-col border border-white/5 bg-white/[0.02] p-4 transition-all hover:bg-white/[0.05]">
+    <div className="group relative flex flex-col border border-white/5 bg-white/[0.02] p-4 transition-all hover:bg-signal/[0.06]">
       <div className="relative mb-6 aspect-square overflow-hidden">
         <Link href={`/product/${product.slug}`} aria-label={`View ${product.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

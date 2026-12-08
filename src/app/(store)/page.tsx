@@ -65,7 +65,7 @@ function Hero() {
               <Button
                 size="lg"
                 variant="secondary"
-                className="h-14 rounded-none border-white/20 bg-transparent px-10 text-xs font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
+                className="h-14 rounded-none border-signal/40 bg-transparent px-10 text-xs font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
               >
                 Our Story
               </Button>
@@ -73,7 +73,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-signal/25 to-transparent" />
     </section>
   );
 }
@@ -105,7 +105,7 @@ async function FeaturedSection() {
           <Link href="/shop">
             <Button
               variant="secondary"
-              className="h-14 rounded-none border-white/20 px-12 font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
+              className="h-14 rounded-none border-signal/40 px-12 font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
             >
               View All Merchandise <ArrowRight className="ml-2 size-4" />
             </Button>
@@ -145,7 +145,7 @@ function AboutSection() {
         <Link href="/shop" className="w-fit">
           <Button
             variant="secondary"
-            className="h-12 rounded-none border-white/20 px-10 font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
+            className="h-12 rounded-none border-signal/40 px-10 font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
           >
             Learn More
           </Button>

@@ -78,7 +78,7 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
               className={
                 s.value === sort
                   ? `${sortPillBase} border-signal bg-signal text-white`
-                  : `${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`
+                  : `${sortPillBase} text-white/60 hover:border-signal/60 hover:text-white`
               }
             >
               {s.label}
@@ -105,12 +105,12 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
           {totalPages > 1 && (
             <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
               {page > 1 && (
-                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
+                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className={`${sortPillBase} text-white/60 hover:border-signal/60 hover:text-white`}>
                   Prev
                 </Link>
               )}
               {page < totalPages && (
-                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
+                <Link href={buildQuery(path, base, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className={`${sortPillBase} text-white/60 hover:border-signal/60 hover:text-white`}>
                   Next
                 </Link>
               )}

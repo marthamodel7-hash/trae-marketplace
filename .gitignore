@@ -50,3 +50,6 @@ build.log
 .env
 .env.*
 !.env.example
+
+# local database backups (contain secrets)
+backups/

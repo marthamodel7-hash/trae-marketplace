@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
-import { getCurrentUser } from '@/lib/auth';
 import { getSetting } from '@/lib/settings';
-import { ROLE, SETTINGS_KEYS } from '@/lib/enums';
+import { SETTINGS_KEYS } from '@/lib/enums';
 import { NewsletterForm } from '@/app/(store)/_components/newsletter-form';
 
-/** Vendor applications live in the separate vendor portal (trae-vendor). */
-const VENDOR_APPLY_URL = `${process.env.NEXT_PUBLIC_VENDOR_URL ?? 'http://localhost:3102'}/vendor/application`;
+/** Brand logo — Diesel Dolls wordmark on black. */
+const LOGO_URL = '/logo.jpg';
 
 async function footerCategories() {
   return prisma.category.findMany({
@@ -24,8 +23,7 @@ async function platformName() {
 const socials = ['Instagram', 'X', 'YouTube', 'TikTok'];
 
 export async function StorefrontFooter() {
-  const [cats, name, user] = await Promise.all([footerCategories(), platformName(), getCurrentUser()]);
-  const isStaff = user?.role === ROLE.ADMIN || user?.role === ROLE.SUPER_ADMIN;
+  const [cats, name] = await Promise.all([footerCategories(), platformName()]);
   return (
     <footer className="border-t border-white/10 bg-black pt-20 pb-12">
       <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
@@ -33,10 +31,8 @@ export async function StorefrontFooter() {
           {/* Brand */}
           <div className="space-y-6">
             <div className="flex items-center gap-2">
-              <div className="flex size-8 items-center justify-center bg-signal text-white">
-                <span className="font-display text-lg">D</span>
-              </div>
-              <span className="font-display text-xl uppercase tracking-tighter">Diesel Dolls</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LOGO_URL} alt="Diesel Dolls" className="h-9 w-auto object-contain" />
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-white/60">
               Premium apparel for those who live life on the edge. Built to ride, born to haul. Ships nationwide across the USA.
@@ -90,11 +86,6 @@ export async function StorefrontFooter() {
               <li className="cursor-pointer transition-colors hover:text-white">
                 <Link href="/account/wishlist">Wishlist</Link>
               </li>
-              {!isStaff && (
-                <li className="cursor-pointer transition-colors hover:text-white">
-                  <a href={VENDOR_APPLY_URL}>Sell on Diesel Dolls</a>
-                </li>
-              )}
             </ul>
           </div>
 

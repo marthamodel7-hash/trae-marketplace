@@ -157,7 +157,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   defaultValue={minPrice ? Math.round(minPrice / 100) : ''}
                   placeholder="Min"
                   aria-label="Minimum price in dollars"
-                  className="h-11 w-full rounded-none border border-white/20 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none"
+                  className="h-11 w-full rounded-none border border-signal/30 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-signal focus:outline-none"
                 />
                 <span className="text-white/40">–</span>
                 <input
@@ -167,13 +167,13 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   defaultValue={maxPrice ? Math.round(maxPrice / 100) : ''}
                   placeholder="Max"
                   aria-label="Maximum price in dollars"
-                  className="h-11 w-full rounded-none border border-white/20 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none"
+                  className="h-11 w-full rounded-none border border-signal/30 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-signal focus:outline-none"
                 />
               </div>
             </div>
 
             <label className="flex cursor-pointer items-center gap-2 text-[13px] text-white/60">
-              <input type="checkbox" name="inStock" value="1" defaultChecked={inStock} className="size-4 rounded-none border-white/20 bg-black accent-white" />
+              <input type="checkbox" name="inStock" value="1" defaultChecked={inStock} className="size-4 rounded-none border-signal/40 bg-black accent-signal" />
               In stock only
             </label>
 
@@ -206,7 +206,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
               {totalPages > 1 && (
                 <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
                   {page > 1 && (
-                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
+                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page - 1) })} className={`${sortPillBase} text-white/60 hover:border-signal/60 hover:text-white`}>
                       Prev
                     </Link>
                   )}
@@ -221,7 +221,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                         className={
                           p === page
                             ? `${sortPillBase} border-signal bg-signal text-white`
-                            : `${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`
+                            : `${sortPillBase} text-white/60 hover:border-signal/60 hover:text-white`
                         }
                       >
                         {p}
@@ -229,7 +229,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                     ) : null;
                   })}
                   {page < totalPages && (
-                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className={`${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`}>
+                    <Link href={buildQuery('/shop', baseParams, { sort: sort === 'new' ? null : sort, page: String(page + 1) })} className={`${sortPillBase} text-white/60 hover:border-signal/60 hover:text-white`}>
                       Next
                     </Link>
                   )}

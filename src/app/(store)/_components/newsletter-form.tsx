@@ -48,7 +48,7 @@ export function NewsletterForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email Address"
           aria-label="Newsletter email"
-          className="h-auto min-w-0 flex-1 rounded-none border border-white/10 bg-white/5 px-4 py-2 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
+          className="h-auto min-w-0 flex-1 rounded-none border border-signal/30 bg-signal/[0.06] px-4 py-2 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
           disabled={state === 'sending'}
         />
         <button

@@ -168,10 +168,10 @@ export function CheckoutForm({
           </h2>
           {addresses.length > 0 && (
             <div className="mb-5 flex gap-2">
-              <button type="button" onClick={() => setAddressMode('saved')} className={clsx(modeTabBase, addressMode === 'saved' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
+              <button type="button" onClick={() => setAddressMode('saved')} className={clsx(modeTabBase, addressMode === 'saved' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-signal/60 hover:text-white')}>
                 Saved addresses
               </button>
-              <button type="button" onClick={() => setAddressMode('new')} className={clsx(modeTabBase, addressMode === 'new' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
+              <button type="button" onClick={() => setAddressMode('new')} className={clsx(modeTabBase, addressMode === 'new' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-signal/60 hover:text-white')}>
                 New address
               </button>
             </div>

@@ -161,7 +161,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
                   }}
                   className={clsx(
                     chipBase,
-                    color === c ? 'border-signal bg-signal text-white' : 'text-white/60 hover:border-white/40 hover:text-white',
+                    color === c ? 'border-signal bg-signal text-white' : 'text-white/60 hover:border-signal/60 hover:text-white',
                     !ok && c !== color && 'cursor-not-allowed line-through opacity-40 hover:text-white/60',
                   )}
                 >
@@ -192,7 +192,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
                   className={clsx(
                     chipBase,
                     'min-w-12 tabular-nums',
-                    size === s ? 'border-signal bg-signal text-white' : 'text-white/60 hover:border-white/40 hover:text-white',
+                    size === s ? 'border-signal bg-signal text-white' : 'text-white/60 hover:border-signal/60 hover:text-white',
                     !ok && s !== size && 'cursor-not-allowed line-through opacity-40 hover:text-white/60',
                   )}
                   title={!exists ? 'Combination not offered' : ok ? undefined : 'Sold out'}
@@ -239,7 +239,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
           aria-label="Save to wishlist"
           className={clsx(
             'rounded-none border p-4 transition-colors',
-            wished ? 'border-signal bg-signal text-white' : 'border-white/20 text-white/60 hover:border-white hover:text-white',
+            wished ? 'border-signal bg-signal text-white' : 'border-signal/40 text-white/60 hover:border-signal hover:text-white',
           )}
         >
           {wished ? <Check className="size-5" /> : <Heart className="size-5" />}

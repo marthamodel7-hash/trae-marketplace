@@ -21,7 +21,7 @@ export function Button({ variant = 'primary', size = 'md', loading, className, c
         size === 'md' && 'h-10 px-6 text-xs',
         size === 'lg' && 'h-14 px-10 text-xs',
         variant === 'primary' && 'bg-signal text-white hover:bg-brand-bright',
-        variant === 'secondary' && 'border border-white/20 bg-transparent text-white hover:bg-signal hover:text-white',
+        variant === 'secondary' && 'border border-signal/40 bg-transparent text-white hover:bg-signal hover:text-white',
         variant === 'ghost' && 'bg-transparent text-white/60 hover:text-white',
         variant === 'danger' && 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger hover:text-white',
         variant === 'glass' && 'border border-white/10 bg-white/5 text-white hover:bg-white/10',
@@ -38,7 +38,7 @@ export function Button({ variant = 'primary', size = 'md', loading, className, c
 /* ---------- Inputs ---------- */
 
 const fieldBase =
-  'w-full rounded-none border border-white/20 bg-black px-4 h-12 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-signal transition-colors';
+  'w-full rounded-none border border-signal/30 bg-black px-4 h-12 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-signal transition-colors';
 
 export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={clsx(fieldBase, className)} {...rest} />;
