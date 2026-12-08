@@ -22,14 +22,25 @@ async function featuredGear() {
 
 function Hero() {
   return (
-    <section className="relative h-[90dvh] w-full overflow-hidden">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero.jpg"
-        alt="Diesel Dolls biker on a motorcycle"
-        className="absolute inset-0 h-full w-full object-cover grayscale-[0.1] brightness-[0.5]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+    <section className="relative h-[90dvh] w-full overflow-hidden bg-black">
+      {/* Brand art from the Diesel Dolls reference theme — full bleed, dimmed, carbon texture on top. */}
+      <div className="absolute inset-0 z-0">
+        <picture>
+          <source srcSet="/brand-art.webp" type="image/webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand-art.png"
+            alt="Diesel Dolls brand art"
+            className="h-full w-full object-cover object-center opacity-60"
+          />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-black/20" />
+      </div>
+      <div className="pointer-events-none absolute inset-0 z-0 mix-blend-overlay opacity-30">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/carbon-fibre.png" alt="" className="absolute inset-0 h-full w-full" />
+      </div>
       <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-6 pb-24 md:px-8 md:pb-32">
         <div className="max-w-4xl">
           <span className="mb-4 block text-xs font-bold uppercase tracking-[0.4em] text-white/60">
