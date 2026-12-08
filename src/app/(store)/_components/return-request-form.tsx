@@ -158,7 +158,7 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
           type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple
-          className="mt-2 block text-xs text-white/60 file:mr-3 file:rounded-none file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-black"
+          className="mt-2 block text-xs text-white/60 file:mr-3 file:rounded-none file:border-0 file:bg-signal file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
           onChange={(e) => {
             if (e.target.files?.length) void attachPhotos(e.target.files);
           }}

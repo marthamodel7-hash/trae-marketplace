@@ -36,19 +36,19 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <Link
             href={`/product/${product.slug}`}
             aria-label={`View ${product.title}`}
-            className="flex size-11 items-center justify-center rounded-none bg-white text-black transition-colors hover:bg-zinc-200"
+            className="flex size-11 items-center justify-center rounded-none bg-signal text-white transition-colors hover:bg-brand-bright"
           >
             <Eye className="size-5" />
           </Link>
           <WishlistButton productId={product.id} title={product.title} overlay />
         </div>
         {product.inStock === false && (
-          <div className="absolute left-2 top-2 bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-black">
+          <div className="absolute left-2 top-2 bg-signal px-2 py-1 text-xs font-bold uppercase tracking-wider text-white">
             Sold out
           </div>
         )}
         {off !== null && product.inStock !== false && (
-          <div className="absolute left-2 top-2 bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-black">
+          <div className="absolute left-2 top-2 bg-signal px-2 py-1 text-xs font-bold uppercase tracking-wider text-white">
             −{off}%
           </div>
         )}

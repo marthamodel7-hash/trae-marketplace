@@ -78,7 +78,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-6 lg:gap-8 lg:px-8">
         {/* Logo */}
         <Link href="/" className="group flex shrink-0 items-center gap-2">
-          <div className="flex size-10 shrink-0 items-center justify-center bg-white text-black transition-transform group-hover:scale-110">
+          <div className="flex size-10 shrink-0 items-center justify-center bg-signal text-white transition-transform group-hover:scale-110">
             <LifeBuoy className="size-6" fill="currentColor" aria-hidden />
           </div>
           <div className="flex flex-col leading-none">
@@ -119,7 +119,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                 onFocus={() => setSearchFocus(true)}
                 placeholder="Search drops, brands…"
                 aria-label="Search products"
-                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-white focus:outline-none transition-colors"
+                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
               />
             </div>
           </form>
@@ -153,7 +153,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
         <div className="flex shrink-0 items-center gap-4 md:gap-5">
           <a
             href={`${VENDOR_APPLY_URL}`}
-            className="hidden items-center whitespace-nowrap bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80 md:inline-flex xl:px-5"
+            className="hidden items-center whitespace-nowrap bg-signal px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bright md:inline-flex xl:px-5"
           >
             Apply as Vendor
           </a>
@@ -166,7 +166,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
           <Link href="/cart" className="group relative" aria-label={`Cart, ${count} items`}>
             <ShoppingBag className="size-6 text-white/60 transition-colors group-hover:text-white" />
             {mounted && count > 0 && (
-              <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-none bg-white text-[10px] font-bold text-black">
+              <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-none bg-signal text-[10px] font-bold text-white">
                 {count > 99 ? '99+' : count}
               </span>
             )}
@@ -201,7 +201,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search…"
                 aria-label="Search products"
-                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-white focus:outline-none transition-colors"
+                className="w-full rounded-none border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
               />
             </div>
           </form>
@@ -244,7 +244,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               <a
                 href={`${VENDOR_APPLY_URL}`}
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex w-fit items-center bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black"
+                className="inline-flex w-fit items-center bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white"
               >
                 Apply as Vendor
               </a>

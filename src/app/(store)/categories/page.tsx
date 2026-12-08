@@ -58,7 +58,7 @@ async function CategoriesInner() {
                     <Link
                       key={ch.slug}
                       href={`/categories/${ch.slug}`}
-                      className="rounded-none border border-white/10 px-3 py-1 text-xs text-white/60 transition-colors hover:border-white hover:bg-white hover:text-black"
+                      className="rounded-none border border-white/10 px-3 py-1 text-xs text-white/60 transition-colors hover:border-signal hover:bg-signal hover:text-white"
                     >
                       {ch.name}
                     </Link>

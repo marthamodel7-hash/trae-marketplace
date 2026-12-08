@@ -49,7 +49,7 @@ function Hero() {
           <h1 className="mb-8 font-display text-5xl uppercase leading-[0.85] tracking-tighter text-white md:text-8xl lg:text-9xl">
             Fueling
             <br />
-            The Force
+            <span className="text-signal">The Force</span>
           </h1>
           <p className="mb-10 max-w-xl font-sans text-lg tracking-tight text-white/80 md:text-xl">
             Premium industrial apparel for the high-octane lifestyle. Built for the road, engineered for strength, and born
@@ -65,7 +65,7 @@ function Hero() {
               <Button
                 size="lg"
                 variant="secondary"
-                className="h-14 rounded-none border-white/20 bg-transparent px-10 text-xs font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black"
+                className="h-14 rounded-none border-white/20 bg-transparent px-10 text-xs font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
               >
                 Our Story
               </Button>
@@ -88,7 +88,7 @@ async function FeaturedSection() {
         <div className="mb-16 flex flex-col items-center gap-4 text-center">
           <span className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">New Arrivals</span>
           <h2 className="font-display text-4xl uppercase tracking-tighter md:text-6xl">Featured Gear</h2>
-          <div className="h-1 w-12 bg-white" />
+          <div className="h-1 w-12 bg-signal" />
         </div>
         {products.length === 0 ? (
           <div className="border border-white/5 bg-white/[0.01] py-20 text-center">
@@ -105,7 +105,7 @@ async function FeaturedSection() {
           <Link href="/shop">
             <Button
               variant="secondary"
-              className="h-14 rounded-none border-white/20 px-12 font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black"
+              className="h-14 rounded-none border-white/20 px-12 font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
             >
               View All Merchandise <ArrowRight className="ml-2 size-4" />
             </Button>
@@ -145,7 +145,7 @@ function AboutSection() {
         <Link href="/shop" className="w-fit">
           <Button
             variant="secondary"
-            className="h-12 rounded-none border-white/20 px-10 font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black"
+            className="h-12 rounded-none border-white/20 px-10 font-bold uppercase tracking-widest text-white hover:bg-signal hover:text-white"
           >
             Learn More
           </Button>

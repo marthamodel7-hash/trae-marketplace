@@ -77,7 +77,7 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
               href={buildQuery(path, base, { sort: s.value === 'new' ? null : s.value, page: null })}
               className={
                 s.value === sort
-                  ? `${sortPillBase} border-white bg-white text-black`
+                  ? `${sortPillBase} border-signal bg-signal text-white`
                   : `${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`
               }
             >
@@ -90,7 +90,7 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
       {cat.children.length > 0 && (
         <div className="mb-10 flex flex-wrap gap-2">
           {cat.children.map((ch) => (
-            <Link key={ch.slug} href={`/categories/${ch.slug}`} className="rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:border-white hover:bg-white hover:text-black">
+            <Link key={ch.slug} href={`/categories/${ch.slug}`} className="rounded-none border border-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:border-signal hover:bg-signal hover:text-white">
               {ch.name}
             </Link>
           ))}

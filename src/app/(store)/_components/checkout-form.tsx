@@ -168,10 +168,10 @@ export function CheckoutForm({
           </h2>
           {addresses.length > 0 && (
             <div className="mb-5 flex gap-2">
-              <button type="button" onClick={() => setAddressMode('saved')} className={clsx(modeTabBase, addressMode === 'saved' ? 'border-white bg-white text-black' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
+              <button type="button" onClick={() => setAddressMode('saved')} className={clsx(modeTabBase, addressMode === 'saved' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
                 Saved addresses
               </button>
-              <button type="button" onClick={() => setAddressMode('new')} className={clsx(modeTabBase, addressMode === 'new' ? 'border-white bg-white text-black' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
+              <button type="button" onClick={() => setAddressMode('new')} className={clsx(modeTabBase, addressMode === 'new' ? 'border-signal bg-signal text-white' : 'border-white/10 text-white/60 hover:border-white/40 hover:text-white')}>
                 New address
               </button>
             </div>
@@ -179,7 +179,7 @@ export function CheckoutForm({
           {addressMode === 'saved' ? (
             <div className="space-y-3">
               {addresses.map((a) => (
-                <label key={a.id} className={clsx(cardBase, addressId === a.id ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+                <label key={a.id} className={clsx(cardBase, addressId === a.id ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
                   <input type="radio" name="addressId" checked={addressId === a.id} onChange={() => setAddressId(a.id)} className="mt-1 accent-white" />
                   <span className="text-sm leading-relaxed">
                     <span className="block font-bold text-white">
@@ -245,7 +245,7 @@ export function CheckoutForm({
           </h2>
           <div className="space-y-3">
             {enabledMethods.includes('COD') && (
-              <label className={clsx(cardBase, method === 'COD' ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+              <label className={clsx(cardBase, method === 'COD' ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
                 <input type="radio" name="method" checked={method === 'COD'} onChange={() => setMethod('COD')} className="mt-1 accent-white" />
                 <span>
                   <span className="block text-sm font-bold text-white">Cash on delivery</span>
@@ -254,7 +254,7 @@ export function CheckoutForm({
               </label>
             )}
             {enabledMethods.includes('BANK_TRANSFER') && (
-              <label className={clsx(cardBase, method === 'BANK_TRANSFER' ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+              <label className={clsx(cardBase, method === 'BANK_TRANSFER' ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
                 <input type="radio" name="method" checked={method === 'BANK_TRANSFER'} onChange={() => setMethod('BANK_TRANSFER')} className="mt-1 accent-white" />
                 <span className="flex-1">
                   <span className="flex items-center gap-2 text-sm font-bold text-white">
@@ -270,7 +270,7 @@ export function CheckoutForm({
               </label>
             )}
             {enabledMethods.includes('CARD') && (
-              <label className={clsx(cardBase, method === 'CARD' ? 'border-white bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
+              <label className={clsx(cardBase, method === 'CARD' ? 'border-signal bg-white/[0.04]' : 'border-white/10 hover:bg-white/[0.02]')}>
                 <input type="radio" name="method" checked={method === 'CARD'} onChange={() => setMethod('CARD')} className="mt-1 accent-white" />
                 <span>
                   <span className="flex items-center gap-2 text-sm font-bold text-white">

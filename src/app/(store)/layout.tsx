@@ -27,7 +27,7 @@ function HeaderFallback() {
 
 export default function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white selection:bg-white selection:text-black">
+    <div className="flex min-h-screen flex-col bg-black text-white selection:bg-signal selection:text-white">
       <Suspense fallback={<HeaderFallback />}>
         <Header />
       </Suspense>

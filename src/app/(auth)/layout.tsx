@@ -7,7 +7,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col bg-black">
       <header className="border-b border-white/10 px-4 py-6 sm:px-6">
         <Link href="/" className="group flex w-fit items-center gap-2">
-          <div className="flex size-10 items-center justify-center bg-white text-black transition-transform group-hover:scale-110">
+          <div className="flex size-10 items-center justify-center bg-signal text-white transition-transform group-hover:scale-110">
             <LifeBuoy className="size-6" fill="currentColor" aria-hidden />
           </div>
           <div className="flex flex-col leading-none">

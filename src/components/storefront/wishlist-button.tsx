@@ -54,7 +54,7 @@ export function WishlistButton({
       onClick={toggle}
       className={
         overlay
-          ? 'flex size-11 items-center justify-center rounded-none bg-white text-black transition-colors hover:bg-zinc-200 disabled:opacity-40'
+          ? 'flex size-11 items-center justify-center rounded-none bg-signal text-white transition-colors hover:bg-brand-bright disabled:opacity-40'
           : 'absolute bottom-3 right-3 rounded-none border border-white/10 bg-black/60 p-2 text-white/70 opacity-0 transition-opacity duration-200 hover:text-white group-hover:opacity-100 focus-visible:opacity-100'
       }
     >

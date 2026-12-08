@@ -48,13 +48,13 @@ export function NewsletterForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email Address"
           aria-label="Newsletter email"
-          className="h-auto min-w-0 flex-1 rounded-none border border-white/10 bg-white/5 px-4 py-2 text-xs text-white placeholder:text-white/40 focus:border-white focus:outline-none transition-colors"
+          className="h-auto min-w-0 flex-1 rounded-none border border-white/10 bg-white/5 px-4 py-2 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
           disabled={state === 'sending'}
         />
         <button
           type="submit"
           disabled={state === 'sending'}
-          className="shrink-0 bg-white px-6 py-2 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-zinc-200 disabled:opacity-40"
+          className="shrink-0 bg-signal px-6 py-2 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bright disabled:opacity-40"
         >
           {state === 'sending' ? 'Joining…' : 'Join'}
         </button>

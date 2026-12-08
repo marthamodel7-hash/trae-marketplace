@@ -111,7 +111,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
             </option>
           ))}
         </Select>
-        <button type="submit" className="h-11 rounded-none bg-white px-6 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80">
+        <button type="submit" className="h-11 rounded-none bg-signal px-6 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bright">
           Apply
         </button>
         {(categorySlug || size) && (

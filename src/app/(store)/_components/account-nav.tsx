@@ -25,7 +25,7 @@ export function AccountNav() {
             href={n.href}
             className={clsx(
               'inline-block whitespace-nowrap rounded-none px-4 py-1.5 transition-colors',
-              active ? 'bg-white font-bold text-black' : 'text-white/60 hover:bg-white/[0.06] hover:text-white',
+              active ? 'bg-signal font-bold text-white' : 'text-white/60 hover:bg-white/[0.06] hover:text-white',
             )}
           >
             {n.label}

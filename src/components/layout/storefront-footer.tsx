@@ -33,7 +33,7 @@ export async function StorefrontFooter() {
           {/* Brand */}
           <div className="space-y-6">
             <div className="flex items-center gap-2">
-              <div className="flex size-8 items-center justify-center bg-white text-black">
+              <div className="flex size-8 items-center justify-center bg-signal text-white">
                 <span className="font-display text-lg">D</span>
               </div>
               <span className="font-display text-xl uppercase tracking-tighter">Diesel Dolls</span>

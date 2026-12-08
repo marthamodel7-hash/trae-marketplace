@@ -93,7 +93,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
               href={buildQuery('/shop', baseParams, { sort: s.value === 'new' ? null : s.value, page: null })}
               className={
                 s.value === sort
-                  ? `${sortPillBase} bg-white text-black border-white`
+                  ? `${sortPillBase} bg-signal text-white border-signal`
                   : `${sortPillBase} text-white/60 hover:text-white hover:border-white/40`
               }
             >
@@ -180,7 +180,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
             <div className="flex items-center gap-4 pt-2">
               <button
                 type="submit"
-                className="h-11 rounded-none bg-white px-6 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-white/80"
+                className="h-11 rounded-none bg-signal px-6 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bright"
               >
                 Apply filters
               </button>
@@ -220,7 +220,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                         aria-current={p === page ? 'page' : undefined}
                         className={
                           p === page
-                            ? `${sortPillBase} border-white bg-white text-black`
+                            ? `${sortPillBase} border-signal bg-signal text-white`
                             : `${sortPillBase} text-white/60 hover:border-white/40 hover:text-white`
                         }
                       >
