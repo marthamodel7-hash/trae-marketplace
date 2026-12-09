@@ -34,8 +34,8 @@ export async function StorefrontFooter() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_URL} alt="Diesel Dolls" className="h-9 w-auto object-contain" />
             </div>
-            <p className="max-w-xs text-sm leading-relaxed text-white/60">
-              Premium apparel for those who live life on the edge. Built to ride, born to haul. Ships nationwide across the USA.
+            <p className="max-w-xs text-sm leading-relaxed text-white/60 text-pretty">
+              Premium apparel for those who live life on the edge. Built to ride, born to&nbsp;haul. Ships nationwide across the USA.
             </p>
             <div className="flex gap-4">
               {socials.map((label) => (
