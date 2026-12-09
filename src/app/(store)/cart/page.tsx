@@ -104,7 +104,7 @@ export default function CartPage() {
 
       {lines.length === 0 ? (
         <div className="mt-12">
-          <EmptyState title="Your cart is empty" body="Find something worth wearing." action={{ label: 'Start shopping', href: '/shop' }} />
+          <div data-testid="cart-empty"><EmptyState title="Your cart is empty" body="Find something worth wearing." action={{ label: 'Start shopping', href: '/shop' }} /></div>
         </div>
       ) : (
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_340px]">
@@ -118,7 +118,7 @@ export default function CartPage() {
                 </p>
                 <div className="divide-y divide-white/10">
                   {vlines.map((l) => (
-                    <div key={l.variantId} className="flex gap-4 py-5">
+                    <div key={l.variantId} data-testid="cart-line" className="flex gap-4 py-5">
                       <Link href={`/product/${l.slug}`} className="block shrink-0 overflow-hidden rounded-none border border-signal/20 bg-black">
                         {l.image ? (
                           // eslint-disable-next-line @next/next/no-img-element

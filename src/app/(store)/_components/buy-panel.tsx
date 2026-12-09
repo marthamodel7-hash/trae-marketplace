@@ -225,7 +225,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
       )}
 
       <div className="flex items-center gap-3">
-        <Button size="lg" onClick={() => void addToCart()} loading={saving} disabled={soldOut || !selected || selected.stock < 1} className="flex-1">
+        <Button data-testid="add-to-cart" size="lg" onClick={() => void addToCart()} loading={saving} disabled={soldOut || !selected || selected.stock < 1} className="flex-1">
           {soldOut ? 'Sold out' : !selected || selected.stock < 1 ? 'Unavailable in this pick' : (
             <>
               <ShoppingBag className="size-4" />

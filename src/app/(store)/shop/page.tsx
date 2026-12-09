@@ -79,10 +79,18 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-4">
-          <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">{heading}</h1>
+          <h1 data-testid="shop-title" className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">{heading}</h1>
           <div className="h-1 w-20 bg-white" />
           <p className="text-sm text-white/60">
             {total} {total === 1 ? 'piece' : 'pieces'} from independent vendors
+            {hasFilters && total > 0 && (
+              <>
+                {' · '}
+                <Link href="/shop" className="underline underline-offset-4 transition-colors hover:text-white">
+                  Clear all filters
+                </Link>
+              </>
+            )}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2" role="navigation" aria-label="Sort products">
@@ -178,6 +186,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
 
             <div className="flex items-center gap-4 pt-2">
               <button
+                data-testid="apply-filters"
                 type="submit"
                 className="h-11 rounded-none bg-signal px-6 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bright"
               >

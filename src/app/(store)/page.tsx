@@ -22,7 +22,7 @@ async function featuredGear() {
 
 function Hero() {
   return (
-    <section className="relative h-[90dvh] w-full overflow-hidden bg-black">
+    <section data-testid="hero" className="relative h-[90dvh] w-full overflow-hidden bg-black">
       {/* Brand art from the Diesel Dolls reference theme — full bleed, dimmed, carbon texture on top. */}
       <div className="absolute inset-0 z-0">
         <picture>
@@ -53,7 +53,7 @@ function Hero() {
             shipped anywhere in the USA.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/shop">
+            <Link href="/shop" data-testid="hero-shop-cta">
               <Button size="lg" className="h-14 rounded-none px-10 text-xs font-bold uppercase tracking-widest">
                 Shop The Collection <ArrowRight className="ml-2 size-4" />
               </Button>
@@ -80,7 +80,7 @@ function Hero() {
 async function FeaturedSection() {
   const products = await featuredGear();
   return (
-    <section className="w-full bg-zinc-950 py-16 md:py-24 lg:py-32">
+    <section data-testid="featured" className="w-full bg-zinc-950 py-16 md:py-24 lg:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
         <div className="mb-16 flex flex-col items-center gap-4 text-center">
           <h2 className="font-display text-4xl uppercase tracking-tighter md:text-6xl">Featured Gear</h2>
@@ -199,7 +199,7 @@ export default function HomePage() {
       <Hero />
       <Suspense
         fallback={
-          <section className="w-full bg-zinc-950 py-16 md:py-24 lg:py-32">
+          <section data-testid="featured" className="w-full bg-zinc-950 py-16 md:py-24 lg:py-32">
             <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
               <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 3 }).map((_, i) => (

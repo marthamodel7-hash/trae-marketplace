@@ -68,16 +68,17 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
   const submitSearch = () => {
     const term = q.trim();
-    if (!term) return;
     setSearchFocus(false);
-    router.push(`/shop?q=${encodeURIComponent(term)}`);
+    // An empty submit clears the search — otherwise there is no way back from
+    // a results page except editing the URL by hand.
+    router.push(term ? `/shop?q=${encodeURIComponent(term)}` : '/shop');
   };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-signal/20 bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-6 lg:gap-8 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="group flex shrink-0 items-center" aria-label="Diesel Dolls — home">
+        <Link href="/" className="group flex shrink-0 items-center" aria-label="Diesel Dolls — home" data-testid="header-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={LOGO_URL} alt="Diesel Dolls" className="h-11 w-auto object-contain transition-transform group-hover:scale-105 lg:h-12" />
         </Link>
@@ -112,7 +113,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 onFocus={() => setSearchFocus(true)}
-                placeholder="Search drops, brands…"
+                data-testid="search-input" placeholder="Search drops, brands…"
                 aria-label="Search products"
                 className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2 pl-9 pr-3 text-base text-white placeholder:text-white/65 focus:border-signal focus:outline-none transition-colors"
               />
@@ -152,7 +153,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
           <Link href={user ? '/account' : '/auth/login'} aria-label={user ? 'Account' : 'Sign in'} className="group rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
             <User className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
-          <Link href="/cart" className="group relative rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80" aria-label={`Cart, ${count} items`}>
+          <Link href="/cart" className="group relative rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80" aria-label={`Cart, ${count} items`} data-testid="cart-link">
             <ShoppingBag className="size-6 text-white/60 transition-colors group-hover:text-white" />
             {mounted && count > 0 && (
               <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-none bg-signal text-[10px] font-bold text-white">
@@ -188,7 +189,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search…"
+                data-testid="search-input" placeholder="Search…"
                 aria-label="Search products"
                 className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2 pl-9 pr-3 text-base text-white placeholder:text-white/65 focus:border-signal focus:outline-none transition-colors"
               />

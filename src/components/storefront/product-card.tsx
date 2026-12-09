@@ -21,7 +21,7 @@ const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 export function ProductCard({ product }: { product: ProductCardData }) {
   const off = discountPercent(product.basePricePaisa, product.compareAtPaisa);
   return (
-    <div className="group relative flex min-w-0 flex-col border border-signal/15 bg-white/[0.02] p-4 transition-all hover:bg-signal/[0.06]">
+    <div data-testid="product-card" className="group relative flex min-w-0 flex-col border border-signal/15 bg-white/[0.02] p-4 transition-all hover:bg-signal/[0.06]">
       <div className="relative mb-6 aspect-square overflow-hidden">
         <Link href={`/product/${product.slug}`} aria-label={`View ${product.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -32,18 +32,24 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
         </Link>
-        <div className="absolute inset-0 flex items-center justify-center gap-4 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+        {/* Hover-only action layer. The scrim itself is permanently pointer-transparent:
+            clicks and taps always reach the product link underneath, and only the
+            buttons inside it are interactive. Without this the invisible scrim
+            swallowed taps on touch devices. */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-4 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
           <Link
             href={`/product/${product.slug}`}
             aria-label={`View ${product.title}`}
-            className="flex size-11 items-center justify-center rounded-none bg-signal text-white transition-colors hover:bg-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80"
+            className="pointer-events-auto flex size-11 items-center justify-center rounded-none bg-signal text-white transition-colors hover:bg-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80"
           >
             <Eye className="size-5" />
           </Link>
-          <WishlistButton productId={product.id} title={product.title} overlay />
+          <span className="pointer-events-auto">
+            <WishlistButton productId={product.id} title={product.title} overlay />
+          </span>
         </div>
         {product.inStock === false && (
-          <div className="absolute left-2 top-2 bg-signal px-2 py-1 text-xs font-bold uppercase tracking-wider text-white">
+          <div data-testid="sold-out-badge" className="absolute left-2 top-2 bg-signal px-2 py-1 text-xs font-bold uppercase tracking-wider text-white">
             Sold out
           </div>
         )}

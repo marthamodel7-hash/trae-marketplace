@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/primitives';
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col items-center justify-center px-6 text-center">
-      <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-5xl">This one&rsquo;s off the road</h1>
+      <h1 data-testid="not-found-title" className="font-display text-4xl uppercase tracking-tighter text-white md:text-5xl">This one&rsquo;s off the road</h1>
       <p className="mt-4 max-w-md text-sm leading-relaxed text-white/65">
         The page you were after isn&rsquo;t here — it may have sold out, been renamed, or the link may be mistyped.
       </p>

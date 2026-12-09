@@ -15,7 +15,7 @@ export default function StorefrontError({ error, reset }: { error: Error & { dig
 
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col items-center justify-center px-6 text-center">
-      <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-5xl">This page didn&rsquo;t load</h1>
+      <h1 data-testid="error-title" className="font-display text-4xl uppercase tracking-tighter text-white md:text-5xl">This page didn&rsquo;t load</h1>
       <p className="mt-4 max-w-md text-sm leading-relaxed text-white/65">
         Your cart and account are safe. Try the page again — if it keeps failing, head back to the storefront and we&rsquo;ll keep
         your place.

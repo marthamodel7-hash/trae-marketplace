@@ -88,18 +88,18 @@ function shopOrderBy(sort: ShopSort): Prisma.ProductOrderByWithRelationInput[] {
   }
 }
 
-/** Effective price over active variants: base + min/max priceDelta. Prisma cannot
- *  order by this derived value, so we sort in JS over scalar columns (correct pagination). */
+/**
+ * Sort ids by the price the catalog actually shows on the card (base price).
+ * Sorting by the variant min/max instead made "Price ↑/↓" disagree with the
+ * rendered prices, so the order looked wrong to shoppers. Prisma cannot order by
+ * a derived value, so we sort in JS over a scalar column (correct pagination).
+ */
 async function priceSortedIds(where: Prisma.ProductWhereInput, agg: 'min' | 'max'): Promise<string[]> {
   const rows = await prisma.product.findMany({
     where,
-    select: { id: true, basePricePaisa: true, variants: { where: { active: true }, select: { priceDeltaPaisa: true } } },
+    select: { id: true, basePricePaisa: true },
   });
-  const scored = rows.map((r) => {
-    const deltas = r.variants.map((v) => v.priceDeltaPaisa);
-    const d = deltas.length ? (agg === 'min' ? Math.min(...deltas) : Math.max(...deltas)) : 0;
-    return { id: r.id, price: r.basePricePaisa + d };
-  });
+  const scored = rows.map((r) => ({ id: r.id, price: r.basePricePaisa }));
   scored.sort((a, b) => (agg === 'min' ? a.price - b.price : b.price - a.price));
   return scored.map((s) => s.id);
 }
