@@ -57,3 +57,4 @@ backups/
 test-results/
 playwright-report/
 playwright-results.*
+.github/workflows/
