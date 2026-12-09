@@ -138,11 +138,11 @@ export default function CartPage() {
                         {l.stock === 0 && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-danger">Out of stock — remove to check out</p>}
                         <div className="mt-3 flex items-center gap-3">
                           <div className="flex items-center rounded-none border border-signal/20">
-                            <button type="button" aria-label="Decrease quantity" disabled={l.quantity <= 1 || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity - 1)} className="p-2 text-white/60 transition-colors hover:text-white disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
+                            <button type="button" aria-label="Decrease quantity" disabled={l.quantity <= 1 || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity - 1)} className="flex size-11 items-center justify-center text-white/60 transition-colors hover:text-white disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
                               <Minus className="size-3" />
                             </button>
                             <span className="w-7 text-center text-[13px] tabular-nums text-white">{l.quantity}</span>
-                            <button type="button" aria-label="Increase quantity" disabled={l.quantity >= l.stock || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity + 1)} className="p-2 text-white/60 transition-colors hover:text-white disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
+                            <button type="button" aria-label="Increase quantity" disabled={l.quantity >= l.stock || busy === l.variantId} onClick={() => void setQty(l.variantId, l.quantity + 1)} className="flex size-11 items-center justify-center text-white/60 transition-colors hover:text-white disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
                               <Plus className="size-3" />
                             </button>
                           </div>

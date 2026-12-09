@@ -36,6 +36,17 @@
   color-scheme: dark;
 }
 
+/* Notched phones: keep the sticky header, bottom-anchored chrome and full-bleed
+   sections clear of the notch and home indicator. */
+@supports (padding: env(safe-area-inset-top)) {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
 body {
   caret-color: #c1121f;
   background: #000000;

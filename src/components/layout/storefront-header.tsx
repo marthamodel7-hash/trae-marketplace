@@ -75,7 +75,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-signal/20 bg-black/80 backdrop-blur-md">
+    <header className="safe-top sticky top-0 z-50 w-full border-b border-signal/20 bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-6 lg:gap-8 lg:px-8">
         {/* Logo */}
         <Link href="/" className="group flex shrink-0 items-center" aria-label="Diesel Dolls — home" data-testid="header-logo">
@@ -147,13 +147,13 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-4 md:gap-5">
-          <Link href="/account/wishlist" aria-label="Wishlist" className="group hidden rounded-none sm:block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
+          <Link href="/account/wishlist" aria-label="Wishlist" className="group -m-3 hidden rounded-none p-3 sm:block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
             <Heart className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
-          <Link href={user ? '/account' : '/auth/login'} aria-label={user ? 'Account' : 'Sign in'} className="group rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
+          <Link href={user ? '/account' : '/auth/login'} aria-label={user ? 'Account' : 'Sign in'} className="group -m-3 rounded-none p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
             <User className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
-          <Link href="/cart" className="group relative rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80" aria-label={`Cart, ${count} items`} data-testid="cart-link">
+          <Link href="/cart" className="group relative -m-3 rounded-none p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80" aria-label={`Cart, ${count} items`} data-testid="cart-link">
             <ShoppingBag className="size-6 text-white/60 transition-colors group-hover:text-white" />
             {mounted && count > 0 && (
               <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-none bg-signal text-[10px] font-bold text-white">

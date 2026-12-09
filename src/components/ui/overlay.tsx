@@ -94,7 +94,7 @@ export function ToastViewport() {
     };
   }, []);
   return (
-    <div className="pointer-events-none fixed bottom-6 right-6 z-[60] flex w-80 flex-col gap-2" aria-live="polite">
+    <div className="pointer-events-none fixed bottom-6 right-6 z-[60] flex w-[calc(100%-3rem)] max-w-80 flex-col gap-2 sm:w-80" style={{ bottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))', right: 'calc(1.5rem + env(safe-area-inset-right, 0px))' }} aria-live="polite">
       {items.map((t) => (
         <div
           key={t.id}

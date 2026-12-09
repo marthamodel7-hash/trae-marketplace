@@ -22,7 +22,9 @@ async function featuredGear() {
 
 function Hero() {
   return (
-    <section data-testid="hero" className="relative h-[90dvh] w-full overflow-hidden bg-black">
+    {/* min-h rather than h: in phone landscape the hero is short, so the copy and
+        CTAs must be able to grow the section instead of being clipped. */}
+    <section data-testid="hero" className="relative min-h-[90dvh] w-full overflow-hidden bg-black">
       {/* Brand art from the Diesel Dolls reference theme — full bleed, dimmed, carbon texture on top. */}
       <div className="absolute inset-0 z-0">
         <picture>
