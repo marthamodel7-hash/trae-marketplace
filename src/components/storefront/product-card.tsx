@@ -21,7 +21,7 @@ const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 export function ProductCard({ product }: { product: ProductCardData }) {
   const off = discountPercent(product.basePricePaisa, product.compareAtPaisa);
   return (
-    <div className="group relative flex flex-col border border-signal/15 bg-white/[0.02] p-4 transition-all hover:bg-signal/[0.06]">
+    <div className="group relative flex min-w-0 flex-col border border-signal/15 bg-white/[0.02] p-4 transition-all hover:bg-signal/[0.06]">
       <div className="relative mb-6 aspect-square overflow-hidden">
         <Link href={`/product/${product.slug}`} aria-label={`View ${product.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <Link
             href={`/product/${product.slug}`}
             aria-label={`View ${product.title}`}
-            className="flex size-11 items-center justify-center rounded-none bg-signal text-white transition-colors hover:bg-brand-bright"
+            className="flex size-11 items-center justify-center rounded-none bg-signal text-white transition-colors hover:bg-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80"
           >
             <Eye className="size-5" />
           </Link>
@@ -53,21 +53,21 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           </div>
         )}
       </div>
-      <div className="flex flex-col gap-1">
-        <span className="text-xs font-bold uppercase tracking-widest text-white/60">{product.vendorName}</span>
-        <h3 className="font-display text-lg tracking-tight text-white transition-colors group-hover:text-white/80">
-          <Link href={`/product/${product.slug}`}>{product.title}</Link>
+      <div className="flex min-w-0 flex-col gap-1">
+        <span className="truncate text-xs font-bold uppercase tracking-widest text-white/60">{product.vendorName}</span>
+        <h3 className="line-clamp-2 font-display text-lg tracking-tight text-white transition-colors group-hover:text-white/80">
+          <Link href={`/product/${product.slug}`} className="break-words">{product.title}</Link>
         </h3>
         <div className="mt-2 flex items-center justify-between">
           <span className="font-bold text-white tabular-nums">
             {formatUSD(product.basePricePaisa)}
             {off !== null && product.compareAtPaisa && (
-              <span className="ml-2 text-xs font-normal text-white/40 line-through">{formatUSD(product.compareAtPaisa)}</span>
+              <span className="ml-2 text-xs font-normal text-white/65 line-through">{formatUSD(product.compareAtPaisa)}</span>
             )}
           </span>
           <Link
             href={`/product/${product.slug}`}
-            className="text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:text-white"
+            className="text-xs font-bold uppercase tracking-widest text-white/60 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80"
           >
             View
           </Link>

@@ -11,7 +11,7 @@ import { buildQuery, firstParam } from '@/app/(store)/_components/query-utils';
 
 type SP = Record<string, string | string[] | undefined>;
 
-const pillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const pillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80';
 
 async function StoreInner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params;
@@ -83,7 +83,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
             )}
             <div className="min-w-0 pb-1">
               <h1 className="truncate font-display text-3xl uppercase tracking-tighter text-white">{vendor.storeName}</h1>
-              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-white/40">
+              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-white/65">
                 {vendor._count.products} live {vendor._count.products === 1 ? 'piece' : 'pieces'}
                 {vendor.approvedAt && <> · verified since {vendor.approvedAt.getFullYear()}</>}
               </p>
@@ -119,7 +119,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
             Clear
           </Link>
         )}
-        <span className="ml-auto text-xs font-bold uppercase tracking-widest text-white/40">{result.total} items</span>
+        <span className="ml-auto text-xs font-bold uppercase tracking-widest text-white/65">{result.total} items</span>
       </form>
 
       <div className="mt-10">
@@ -135,7 +135,7 @@ async function StoreInner({ params, searchParams }: { params: Promise<{ slug: st
                     Prev
                   </Link>
                 )}
-                <span className="text-xs font-bold uppercase tracking-widest text-white/40">
+                <span className="text-xs font-bold uppercase tracking-widest text-white/65">
                   page {result.page} / {result.totalPages}
                 </span>
                 {result.page < result.totalPages && (

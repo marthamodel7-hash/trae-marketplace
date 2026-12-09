@@ -15,7 +15,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <div className="border border-signal/20 bg-black p-8">{children}</div>
         </div>
       </main>
-      <footer className="px-4 pb-6 text-center text-xs text-white/40 sm:px-6">
+      <footer className="px-4 pb-6 text-center text-xs text-white/65 sm:px-6">
         <Link href="/" className="transition-colors hover:text-white">
           ← Back to the store
         </Link>

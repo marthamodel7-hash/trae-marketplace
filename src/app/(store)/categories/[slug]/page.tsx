@@ -16,7 +16,7 @@ const SORTS: { value: ShopSort; label: string }[] = [
   { value: 'popular', label: 'Popular' },
 ];
 
-const sortPillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const sortPillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80';
 
 async function CategoryInner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
   const { slug } = await params;
@@ -47,7 +47,7 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
-      <nav className="text-xs font-bold uppercase tracking-widest text-white/40" aria-label="Breadcrumb">
+      <nav className="text-xs font-bold uppercase tracking-widest text-white/65" aria-label="Breadcrumb">
         <Link href="/categories" className="transition-colors hover:text-white">
           Categories
         </Link>
@@ -63,7 +63,6 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
       </nav>
       <div className="mb-12 mt-6 flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-4">
-          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">Collection</p>
           <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">{cat.name}</h1>
           <div className="h-1 w-20 bg-white" />
           <p className="text-sm text-white/60">
@@ -114,7 +113,7 @@ async function CategoryInner({ params, searchParams }: { params: Promise<{ slug:
                   Next
                 </Link>
               )}
-              <span className="px-2 text-xs font-bold uppercase tracking-widest text-white/40">
+              <span className="px-2 text-xs font-bold uppercase tracking-widest text-white/65">
                 page {page} / {totalPages}
               </span>
             </nav>

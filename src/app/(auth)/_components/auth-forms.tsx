@@ -80,7 +80,7 @@ export function LoginForm({ next }: { next?: string }) {
           Forgot password?
         </Link>
       </p>
-      <p className="text-center text-xs text-white/40">
+      <p className="text-center text-xs text-white/65">
         New here?{' '}
         <Link href={`/auth/register${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="font-bold text-white underline underline-offset-4 hover:text-white/70">
           Create an account
@@ -147,7 +147,7 @@ export function RegisterForm({ next }: { next?: string }) {
       <p className="text-center text-xs text-white/60">
         We sign you in immediately — your guest cart is kept and merged.
       </p>
-      <p className="text-center text-xs text-white/40">
+      <p className="text-center text-xs text-white/65">
         Already registered?{' '}
         <Link href={`/auth/login${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="font-bold text-white underline underline-offset-4 hover:text-white/70">
           Sign in
@@ -194,7 +194,7 @@ export function ForgotForm() {
               Open reset link
             </Link>
           )}
-          <button type="button" onClick={() => setResult(null)} className="block text-xs text-white/40 transition-colors hover:text-white">
+          <button type="button" onClick={() => setResult(null)} className="block text-xs text-white/65 transition-colors hover:text-white">
             Use a different email
           </button>
         </div>
@@ -208,7 +208,7 @@ export function ForgotForm() {
           </Button>
         </form>
       )}
-      <p className="text-center text-xs text-white/40">
+      <p className="text-center text-xs text-white/65">
         <Link href="/auth/login" className="transition-colors hover:text-white">
           Back to sign in
         </Link>
@@ -270,7 +270,7 @@ export function ResetForm({ initialToken }: { initialToken?: string }) {
       <Button type="submit" size="lg" className="w-full" loading={busy}>
         Reset password
       </Button>
-      <p className="text-center text-xs text-white/40">
+      <p className="text-center text-xs text-white/65">
         <Link href="/auth/login" className="transition-colors hover:text-white">
           Back to sign in
         </Link>

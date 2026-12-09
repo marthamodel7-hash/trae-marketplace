@@ -29,7 +29,7 @@ export type BuyProduct = {
 type SyncPayload = { lines: Parameters<typeof toCartLine>[0][] };
 
 const chipBase =
-  'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+  'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80';
 
 /**
  * Variant matrix picker + stock-aware add-to-cart. Writes a snapshot line into
@@ -136,7 +136,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
             {product.vendorName}
           </Link>
         </p>
-        <h1 className="mt-2 font-display text-3xl uppercase tracking-tighter text-white sm:text-5xl">{product.title}</h1>
+        <h1 className="mt-2 break-words font-display text-3xl uppercase tracking-tighter text-white sm:text-5xl">{product.title}</h1>
         <div className="mt-4">
           <Price paisa={price} compareAtPaisa={compareAt} size="lg" />
         </div>
@@ -247,7 +247,7 @@ export function BuyPanel({ product }: { product: BuyProduct }) {
       </div>
 
       {size && color && !selected && (
-        <p className="text-xs text-white/40">{product.title} isn’t offered in this colour/size combination — pick another.</p>
+        <p className="text-xs text-white/65">{product.title} isn’t offered in this colour/size combination — pick another.</p>
       )}
     </div>
   );

@@ -89,7 +89,7 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
               key={item.href}
               href={item.href}
               className={clsx(
-                'whitespace-nowrap text-xs font-bold uppercase tracking-widest transition-colors hover:text-white',
+                'whitespace-nowrap text-xs font-bold uppercase tracking-widest transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80',
                 pathname === item.href ? 'text-white' : 'text-white/60',
               )}
             >
@@ -107,14 +107,14 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
             }}
           >
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/40" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/65" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 onFocus={() => setSearchFocus(true)}
                 placeholder="Search drops, brands…"
                 aria-label="Search products"
-                className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
+                className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2 pl-9 pr-3 text-base text-white placeholder:text-white/65 focus:border-signal focus:outline-none transition-colors"
               />
             </div>
           </form>
@@ -146,13 +146,13 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
 
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-4 md:gap-5">
-          <Link href="/account/wishlist" aria-label="Wishlist" className="group hidden sm:block">
+          <Link href="/account/wishlist" aria-label="Wishlist" className="group hidden rounded-none sm:block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
             <Heart className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
-          <Link href={user ? '/account' : '/auth/login'} aria-label={user ? 'Account' : 'Sign in'} className="group">
+          <Link href={user ? '/account' : '/auth/login'} aria-label={user ? 'Account' : 'Sign in'} className="group rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80">
             <User className="size-6 text-white/60 transition-colors group-hover:text-white" />
           </Link>
-          <Link href="/cart" className="group relative" aria-label={`Cart, ${count} items`}>
+          <Link href="/cart" className="group relative rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80" aria-label={`Cart, ${count} items`}>
             <ShoppingBag className="size-6 text-white/60 transition-colors group-hover:text-white" />
             {mounted && count > 0 && (
               <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-none bg-signal text-[10px] font-bold text-white">
@@ -184,13 +184,13 @@ export function StorefrontHeader({ categories, user }: { categories: HeaderCateg
             className="mb-6"
           >
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/40" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/65" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search…"
                 aria-label="Search products"
-                className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
+                className="w-full rounded-none border border-signal/30 bg-signal/[0.06] py-2 pl-9 pr-3 text-base text-white placeholder:text-white/65 focus:border-signal focus:outline-none transition-colors"
               />
             </div>
           </form>

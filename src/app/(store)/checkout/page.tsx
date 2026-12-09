@@ -62,9 +62,6 @@ export default function CheckoutPage() {
     <div className="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-24">
       <div className="mb-12 flex items-end justify-between gap-4">
         <div className="flex flex-col gap-4">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.4em] text-white/60">
-            <CreditCard className="size-4" /> Secure checkout
-          </p>
           <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">Almost Yours</h1>
           <div className="h-1 w-20 bg-white" />
           <p className="max-w-xl text-sm leading-relaxed text-white/60">

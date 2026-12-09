@@ -44,11 +44,13 @@ export function NewsletterForm() {
       >
         <input
           type="email"
+          required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email Address"
           aria-label="Newsletter email"
-          className="h-auto min-w-0 flex-1 rounded-none border border-signal/30 bg-signal/[0.06] px-4 py-2 text-xs text-white placeholder:text-white/40 focus:border-signal focus:outline-none transition-colors"
+          aria-describedby={message ? 'newsletter-status' : undefined}
+          className="h-auto min-w-0 flex-1 rounded-none border border-signal/30 bg-signal/[0.06] px-4 py-2.5 text-base text-white placeholder:text-white/65 focus:border-signal focus:outline-none transition-colors"
           disabled={state === 'sending'}
         />
         <button
@@ -59,7 +61,16 @@ export function NewsletterForm() {
           {state === 'sending' ? 'Joining…' : 'Join'}
         </button>
       </form>
-      {message && <p className={state === 'error' ? 'mt-2 text-xs font-bold uppercase tracking-wider text-danger' : 'mt-2 text-xs text-white/60'}>{message}</p>}
+      {message && (
+        <p
+          id="newsletter-status"
+          role="status"
+          aria-live="polite"
+          className={state === 'error' ? 'mt-2 text-xs font-bold uppercase tracking-wider text-danger' : 'mt-2 text-xs text-white/65'}
+        >
+          {message}
+        </p>
+      )}
     </div>
   );
 }

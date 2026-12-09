@@ -97,7 +97,7 @@ export async function StorefrontFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-6 border-t border-signal/15 pt-12 text-xs font-bold uppercase tracking-widest text-white/20 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-6 border-t border-signal/15 pt-12 text-xs font-bold uppercase tracking-widest text-white/65 md:flex-row">
           <p>© {new Date().getFullYear()} {name || 'Diesel Dolls'}. All rights reserved.</p>
           <p>Free US shipping over $150 · 5–7 business days · 30-day returns</p>
           <div className="flex gap-8">

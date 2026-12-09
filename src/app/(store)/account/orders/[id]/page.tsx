@@ -76,7 +76,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
 
         <div className="mt-5 grid gap-5 text-sm sm:grid-cols-2">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-white/40">Ship to</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-white/65">Ship to</p>
             <p className="mt-1 leading-relaxed text-white/60">
               <span className="block text-white">{addr.recipient}</span>
               {addr.line1}
@@ -90,7 +90,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
             </p>
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-white/40">Payment</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-white/65">Payment</p>
             <p className="mt-1 text-white/60">
               {order.paymentMethod === 'COD' && 'Cash on delivery'}
               {order.paymentMethod === 'BANK_TRANSFER' && 'Bank transfer / IBFT'}
@@ -100,7 +100,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                   sandbox
                 </Badge>
               )}
-              {payment?.reference && order.paymentMethod === 'BANK_TRANSFER' && <span className="block text-xs text-white/40">Ref: {payment.reference}</span>}
+              {payment?.reference && order.paymentMethod === 'BANK_TRANSFER' && <span className="block text-xs text-white/65">Ref: {payment.reference}</span>}
             </p>
             {cardSandboxPending && (
               <div className="mt-3">
@@ -151,7 +151,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                     <Link href={`/store/${vo.vendor.slug}`} className="text-sm font-bold text-white hover:text-white">
                       {vo.vendor.storeName}
                     </Link>
-                    <p className="text-xs tabular-nums text-white/40">{vo.vendorOrderNo}</p>
+                    <p className="text-xs tabular-nums text-white/65">{vo.vendorOrderNo}</p>
                   </div>
                   <StatusPill status={vo.fulfillmentStatus} />
                 </div>
@@ -162,8 +162,8 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                     return (
                       <li key={vi.id} className="flex items-center justify-between gap-3 py-2">
                         <span className="min-w-0 truncate text-white/60">
-                          <span className="text-white/40">{vi.quantity}×</span> {oi.titleSnapshot}
-                          <span className="ml-2 text-xs text-white/40">{oi.variantLabel}</span>
+                          <span className="shrink-0 text-white/65">{vi.quantity}×</span> <span className="break-words">{oi.titleSnapshot}</span>
+                          <span className="ml-2 text-xs text-white/65">{oi.variantLabel}</span>
                         </span>
                         <span className="shrink-0 tabular-nums text-white/60">{formatUSD(oi.lineTotalPaisa)}</span>
                       </li>
@@ -171,7 +171,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                   })}
                 </ul>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-signal/20 pt-2 text-xs">
-                  <span className="text-white/40">
+                  <span className="text-white/65">
                     {shipment ? (
                       <>
                         {shipment.provider?.name ?? 'Courier'}
@@ -218,12 +218,12 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
                 <span className="text-white">{ev.toValue.replaceAll('_', ' ')}</span>
                 {ev.note ? ` — ${ev.note}` : ''}
               </p>
-              <p className="text-xs text-white/40">
+              <p className="text-xs text-white/65">
                 {fmt(ev.createdAt)} · {ev.actorRole.toLowerCase()}
               </p>
             </li>
           ))}
-          {order.statusEvents.length === 0 && <li className="text-sm text-white/40">No recorded activity yet.</li>}
+          {order.statusEvents.length === 0 && <li className="text-sm text-white/65">No recorded activity yet.</li>}
         </ol>
       </section>
 

@@ -129,7 +129,7 @@ export function AddressBook({ initial }: { initial: AddressRow[] }) {
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-bold text-white">
                   {a.recipient}
-                  {a.label && <span className="ml-2 text-xs text-white/40">({a.label})</span>}
+                  {a.label && <span className="ml-2 text-xs text-white/65">({a.label})</span>}
                 </p>
                 {a.isDefault && (
                   <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widestst text-white">

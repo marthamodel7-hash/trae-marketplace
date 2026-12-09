@@ -43,7 +43,7 @@ const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Color
 
 const NEW_FORM = { recipient: '', phone: '', line1: '', line2: '', city: '', state: 'California', postalCode: '', label: '' };
 
-const modeTabBase = 'rounded-none border px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const modeTabBase = 'rounded-none border px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80';
 const cardBase = 'flex cursor-pointer items-start gap-3 rounded-none border p-4 transition-colors';
 
 function idempotencyKey(): string {
@@ -184,7 +184,7 @@ export function CheckoutForm({
                   <span className="text-sm leading-relaxed">
                     <span className="block font-bold text-white">
                       {a.recipient}
-                      {a.label && <span className="ml-2 text-xs font-normal text-white/40">({a.label})</span>}
+                      {a.label && <span className="ml-2 text-xs font-normal text-white/65">({a.label})</span>}
                       {a.isDefault && <span className="ml-2 text-[10px] font-bold uppercase tracking-widest text-white">default</span>}
                     </span>
                     <span className="block text-white/60">
@@ -192,7 +192,7 @@ export function CheckoutForm({
                       {a.line2 ? `, ${a.line2}` : ''}, {a.city}, {a.state}
                       {a.postalCode ? ` ${a.postalCode}` : ''}
                     </span>
-                    <span className="block text-white/40">{a.phone}</span>
+                    <span className="block text-white/65">{a.phone}</span>
                   </span>
                 </label>
               ))}
@@ -304,7 +304,7 @@ export function CheckoutForm({
               )}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-bold text-white">{l.title}</p>
-                <p className="text-[11px] text-white/40">
+                <p className="text-[11px] text-white/65">
                   {l.color} / {l.size} × {l.quantity}
                 </p>
               </div>
@@ -325,7 +325,7 @@ export function CheckoutForm({
             <span>Items subtotal</span>
             <span className="font-bold tabular-nums text-white">{formatUSD(subtotal)}</span>
           </div>
-          <div className="flex justify-between text-xs text-white/40">
+          <div className="flex justify-between text-xs text-white/65">
             <span>
               Shipping ({vendorCount} {vendorCount === 1 ? 'shipment' : 'shipments'})
             </span>
@@ -335,7 +335,7 @@ export function CheckoutForm({
         <Button size="lg" className="mt-6 w-full" onClick={() => void submit()} loading={submitting} disabled={usable.length === 0}>
           Place order
         </Button>
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-white/40">
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-white/65">
           Server-side pricing &amp; stock apply. Submitting twice won’t duplicate — the request is idempotent.
         </p>
         {lineErrors.length > 0 && (

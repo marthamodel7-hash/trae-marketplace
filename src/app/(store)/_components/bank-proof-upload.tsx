@@ -57,7 +57,7 @@ export function BankProofUpload({ orderNo }: { orderNo: string }) {
       <Button size="sm" variant="secondary" loading={busy} onClick={() => inputRef.current?.click()}>
         Upload transfer receipt
       </Button>
-      <span className="text-xs text-white/40">JPG / PNG / WebP, up to 5&nbsp;MB — stored privately, only our team sees it.</span>
+      <span className="text-xs text-white/65">JPG / PNG / WebP, up to 5&nbsp;MB — stored privately, only our team sees it.</span>
     </div>
   );
 }

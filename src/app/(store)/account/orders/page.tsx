@@ -73,7 +73,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ page?: string }
               ← Previous
             </Link>
           )}
-          <span className="tabular-nums text-white/40">
+          <span className="tabular-nums text-white/65">
             Page {pageNum} of {pages}
           </span>
           {pageNum < pages && (

@@ -43,17 +43,14 @@ function Hero() {
       </div>
       <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-6 pb-24 md:px-8 md:pb-32">
         <div className="max-w-4xl">
-          <span className="mb-4 block text-xs font-bold uppercase tracking-[0.4em] text-white/60">
-            Built To Ride • Born To Haul
-          </span>
           <h1 className="mb-8 font-display text-5xl uppercase leading-[0.85] tracking-tighter text-white md:text-8xl lg:text-9xl">
             Fueling
             <br />
             <span className="text-signal">The Force</span>
           </h1>
-          <p className="mb-10 max-w-xl font-sans text-lg tracking-tight text-white/80 md:text-xl">
-            Premium industrial apparel for the high-octane lifestyle. Built for the road, engineered for strength, and born
-            for the long haul — shipped anywhere in the USA.
+          <p className="mb-10 max-w-xl font-sans text-lg tracking-tight text-white/80 md:text-xl text-pretty">
+            Built to ride, born to&nbsp;haul. Premium industrial apparel for the high-octane lifestyle — engineered for strength,
+            shipped anywhere in the USA.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/shop">
@@ -86,7 +83,6 @@ async function FeaturedSection() {
     <section className="w-full bg-zinc-950 py-16 md:py-24 lg:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
         <div className="mb-16 flex flex-col items-center gap-4 text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">New Arrivals</span>
           <h2 className="font-display text-4xl uppercase tracking-tighter md:text-6xl">Featured Gear</h2>
           <div className="h-1 w-12 bg-signal" />
         </div>
@@ -132,7 +128,6 @@ function AboutSection() {
         <div className="absolute inset-0 bg-black/60 transition-colors group-hover:bg-black/40" />
       </div>
       <div className="flex flex-col justify-center border-y border-signal/20 bg-black p-12 lg:border-y-0 lg:border-l lg:p-24">
-        <span className="mb-6 block text-xs font-bold uppercase tracking-[0.4em] text-white/60">Our Identity</span>
         <h2 className="mb-8 font-display text-4xl uppercase leading-[0.9] tracking-tighter md:text-6xl">
           Built To Ride
           <br />

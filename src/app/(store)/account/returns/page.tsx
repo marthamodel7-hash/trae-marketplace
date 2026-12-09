@@ -126,18 +126,18 @@ async function Inner() {
                     if (!oi) return null;
                     return (
                       <li key={i.id}>
-                        {i.quantity}× {oi.titleSnapshot} — {i.reason?.replaceAll('_', ' ').toLowerCase() ?? r.reasonCode.replaceAll('_', ' ').toLowerCase()}
+                        <span className="break-words">{i.quantity}× {oi.titleSnapshot}</span> — {i.reason?.replaceAll('_', ' ').toLowerCase() ?? r.reasonCode.replaceAll('_', ' ').toLowerCase()}
                       </li>
                     );
                   })}
                 </ul>
-                {r.description && <p className="mt-2 text-xs text-white/40">&ldquo;{r.description}&rdquo;</p>}
+                {r.description && <p className="mt-2 text-xs text-white/65">&ldquo;{r.description}&rdquo;</p>}
                 {r.adminNote && (
                   <p className="mt-2 rounded-none bg-white/[0.04] px-3 py-2 text-xs text-white/60">
-                    <span className="text-white/40">From our team:</span> {r.adminNote}
+                    <span className="text-white/65">From our team:</span> {r.adminNote}
                   </p>
                 )}
-                <p className="mt-2 text-xs text-white/40">Opened {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(r.createdAt)}</p>
+                <p className="mt-2 text-xs text-white/65">Opened {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(r.createdAt)}</p>
               </div>
             ))}
           </div>

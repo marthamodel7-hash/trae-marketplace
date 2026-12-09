@@ -88,7 +88,7 @@ export function TrackOrderForm() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-sm font-bold text-white">{vo.vendor.storeName}</p>
-                  <p className="text-xs tabular-nums text-white/40">{vo.vendorOrderNo}</p>
+                  <p className="text-xs tabular-nums text-white/65">{vo.vendorOrderNo}</p>
                 </div>
                 <StatusPill status={vo.fulfillmentStatus} />
               </div>
@@ -96,7 +96,7 @@ export function TrackOrderForm() {
                 {vo.items.map((it, i) =>
                   it.orderItem ? (
                     <li key={i}>
-                      {it.orderItem.quantity}× {it.orderItem.titleSnapshot} <span className="text-white/40">({it.orderItem.variantLabel})</span>
+                      <span className="break-words">{it.orderItem.quantity}× {it.orderItem.titleSnapshot}</span> <span className="break-words text-white/65">({it.orderItem.variantLabel})</span>
                     </li>
                   ) : null,
                 )}
@@ -111,7 +111,7 @@ export function TrackOrderForm() {
                     <ol className="mt-3 space-y-2">
                       {vo.shipments[0].events.map((ev, i) => (
                         <li key={i} className="flex items-baseline gap-3 text-xs">
-                          <span className="shrink-0 tabular-nums text-white/40">
+                          <span className="shrink-0 tabular-nums text-white/65">
                             {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ev.occurredAt))}
                           </span>
                           <span className="text-white/60">
@@ -126,7 +126,7 @@ export function TrackOrderForm() {
                   )}
                 </div>
               ) : (
-                <p className="mt-4 border-t border-signal/20 pt-3 text-xs text-white/40">Not dispatched yet — the store is still packing.</p>
+                <p className="mt-4 border-t border-signal/20 pt-3 text-xs text-white/65">Not dispatched yet — the store is still packing.</p>
               )}
             </div>
           ))}

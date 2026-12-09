@@ -152,7 +152,7 @@ export function ReturnRequestForm({ eligible, policyDays }: { eligible: Eligible
         </Field>
       </div>
       <div className="sm:col-span-2">
-        <p className="text-xs font-bold uppercase tracking-wideststst text-white/40">Photos (optional, up to 6)</p>
+        <p className="text-xs font-bold uppercase tracking-wideststst text-white/65">Photos (optional, up to 6)</p>
         <input
           ref={filesRef}
           type="file"

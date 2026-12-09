@@ -92,7 +92,6 @@ export default async function CheckoutSuccessPage({
       <section className="rounded-none border-signal/20 bg-white/[0.02] p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/40">Order reference</p>
             <h1 className="mt-1 font-display text-2xl uppercase tracking-tight text-white tabular-nums">{order.orderNo}</h1>
             <p className="mt-1 text-xs text-white/60">
               Placed {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(order.placedAt)}
@@ -108,7 +107,7 @@ export default async function CheckoutSuccessPage({
           <div className="flex items-start gap-2.5">
             <MapPin className="mt-0.5 size-4 shrink-0 text-white" />
             <div>
-              <dt className="text-xs font-bold uppercase tracking-widest text-white/40">Delivering to</dt>
+              <dt className="text-xs font-bold uppercase tracking-widest text-white/65">Delivering to</dt>
               <dd className="mt-0.5 leading-relaxed text-white/60">
                 <span className="block text-white">{addr.recipient ?? order.addressSnapshot}</span>
                 {addr.line1 && <span className="block">{addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}</span>}
@@ -126,7 +125,7 @@ export default async function CheckoutSuccessPage({
           <div className="flex items-start gap-2.5">
             <CreditCard className="mt-0.5 size-4 shrink-0 text-white" />
             <div>
-              <dt className="text-xs font-bold uppercase tracking-widest text-white/40">Payment</dt>
+              <dt className="text-xs font-bold uppercase tracking-widest text-white/65">Payment</dt>
               <dd className="mt-0.5 text-white/60">
                 {order.paymentMethod === 'COD' && 'Cash on delivery'}
                 {order.paymentMethod === 'BANK_TRANSFER' && 'Bank transfer / IBFT'}
@@ -219,7 +218,7 @@ export default async function CheckoutSuccessPage({
                   <Link href={`/store/${vo.vendor.slug}`} className="text-sm font-bold text-white hover:text-white">
                     {vo.vendor.storeName}
                   </Link>
-                  <p className="text-xs tabular-nums text-white/40">{vo.vendorOrderNo}</p>
+                  <p className="text-xs tabular-nums text-white/65">{vo.vendorOrderNo}</p>
                 </div>
                 <StatusPill status={vo.fulfillmentStatus} />
               </div>
@@ -230,8 +229,8 @@ export default async function CheckoutSuccessPage({
                   return (
                     <li key={vi.id} className="flex items-center justify-between gap-3 py-2">
                       <span className="min-w-0 truncate text-white/60">
-                        <span className="text-white/40">{vi.quantity}×</span> {oi.titleSnapshot}
-                        <span className="ml-2 text-xs text-white/40">{oi.variantLabel}</span>
+                        <span className="shrink-0 text-white/65">{vi.quantity}×</span> <span className="break-words">{oi.titleSnapshot}</span>
+                        <span className="ml-2 text-xs text-white/65">{oi.variantLabel}</span>
                       </span>
                       <span className="shrink-0 tabular-nums text-white/60">{formatUSD(oi.lineTotalPaisa)}</span>
                     </li>
@@ -239,7 +238,7 @@ export default async function CheckoutSuccessPage({
                 })}
               </ul>
               <div className="mt-2 flex items-center justify-between border-t border-signal/20 pt-2 text-xs">
-                <span className="text-white/40">
+                <span className="text-white/65">
                   {vo.shipments[0]
                     ? `Tracking: ${vo.shipments[0].provider?.name ?? 'Courier'} ${vo.shipments[0].trackingCode ?? ''}`
                     : 'Awaiting dispatch — the store packs and hands over to a courier.'}

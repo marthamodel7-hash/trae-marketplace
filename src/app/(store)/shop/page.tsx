@@ -26,7 +26,7 @@ const SORTS: { value: ShopSort; label: string }[] = [
   { value: 'popular', label: 'Popular' },
 ];
 
-const sortPillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors';
+const sortPillBase = 'rounded-none border border-signal/20 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal/80';
 
 async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -79,7 +79,6 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-4">
-          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">The Full Catalog</p>
           <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">{heading}</h1>
           <div className="h-1 w-20 bg-white" />
           <p className="text-sm text-white/60">
@@ -157,9 +156,9 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   defaultValue={minPrice ? Math.round(minPrice / 100) : ''}
                   placeholder="Min"
                   aria-label="Minimum price in dollars"
-                  className="h-11 w-full rounded-none border border-signal/30 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-signal focus:outline-none"
+                  className="h-11 w-full rounded-none border border-signal/30 bg-black px-3 text-base text-white placeholder:text-white/60 focus:border-signal focus:outline-none"
                 />
-                <span className="text-white/40">–</span>
+                <span className="text-white/65">–</span>
                 <input
                   type="number"
                   name="maxPrice"
@@ -167,7 +166,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   defaultValue={maxPrice ? Math.round(maxPrice / 100) : ''}
                   placeholder="Max"
                   aria-label="Maximum price in dollars"
-                  className="h-11 w-full rounded-none border border-signal/30 bg-black px-3 text-sm text-white placeholder:text-white/30 focus:border-signal focus:outline-none"
+                  className="h-11 w-full rounded-none border border-signal/30 bg-black px-3 text-base text-white placeholder:text-white/60 focus:border-signal focus:outline-none"
                 />
               </div>
             </div>
@@ -235,7 +234,7 @@ async function ShopInner({ searchParams }: { searchParams: Promise<SP> }) {
                   )}
                 </nav>
               )}
-              <p className="mt-4 text-center text-xs font-bold uppercase tracking-widest text-white/40">
+              <p className="mt-4 text-center text-xs font-bold uppercase tracking-widest text-white/65">
                 Showing {products.length} of {total} · page {page} of {totalPages}
               </p>
             </>

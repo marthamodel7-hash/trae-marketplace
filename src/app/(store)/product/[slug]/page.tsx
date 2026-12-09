@@ -41,7 +41,7 @@ async function related(productId: string, categoryId: string) {
 
 const accordionSummary =
   'flex cursor-pointer list-none items-center justify-between text-sm font-bold uppercase tracking-widest text-white';
-const accordionIcon = 'text-lg leading-none text-white/40 transition-transform group-open:rotate-45';
+const accordionIcon = 'text-lg leading-none text-white/65 transition-transform group-open:rotate-45';
 
 async function PdpInner({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -78,7 +78,7 @@ async function PdpInner({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav className="mb-8 text-xs font-bold uppercase tracking-widest text-white/40" aria-label="Breadcrumb">
+      <nav className="mb-8 text-xs font-bold uppercase tracking-widest text-white/65" aria-label="Breadcrumb">
         <Link href="/shop" className="transition-colors hover:text-white">
           Shop
         </Link>
@@ -94,7 +94,7 @@ async function PdpInner({ params }: { params: Promise<{ slug: string }> }) {
         <Link href={`/categories/${product.category.slug}`} className="transition-colors hover:text-white">
           {product.category.name}
         </Link>
-        <span className="text-white/60"> / {product.title}</span>
+        <span className="break-words text-white/60"> / {product.title}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -182,7 +182,6 @@ async function PdpInner({ params }: { params: Promise<{ slug: string }> }) {
       {rel.length > 0 && (
         <section className="mt-24">
           <div className="mb-10 flex flex-col gap-4">
-            <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">Keep Browsing</p>
             <h2 className="font-display text-3xl uppercase tracking-tighter text-white md:text-4xl">You Might Also Like</h2>
             <div className="h-1 w-12 bg-white" />
           </div>

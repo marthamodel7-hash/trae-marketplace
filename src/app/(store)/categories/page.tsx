@@ -27,7 +27,6 @@ async function CategoriesInner() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24">
       <div className="mb-12 flex flex-col gap-4">
-        <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">Collections</p>
         <h1 className="font-display text-4xl uppercase tracking-tighter text-white md:text-6xl">Shop By Category</h1>
         <div className="h-1 w-20 bg-white" />
         <p className="text-sm text-white/60">Every cut and fit on the platform, grouped.</p>
@@ -44,7 +43,7 @@ async function CategoriesInner() {
                 <Link href={`/categories/${c.slug}`} className="font-display text-xl uppercase tracking-tight text-white transition-colors group-hover:text-white/80">
                   {c.name}
                 </Link>
-                <span className="text-xs font-bold tabular-nums text-white/40">{c._count.products}</span>
+                <span className="text-xs font-bold tabular-nums text-white/65">{c._count.products}</span>
               </div>
               {c.imageUrl && (
                 <Link href={`/categories/${c.slug}`} className="mt-4 block overflow-hidden">
