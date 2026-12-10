@@ -1,12 +1,13 @@
 /**
  * Imports the "All Mockups" hoodie catalogue (44 designs) into the storefront.
  *
- * Source layout (each folder = one design):
+ * Source layout (each folder = one design) — extract "All Mockups.zip" first:
  *   <n>/<design>.png|jpg     front print art
  *   <n>/Back.png             back print art
  *   <n>/comfort-colors-hoodie-mockup-*.png   worn front mockup (~10MB, optimised on import)
  *
- * Images are written to public/products/*.webp so they ship with the app.
+ * Images are written to public/products/*.webp so they ship with the app; already
+ * optimised files are skipped, so re-running into another database is fast.
  * Idempotent: products are deleted and recreated by slug.
  *
  * Usage:
@@ -14,11 +15,10 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const { PrismaClient } = require('@prisma/client');
 const sharp = require('sharp');
 
-const SRC = process.argv[2] || 'C:\\Users\\ahyaa\\AppData\\Local\\Temp\\opencode\\mockups';
+const SRC = process.argv[2];
 const OUT_DIR = path.join(process.cwd(), 'public', 'products');
 const prisma = new PrismaClient();
 
@@ -110,6 +110,15 @@ async function optimise(src, dest, maxWidth) {
 
 (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  if (!SRC || !fs.existsSync(SRC)) {
+    console.error(
+      'Source folder required. Extract "All Mockups.zip" and pass its folder, e.g.\n' +
+        '  node prisma/import-mockups.cjs "C:\\Users\\ahyaa\\Desktop\\All Mockups"\n' +
+        'Already-optimised images in public/products/ are reused, so this only needs' +
+        ' the folder listing.',
+    );
+    process.exit(1);
+  }
   const folders = fs
     .readdirSync(SRC)
     .map(Number)
