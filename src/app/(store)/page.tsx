@@ -43,7 +43,10 @@ function Hero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/carbon-fibre.png" alt="" className="absolute inset-0 h-full w-full" />
       </div>
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-6 pb-24 md:px-8 md:pb-32">
+      {/* min-h (not h-full): the parent section is min-h so it can grow in phone
+          landscape. h-full against a min-h parent collapses to content height,
+          which leaves justify-end with no free space and pins the copy to the top. */}
+      <div className="relative z-10 mx-auto flex min-h-[90dvh] w-full max-w-7xl flex-col justify-end px-6 pb-24 md:px-8 md:pb-32">
         <div className="max-w-4xl">
           <h1 className="mb-8 font-display text-5xl uppercase leading-[0.85] tracking-tighter text-white md:text-8xl lg:text-9xl">
             Fueling
