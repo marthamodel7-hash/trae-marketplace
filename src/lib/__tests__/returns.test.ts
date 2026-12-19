@@ -55,14 +55,14 @@ describe('createReturnRequest', () => {
     const order = await makeOrder({
       lines: [{ qty: 1, unitPaisa: 40_000, vendorProfileId: profile.id }],
       fulfillmentStatus: FULFILLMENT_STATUS.DELIVERED,
-      deliveredAt: new Date(Date.now() - 10 * DAY),
+      deliveredAt: new Date(Date.now() - 40 * DAY),
     });
     await expect(createReturnRequest(order.customer.id, returnInput(order.item.id, 1))).rejects.toMatchObject({
       status: 422,
       code: 'WINDOW_CLOSED',
     });
 
-    await setSettingRaw('returns.policyDays', 14); // widen window → now allowed
+    await setSettingRaw('returns.policyDays', 60); // widen window → now allowed
     const req = await createReturnRequest(order.customer.id, returnInput(order.item.id, 1));
     expect(req.status).toBe('REQUESTED');
   });
